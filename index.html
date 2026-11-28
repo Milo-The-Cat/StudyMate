@@ -578,6 +578,12 @@ html.gated body{overflow:hidden}
 .meta .lk:hover{text-decoration:underline}
 .addb{font:inherit;font-size:.8rem;font-weight:700;color:var(--accent);background:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer}
 .exnew{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.xp{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.xpg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xpg>div{border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}
+.xpg small{display:block;color:var(--muted,var(--fg));opacity:.75;font-size:.72rem}
+.xpg b{font-size:.95rem}.xpg b.ok{color:var(--ok)}.xpg b.bad{color:var(--bad)}
+.xp .sub{margin:8px 0 0;font-size:.82rem}
 .exadd{margin-top:0}
 .exinfo{display:flex;flex-direction:column;gap:10px;padding:2px 0 14px}
 .exinfo.ed{padding:14px;border-radius:16px;background:var(--accent-soft);margin-bottom:12px}
@@ -1325,7 +1331,7 @@ function heatHtml(){
 }
 
 /* ===== Exam syllabus: choose subjects and chapters ===== */
-var exSel=[],exOpen={},exEditId='',exAdd=false;
+var exSel=[],exOpen={},exEditId='',exAdd=false,exPl={};
 function exSet(key){
   if(key==='new')return exSel;
   var ex=byId(S.examList,key);
@@ -1385,7 +1391,23 @@ function exSummary(x){
   var st=exStat(cks),dots='',names=[],seen={};
   order.forEach(function(p){if(!seen[p.sid]){seen[p.sid]=1;dots+='<i class="s-'+p.sid+'"></i>';names.push(p.en.replace(/ (1st|2nd).*$/,''))}});
   var r=ratio(st);
-  return '<div class="meta"><span class="dots" title="'+esc(names.join(', '))+'">'+dots+'</span><span>'+cks.length+' ch</span><span class="bar"><i style="width:'+r+'%"></i></span><span class="pc">'+r.toFixed(0)+'%</span>'+dt+'<button class="lk" type="button" data-act="exedit" data-id="'+esc(x.id)+'">Edit</button></div>';
+  return '<div class="meta"><span class="dots" title="'+esc(names.join(', '))+'">'+dots+'</span><span>'+cks.length+' ch</span><span class="bar"><i style="width:'+r+'%"></i></span><span class="pc">'+r.toFixed(0)+'%</span>'+dt+'<button class="lk" type="button" data-act="explan" data-id="'+esc(x.id)+'" aria-expanded="'+(exPl[x.id]?'true':'false')+'">Plan '+(exPl[x.id]?'&#9652;':'&#9662;')+'</button><button class="lk" type="button" data-act="exedit" data-id="'+esc(x.id)+'">Edit</button></div>';
+}
+/* pace and plan for one exam, shown when "Plan" is opened */
+function exPlanHtml(x){
+  if(!exPl[x.id])return '';
+  var cks=(x.cks||[]).filter(validCk);
+  if(!cks.length||!x.d)return '<div class="xp"><p class="sub">'+(!x.d?'Set the exam date':'Choose the chapters this exam covers')+' to see your plan.</p></div>';
+  var st=exStat(cks),rem=st.t-st.d,t0=new Date();t0.setHours(0,0,0,0);
+  var days=Math.round((new Date(x.d+'T00:00:00')-t0)/864e5);
+  if(days<0)return '<div class="xp"><p class="sub">This exam date has passed.</p></div>';
+  if(rem<=0)return '<div class="xp"><div class="xpg"><div><small>Topics left</small><b>0</b></div><div><small>Status</small><b class="ok">All done</b></div></div><p class="sub">Everything is finished. Use the time left to revise.</p></div>';
+  var tot=0,d=new Date();for(var i=0;i<14;i++){tot+=S.dd[dkey(d)]||0;d.setDate(d.getDate()-1)}
+  var pace=tot/2,need=rem/Math.max(days,1)*7,ok=pace>=need;
+  var msg;
+  if(ok){var at=Math.ceil(rem/(pace/7));var early=days-at;msg=early>0?'At this pace you finish about <b>'+early+(early===1?' day':' days')+' early</b>.':'At this pace you finish right on time.'}
+  else msg='Add about <b>'+Math.max(1,Math.ceil(need-pace))+' more '+(Math.ceil(need-pace)<=1?'topic':'topics')+'</b> every week to finish on time.';
+  return '<div class="xp"><div class="xpg"><div><small>Topics left</small><b>'+rem+'</b></div><div><small>You need</small><b>'+need.toFixed(1)+' / week</b></div><div><small>Your last 14 days</small><b>'+pace.toFixed(1)+' / week</b></div><div><small>Status</small><b class="'+(ok?'ok':'bad')+'">'+(ok?'On track':'A bit behind')+'</b></div></div><p class="sub">'+msg+'</p></div>';
 }
 function planHtml(){
   var up=upcoming();
@@ -1747,7 +1769,7 @@ function renderDash(){
   var exs=S.examList.slice().sort(function(a,b){if(!a.d&&!b.d)return 0;if(!a.d)return 1;if(!b.d)return -1;return a.d<b.d?-1:a.d>b.d?1:0});
   exs.forEach(function(x){
     var lh=leftHtml(x.d);
-    h+='<div class="exitem"><div class="ex"><div class="nm"><span>'+esc(x.n)+'</span><button class="x" type="button" data-act="delex" data-id="'+esc(x.id)+'" aria-label="Delete exam">×</button></div><div class="'+lh.c+'" id="lf-'+esc(x.id)+'">'+lh.h+'</div></div>'+exSummary(x)+'</div>';
+    h+='<div class="exitem"><div class="ex"><div class="nm"><span>'+esc(x.n)+'</span><button class="x" type="button" data-act="delex" data-id="'+esc(x.id)+'" aria-label="Delete exam">×</button></div><div class="'+lh.c+'" id="lf-'+esc(x.id)+'">'+lh.h+'</div></div>'+exSummary(x)+exPlanHtml(x)+'</div>';
   });
   if(!exs.length)h+='<p class="sub">No exams added yet.</p>';
   if(exAdd){
@@ -2564,6 +2586,7 @@ app.addEventListener('click',function(e){
     if(S.now[nk])delete S.now[nk];else S.now[nk]=1;
     save();markFull();
   }
+  else if(act==='explan'){exPl[el.dataset.id]=!exPl[el.dataset.id];render()}
   else if(act==='exedit'){exEditId=el.dataset.id;render()}
   else if(act==='exdone'){exEditId='';render()}
   else if(act==='exaddtog'){exAdd=!exAdd;render()}
