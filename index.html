@@ -2453,7 +2453,7 @@ function remNotify(title,body){
   }catch(e){return false}
 }
 /* ===== Push: reminder arrives even when the app is closed ===== */
-var RP={busy:false,active:false};
+var RP={busy:false,active:false,t:''};
 function rpOk(){return !!(navigator.serviceWorker&&'PushManager' in window&&'Notification' in window)}
 function b64u(t){var p='='.repeat((4-t.length%4)%4),r=atob((t+p).replace(/-/g,'+').replace(/_/g,'/')),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
 function rpSync(){
@@ -2475,8 +2475,10 @@ function rpSync(){
         var j=sb.toJSON(),k=j.keys||{};
         var row={endpoint:j.endpoint,user_id:CM.user.id,p256dh:k.p256dh,auth:k.auth,remind_time:S.rem.t,tz_min:-new Date().getTimezoneOffset(),enabled:true};
         if(todaySec()>0)row.last_sent=dkey(new Date());
+        else if(RP.t&&RP.t!==S.rem.t)row.last_sent=null;
         RP.active=true;
-        return cmRun(cmSb.from('push_subs').upsert(row,{onConflict:'endpoint'}));
+        var tt=S.rem.t;
+        return cmRun(cmSb.from('push_subs').upsert(row,{onConflict:'endpoint'})).then(function(){RP.t=tt});
       });
     });
   }).catch(function(){}).then(function(){RP.busy=false});
@@ -2511,7 +2513,7 @@ function remClick(act){
   var supported='Notification' in window;
   if(act==='remtoggle'){
     if(S.rem.on){S.rem.on=false;save();render();rpSync();return}
-    S.rem.on=true;save();
+    S.rem.on=true;RP.t='*';save();
     if(supported&&Notification.permission==='default'){
       try{var pr=Notification.requestPermission();if(pr&&pr.then)pr.then(function(){render();rpSync();remMsg(Notification.permission==='granted'?'Reminder is on.':'Notifications are blocked, so you will see the reminder as a banner here.')});else render()}catch(e){render()}
     }else{
