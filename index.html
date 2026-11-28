@@ -710,7 +710,9 @@ html.gated body{overflow:hidden}
 .nx-h .lbl{margin:0}
 .nx-m{background:none;border:0;color:var(--accent);font-weight:700;font-size:.82rem;padding:2px 0}
 .nx-l{display:flex;flex-direction:column;gap:8px}
-.nx-r{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--accent-soft)}
+.nx-r{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:10px 12px;border-radius:14px;background:var(--accent-soft)}
+.nx-pl{background:none;border:0;color:var(--accent);font:inherit;font-size:.78rem;font-weight:700;padding:2px 0;cursor:pointer;align-self:flex-start;margin-left:auto}
+.nx-r .xp{flex:0 0 100%;margin-top:0}
 .nx-d{flex:0 0 auto;min-width:58px;text-align:center;line-height:1.1}
 .nx-d b{display:block;font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
 .nx-d small{font-size:.7rem;color:var(--muted)}
@@ -1391,14 +1393,14 @@ function exSummary(x){
   var st=exStat(cks),dots='',names=[],seen={};
   order.forEach(function(p){if(!seen[p.sid]){seen[p.sid]=1;dots+='<i class="s-'+p.sid+'"></i>';names.push(p.en.replace(/ (1st|2nd).*$/,''))}});
   var r=ratio(st);
-  return '<div class="meta"><span class="dots" title="'+esc(names.join(', '))+'">'+dots+'</span><span>'+cks.length+' ch</span><span class="bar"><i style="width:'+r+'%"></i></span><span class="pc">'+r.toFixed(0)+'%</span>'+dt+'<button class="lk" type="button" data-act="explan" data-id="'+esc(x.id)+'" aria-expanded="'+(exPl[x.id]?'true':'false')+'">Plan '+(exPl[x.id]?'&#9652;':'&#9662;')+'</button><button class="lk" type="button" data-act="exedit" data-id="'+esc(x.id)+'">Edit</button></div>';
+  return '<div class="meta"><span class="dots" title="'+esc(names.join(', '))+'">'+dots+'</span><span>'+cks.length+' ch</span><span class="bar"><i style="width:'+r+'%"></i></span><span class="pc">'+r.toFixed(0)+'%</span>'+dt+'<button class="lk" type="button" data-act="exedit" data-id="'+esc(x.id)+'">Edit</button></div>';
 }
 /* pace and plan for one exam, shown when "Plan" is opened */
 function exPlanHtml(x){
   if(!exPl[x.id])return '';
   var cks=(x.cks||[]).filter(validCk);
-  if(!cks.length||!x.d)return '<div class="xp"><p class="sub">'+(!x.d?'Set the exam date':'Choose the chapters this exam covers')+' to see your plan.</p></div>';
-  var st=exStat(cks),rem=st.t-st.d,t0=new Date();t0.setHours(0,0,0,0);
+  if(!x.d)return '<div class="xp"><p class="sub">Set the exam date to see your plan.</p></div>';
+  var st=cks.length?exStat(cks):allStat(),rem=st.t-st.d,t0=new Date();t0.setHours(0,0,0,0);
   var days=Math.round((new Date(x.d+'T00:00:00')-t0)/864e5);
   if(days<0)return '<div class="xp"><p class="sub">This exam date has passed.</p></div>';
   if(rem<=0)return '<div class="xp"><div class="xpg"><div><small>Topics left</small><b>0</b></div><div><small>Status</small><b class="ok">All done</b></div></div><p class="sub">Everything is finished. Use the time left to revise.</p></div>';
@@ -1663,7 +1665,7 @@ function nextExamsHtml(){
     var uc=(x.cks||[]).filter(validCk),r=ratio(uc.length?exStat(uc):allStat());
     var ds=d.toLocaleDateString('en-GB',d.getFullYear()!==tt.getFullYear()?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'long'});
     var tone=n<=7?'hot':(n<=30?'warm':'cool');
-    h+='<div class="nx-r"><div class="nx-d '+tone+'"><b>'+(n===0?'Today':n)+'</b><small>'+(n===0?'exam':(n===1?'day left':'days left'))+'</small></div><div class="nx-i"><span class="nx-n">'+esc(x.n)+'</span><span class="nx-t">'+ds+'</span><span class="nx-p"><span class="bar"><i style="width:'+r+'%"></i></span><b>'+r.toFixed(0)+'%</b></span></div></div>';
+    h+='<div class="nx-r"><div class="nx-d '+tone+'"><b>'+(n===0?'Today':n)+'</b><small>'+(n===0?'exam':(n===1?'day left':'days left'))+'</small></div><div class="nx-i"><span class="nx-n">'+esc(x.n)+'</span><span class="nx-t">'+ds+'</span><span class="nx-p"><span class="bar"><i style="width:'+r+'%"></i></span><b>'+r.toFixed(0)+'%</b></span></div><button class="nx-pl" type="button" data-act="explan" data-id="'+esc(x.id)+'" aria-expanded="'+(exPl[x.id]?'true':'false')+'">Plan '+(exPl[x.id]?'&#9652;':'&#9662;')+'</button>'+exPlanHtml(x)+'</div>';
   });
   return h+'</div></section>';
 }
@@ -1769,7 +1771,7 @@ function renderDash(){
   var exs=S.examList.slice().sort(function(a,b){if(!a.d&&!b.d)return 0;if(!a.d)return 1;if(!b.d)return -1;return a.d<b.d?-1:a.d>b.d?1:0});
   exs.forEach(function(x){
     var lh=leftHtml(x.d);
-    h+='<div class="exitem"><div class="ex"><div class="nm"><span>'+esc(x.n)+'</span><button class="x" type="button" data-act="delex" data-id="'+esc(x.id)+'" aria-label="Delete exam">×</button></div><div class="'+lh.c+'" id="lf-'+esc(x.id)+'">'+lh.h+'</div></div>'+exSummary(x)+exPlanHtml(x)+'</div>';
+    h+='<div class="exitem"><div class="ex"><div class="nm"><span>'+esc(x.n)+'</span><button class="x" type="button" data-act="delex" data-id="'+esc(x.id)+'" aria-label="Delete exam">×</button></div><div class="'+lh.c+'" id="lf-'+esc(x.id)+'">'+lh.h+'</div></div>'+exSummary(x)+'</div>';
   });
   if(!exs.length)h+='<p class="sub">No exams added yet.</p>';
   if(exAdd){
