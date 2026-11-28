@@ -34,5 +34,5 @@ self.addEventListener('notificationclick',function(e){
 });
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{}}catch(x){}
-  e.waitUntil(self.registration.showNotification(d.title||'StudyMate',{body:d.body||'Time to study',icon:'icon-192.png?v=2',badge:'icon-192.png?v=2',tag:'daily-reminder'}));
+  e.waitUntil(self.registration.showNotification(d.title||'StudyMate',{body:d.body||'Time to study',icon:'icon-192.png?v=2',badge:'icon-192.png?v=2',tag:'daily-reminder',renotify:true,vibrate:[200,100,200],requireInteraction:true}));
 });
