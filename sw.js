@@ -34,5 +34,10 @@ self.addEventListener('notificationclick',function(e){
 });
 self.addEventListener('push',function(e){
   var d={};try{d=e.data?e.data.json():{}}catch(x){}
-  e.waitUntil(self.registration.showNotification(d.title||'StudyMate',{body:d.body||'Time to study',icon:'icon-192.png?v=2',badge:'icon-192.png?v=2',tag:'daily-reminder',renotify:true,vibrate:[200,100,200],requireInteraction:true}));
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(cs){
+    var seen=cs.some(function(c){return c.visibilityState==='visible'&&c.focused});
+    var o={body:d.body||'Time to study',icon:'icon-192.png?v=2',badge:'icon-192.png?v=2',tag:d.tag||'daily-reminder',data:{url:d.url||'./'}};
+    if(d.chat&&seen){o.silent=true}else{o.renotify=true;o.vibrate=[200,100,200];if(!d.chat)o.requireInteraction=true}
+    return self.registration.showNotification(d.title||'StudyMate',o);
+  }));
 });
