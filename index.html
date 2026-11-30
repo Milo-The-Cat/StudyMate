@@ -1035,6 +1035,7 @@ function normalize(o){
     fin:(o.fin&&typeof o.fin==='object')?o.fin:{},
     cpush:o.npd?!!o.cpush:true,
     npd:true,
+    wkr:o.wkr!==false,
     pset:psetNorm(o.pset),
     pomo:(o.pomo&&typeof o.pomo==='object'&&(o.pomo.m==='f'||o.pomo.m==='b')&&+o.pomo.rem>0)?{m:o.pomo.m,end:+o.pomo.end||0,rem:+o.pomo.rem,round:Math.max(1,Math.floor(+o.pomo.round||1))}:{m:'f',end:0,rem:psetNorm(o.pset).f*60,round:1}
   };
@@ -2492,14 +2493,15 @@ function remNotify(title,body){
 var RP={busy:false,active:false,chat:false,t:''};
 function rpOk(){return !!(navigator.serviceWorker&&'PushManager' in window&&'Notification' in window)}
 function b64u(t){var p='='.repeat((4-t.length%4)%4),r=atob((t+p).replace(/-/g,'+').replace(/_/g,'/')),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+function wkSum(k){var t=0,d=new Date();for(var i=0;i<7;i++){t+=S[k][dkey(d)]||0;d.setDate(d.getDate()-1)}return Math.floor(t+(k==='log'?elapsed():0))}
 function rpSync(){
   if(!cmSb||!CM.user||!rpOk()||RP.busy)return;
-  var wantRem=!!S.rem.on,wantChat=!!S.cpush;
-  if(!wantRem&&!wantChat&&!RP.active&&!RP.chat)return;
+  var wantRem=!!S.rem.on,wantChat=!!S.cpush,wantWk=!!S.wkr;
+  if(!wantRem&&!wantChat&&!wantWk&&!RP.active&&!RP.chat)return;
   RP.busy=true;
   navigator.serviceWorker.ready.then(function(reg){
     return reg.pushManager.getSubscription().then(function(sub){
-      var need=(wantRem||wantChat)&&Notification.permission==='granted';
+      var need=(wantRem||wantChat||wantWk)&&Notification.permission==='granted';
       if(!need){
         RP.active=false;RP.chat=false;
         if(sub)return cmRun(cmSb.from('push_subs').update({enabled:false,chat:false}).eq('endpoint',sub.endpoint));
@@ -2511,7 +2513,7 @@ function rpSync(){
       });
       return get.then(function(sb){
         var j=sb.toJSON(),k=j.keys||{};
-        var row={endpoint:j.endpoint,user_id:CM.user.id,p256dh:k.p256dh,auth:k.auth,remind_time:S.rem.t,tz_min:-new Date().getTimezoneOffset(),enabled:wantRem,chat:wantChat};
+        var row={endpoint:j.endpoint,user_id:CM.user.id,p256dh:k.p256dh,auth:k.auth,remind_time:S.rem.t,tz_min:-new Date().getTimezoneOffset(),enabled:wantRem,chat:wantChat,weekly:wantWk,wk_sec:wkSum('log'),wk_topics:wkSum('dd'),wk_streak:streak(),wk_pct:+ratio(allStat()).toFixed(1),wk_at:new Date().toISOString()};
         if(todaySec()>0)row.last_sent=dkey(new Date());
         else if(RP.t&&RP.t!==S.rem.t)row.last_sent=null;
         RP.active=wantRem;RP.chat=wantChat;
@@ -2527,7 +2529,7 @@ document.addEventListener('click',function(){
   if(NPASK||!rpOk())return;
   try{
     if(Notification.permission!=='default'){NPASK=true;return}
-    if(!(S.rem.on||S.cpush))return;
+    if(!(S.rem.on||S.cpush||S.wkr))return;
     NPASK=true;
     var pr=Notification.requestPermission();
     var go=function(){RP.t='*';rpSync();try{render()}catch(e){}};
@@ -2555,7 +2557,8 @@ function remCard(){
   h+='<div class="remrow"><label class="nl" for="remt">Remind me at</label><input type="time" id="remt" class="remt" data-act="remtime" value="'+S.rem.t+'"></div>';
   h+='<div class="acts"><button class="btn" type="button" data-act="remtest">Send test</button></div>';
   h+='<div class="msg" id="remmsg" role="status"></div>';
-  h+='<p class="sub inst-h">A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.</p></section>';
+  h+='<p class="sub inst-h">A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.</p>';
+  h+='<div class="chead remwk" style="margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)"><div><b>Weekly report</b><p class="sub inst-h">A summary every Friday at 6 PM: time studied, topics done and streak.</p></div><button type="button" class="swt'+(S.wkr?' on':'')+'" role="switch" aria-checked="'+!!S.wkr+'" aria-label="Weekly report" data-act="wktoggle"><i></i></button></div></section>';
   return h;
 }
 function remMsg(t){var m=document.getElementById('remmsg');if(m)m.textContent=t}
@@ -2591,6 +2594,7 @@ app.addEventListener('click',function(e){
     return;
   }
   if(act==='exgo'){var xe=document.getElementById('examsec');if(xe)xe.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
+  if(act==='wktoggle'){S.wkr=!S.wkr;RP.t='*';save();render();rpSync();return}
   if(act==='remtoggle'||act==='remtest'){remClick(act);return}
   if(mngClick(el,act))return;
   if(act.indexOf('cm')===0){cmClick(el,act);return}
