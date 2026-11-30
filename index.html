@@ -1015,7 +1015,7 @@ function normalize(o){
     rev:(o.rev&&typeof o.rev==='object')?o.rev:{},
     now:(o.now&&typeof o.now==='object')?o.now:{},
     wch:(o.wch&&typeof o.wch==='object')?o.wch:{},
-    rem:{on:!!(o.rem&&o.rem.on),t:(o.rem&&typeof o.rem.t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(o.rem.t))?o.rem.t:'18:00'},
+    rem:{on:o.npd?!!(o.rem&&o.rem.on):true,t:(o.rem&&typeof o.rem.t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(o.rem.t))?o.rem.t:'18:00'},
     remLast:typeof o.remLast==='string'?o.remLast:'',
     share:o.share!==false,
     anim:(typeof o.anim==='string'&&/^[A-P]$/.test(o.anim))?o.anim:'A',
@@ -1033,7 +1033,8 @@ function normalize(o){
     dd:(o.dd&&typeof o.dd==='object')?o.dd:{},
     mt:(+o.mt>0)?+o.mt:0,
     fin:(o.fin&&typeof o.fin==='object')?o.fin:{},
-    cpush:!!o.cpush,
+    cpush:o.npd?!!o.cpush:true,
+    npd:true,
     pset:psetNorm(o.pset),
     pomo:(o.pomo&&typeof o.pomo==='object'&&(o.pomo.m==='f'||o.pomo.m==='b')&&+o.pomo.rem>0)?{m:o.pomo.m,end:+o.pomo.end||0,rem:+o.pomo.rem,round:Math.max(1,Math.floor(+o.pomo.round||1))}:{m:'f',end:0,rem:psetNorm(o.pset).f*60,round:1}
   };
@@ -2521,6 +2522,18 @@ function rpSync(){
   }).catch(function(){}).then(function(){RP.busy=false});
 }
 setInterval(rpSync,60000);
+var NPASK=false;
+document.addEventListener('click',function(){
+  if(NPASK||!rpOk())return;
+  try{
+    if(Notification.permission!=='default'){NPASK=true;return}
+    if(!(S.rem.on||S.cpush))return;
+    NPASK=true;
+    var pr=Notification.requestPermission();
+    var go=function(){RP.t='*';rpSync();try{render()}catch(e){}};
+    if(pr&&pr.then)pr.then(go);else go();
+  }catch(e){}
+},true);
 function remCheck(){
   if(RP.active)return;
   var today=dkey(new Date());
