@@ -228,6 +228,12 @@ a{color:inherit;text-decoration:none}
 .cm-bellrow .sub{flex:1 1 200px;margin:0;font-size:.8rem}
 .cm-bell{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:99px;padding:7px 14px;font:inherit;font-size:.82rem;cursor:pointer;min-height:38px}
 .cm-bell svg{width:16px;height:16px}.cm-bell.on{border-color:var(--accent);color:var(--accent)}.cm-bell.off{color:var(--muted,var(--fg));opacity:.8}
+.adadd-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.adadd-h h2{margin:0 0 2px}.adadd-h .sub{margin:0}
+.adadd-f{display:grid;gap:4px;margin-top:12px}
+.adadd-r{margin-top:12px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:14px;padding:14px;display:grid;gap:6px}
+.adadd-kv{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)}
+.adadd-kv span{color:var(--muted,var(--fg));opacity:.8;font-size:.85rem}.adadd-kv code{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
 .cm-tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
 .rm-u{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.rm-u:first-child{border-top:0}
 .rm-u .cm-av{flex:none}.rm-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rm-m b{font-weight:600}.rm-m small{color:var(--muted)}
@@ -3094,7 +3100,7 @@ window.addEventListener('pagehide',function(){syFlush()});
 
 
 /* ===== Admin page (#admin) — protected by Supabase policies, not by this code ===== */
-var AD={adm:null,rp:null,ok2:'',lmsg:'',lbusy:false,ok:null,loading:false,tab:'users',users:[],prof:{},stats:{},groups:[],mem:[],msgs:[],gsel:null,arm:null,err:'',view:null,code:null,codeMsg:''};
+var AD={na:{open:false,name:'',email:'',pw:'',busy:false,err:'',res:null,msg:''},adm:null,rp:null,ok2:'',lmsg:'',lbusy:false,ok:null,loading:false,tab:'users',users:[],prof:{},stats:{},groups:[],mem:[],msgs:[],gsel:null,arm:null,err:'',view:null,code:null,codeMsg:''};
 function adLogin(){
   var e0=(document.getElementById('ad-email')||{}).value||'';
   app.innerHTML='<div class="narrow"><section class="card cm-auth"><h2>Admin sign in</h2><label class="cm-l" for="ad-email">Email</label><input class="cm-in" id="ad-email" type="email" autocomplete="email" data-act="adin" placeholder="you@example.com"><label class="cm-l" for="ad-pass">Password</label><input class="cm-in" id="ad-pass" type="password" autocomplete="current-password" data-act="adin" placeholder="Password">'+(AD.lmsg?'<p class="cm-note err" role="status">'+esc(AD.lmsg)+'</p>':'')+'<button class="btn pri" type="button" data-act="adlogin"'+(AD.lbusy?' disabled':'')+'>'+(AD.lbusy?'Signing in…':'Sign in')+'</button></section></div>';
@@ -3177,6 +3183,7 @@ function renderAdmin(){
   h+='<div class="cm-tabs">'+[['users','Users'],['groups','Groups'],['chats','Chats']].map(function(t){return '<button type="button" class="'+(AD.tab===t[0]?'on':'')+'" data-act="adtab" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'<button type="button" data-act="adref">Refresh</button><button type="button" data-act="adout">Sign out</button></div>';
   function btn(label,a,id,extra){var armed=AD.arm===a+':'+id;return '<button type="button" class="adb d'+(armed?' arm':'')+'" data-act="'+a+'" data-id="'+esc(id)+'"'+(extra||'')+'>'+(armed?'Sure?':label)+'</button>'}
   if(AD.tab==='users'){
+    h+=adAddHtml();
     h+='<div class="adtb"><table><tr><th>Name</th><th>Email</th><th>Progress</th><th>Today</th><th>Streak</th><th>Last seen</th><th>Sharing</th><th></th></tr>';
     AD.users.slice().sort(function(a,b){return new Date(b.last_sign_in_at||b.created_at)-new Date(a.last_sign_in_at||a.created_at)}).forEach(function(u){
       var st=AD.stats[u.id]||{},seen=st.updated_at||u.last_sign_in_at,days=seen?Math.floor((Date.now()-new Date(seen))/864e5):null;
@@ -3209,7 +3216,54 @@ function renderAdmin(){
   }
   app.innerHTML=h+'</div>';
 }
+function adGenPw(){var a='abcdefghjkmnpqrstuvwxyz23456789',s='',i;try{var r=new Uint32Array(8);crypto.getRandomValues(r);for(i=0;i<8;i++)s+=a[r[i]%a.length]}catch(e){for(i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)]}return s+'7'}
+/* admin add-account field typing (keeps values while the card re-renders) */
+app.addEventListener('input',function(e){var el=e.target;if(el.dataset&&el.dataset.act==='adnain'&&el.dataset.k){AD.na[el.dataset.k]=el.value}});
+function adAddHtml(){
+  var n=AD.na;
+  var h='<section class="card adadd"><div class="adadd-h"><div><h2>Add account</h2><p class="sub">Create an account for a friend. No code or email verification needed.</p></div><button class="btn'+(n.open?'':' pri')+'" type="button" data-act="adnatog">'+(n.open?'Close':'+ Add account')+'</button></div>';
+  if(n.open&&!n.res){
+    h+='<div class="adadd-f"><label class="cm-l" for="ad-nn">Name</label><input class="cm-in" id="ad-nn" type="text" maxlength="30" autocomplete="off" data-act="adnain" data-k="name" placeholder="Friend\'s name" value="'+esc(n.name)+'">';
+    h+='<label class="cm-l" for="ad-ne">Email</label><input class="cm-in" id="ad-ne" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" data-act="adnain" data-k="email" placeholder="friend@gmail.com" value="'+esc(n.email)+'">';
+    h+='<label class="cm-l" for="ad-np2">Temporary password</label><div class="cm-row"><input class="cm-in" id="ad-np2" type="text" autocomplete="off" spellcheck="false" data-act="adnain" data-k="pw" value="'+esc(n.pw)+'"><button class="btn" type="button" data-act="adnagen">Generate</button></div>';
+    if(n.err)h+='<p class="cm-note err" role="alert">'+esc(n.err)+'</p>';
+    h+='<div class="cm-row"><button class="btn pri" type="button" data-act="adnamk"'+(n.busy?' disabled':'')+'>'+(n.busy?'Creating…':'Create account')+'</button></div></div>';
+  }
+  if(n.res){
+    h+='<div class="adadd-r"><b>Account created. Send these to your friend:</b><div class="adadd-kv"><span>Website</span><code>milo-the-cat.github.io/StudyMate</code></div><div class="adadd-kv"><span>Email</span><code>'+esc(n.res.email)+'</code></div><div class="adadd-kv"><span>Password</span><code>'+esc(n.res.pw)+'</code></div><div class="cm-row"><button class="btn pri" type="button" data-act="adnacp">Copy message</button><button class="btn" type="button" data-act="adnadone">Done</button></div>'+(n.msg?'<p class="cm-note ok" role="status">'+esc(n.msg)+'</p>':'')+'</div>';
+  }
+  return h+'</section>';
+}
+function adAddMake(){
+  var n=AD.na,email=(n.email||'').trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){n.err='Enter a valid email.';renderAdmin();return}
+  if((n.pw||'').length<6){n.err='Password must be at least 6 characters.';renderAdmin();return}
+  n.err='';n.busy=true;renderAdmin();
+  var inv;try{inv=Promise.resolve(cmSb.functions.invoke('admin-create-user',{body:{email:email,password:n.pw,name:(n.name||'').trim()}}))}catch(x){inv=Promise.reject(x)}
+  inv.then(function(r){
+    n.busy=false;
+    var d=r&&r.data,er=r&&r.error;
+    if(er||!d||!d.ok){
+      var m='Could not create the account.';
+      try{if(er&&er.context&&er.context.json){er.context.json().then(function(j){n.err=(j&&j.error)||m;renderAdmin()}).catch(function(){n.err=m;renderAdmin()});return}}catch(x){}
+      n.err=(d&&d.error)||m;renderAdmin();return;
+    }
+    n.res={email:email,pw:n.pw};n.msg='';n.name='';n.email='';
+    AD.ok=null;AD.loading=false;
+    renderAdmin();
+  }).catch(function(){n.busy=false;n.err='Could not reach the server. Try again.';renderAdmin()});
+}
 function adClick(el,a){
+  if(a==='adnatog'){var q=AD.na;q.open=!q.open;if(q.open&&!q.pw)q.pw=adGenPw();q.err='';q.res=null;renderAdmin();return true}
+  if(a==='adnagen'){AD.na.pw=adGenPw();renderAdmin();return true}
+  if(a==='adnamk'){adAddMake();return true}
+  if(a==='adnadone'){AD.na.res=null;AD.na.open=false;AD.na.pw='';AD.na.msg='';renderAdmin();return true}
+  if(a==='adnacp'){
+    var t='StudyMate: https://milo-the-cat.github.io/StudyMate\nEmail: '+AD.na.res.email+'\nPassword: '+AD.na.res.pw+'\n(Please change your password after you sign in.)';
+    var ok=function(){AD.na.msg='Copied. Paste it in a message to your friend.';renderAdmin()},no=function(){AD.na.msg='Could not copy. Select the details and copy them by hand.';renderAdmin()};
+    try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}
+    return true;
+  }
   var id=el.dataset.id;
   if(a==='adrole'){
     var rk='adrole:'+id;
