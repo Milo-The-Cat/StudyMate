@@ -782,6 +782,7 @@ html.gated body{overflow:hidden}
 /* ===== Animation picker + big canvas ===== */
 .pix.big{height:130px;max-width:560px;margin-top:10px}
 .overall.vx .ov .bar{display:none}
+.langseg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px;margin-bottom:6px}.langseg button{font:inherit;font-size:.85rem;border:0;background:transparent;color:var(--fg);border-radius:99px;padding:7px 18px;cursor:pointer;min-height:36px}.langseg button.on{background:var(--accent);color:var(--accent-ink,#06292e);font-weight:700}
 .palh{margin:18px 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .anopt{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:2px solid var(--line);background:var(--bg);text-align:left;min-width:0}
 .anopt b{color:var(--accent);font-size:1rem;flex:0 0 auto;width:1.2em}
@@ -1037,6 +1038,7 @@ function normalize(o){
     cpush:o.npd?!!o.cpush:true,
     npd:true,
     wkr:o.wkr!==false,
+    lang:o.lang==='bn'?'bn':'en',
     pset:psetNorm(o.pset),
     pomo:(o.pomo&&typeof o.pomo==='object'&&(o.pomo.m==='f'||o.pomo.m==='b')&&+o.pomo.rem>0)?{m:o.pomo.m,end:+o.pomo.end||0,rem:+o.pomo.rem,round:Math.max(1,Math.floor(+o.pomo.round||1))}:{m:'f',end:0,rem:psetNorm(o.pset).f*60,round:1}
   };
@@ -3665,7 +3667,7 @@ palApply();
 var palSheet=document.createElement('div');palSheet.className='palsheet';palSheet.setAttribute('role','dialog');palSheet.setAttribute('aria-label','Colour theme');
 document.body.appendChild(palSheet);
 function palPaint(){
-  var h='<div class="palcard"><div class="chead"><h2>Themes</h2><button class="x" type="button" data-pal-close aria-label="Close">×</button></div><div class="palgrid">';
+  var h='<div class="palcard"><div class="chead"><h2>Themes</h2><button class="x" type="button" data-pal-close aria-label="Close">×</button></div><h3 class="palh" style="margin-top:4px">Language</h3><div class="langseg" role="group" aria-label="Language"><button type="button" class="'+(S.lang==='bn'?'':'on')+'" data-lang="en" aria-pressed="'+(S.lang!=='bn')+'">English</button><button type="button" class="'+(S.lang==='bn'?'on':'')+'" data-lang="bn" aria-pressed="'+(S.lang==='bn')+'">বাংলা</button></div><div class="palgrid">';
   PALS.forEach(function(p){
     h+='<button type="button" class="palopt'+(p.k===curPal?' on':'')+'" data-pal-k="'+p.k+'" aria-pressed="'+(p.k===curPal)+'"><span class="sw" style="background:linear-gradient(135deg,'+p.a+','+p.b+')"></span><span><b>'+p.n+'</b><small>'+(p.t||(p.k?'Light and dark':'Default'))+'</small></span></button>';
   });
@@ -3676,6 +3678,8 @@ function palPaint(){
 function palOpen(o){palPaint();palSheet.classList.toggle('open',o)}
 palSheet.addEventListener('click',function(e){
   if(e.target===palSheet||e.target.closest('[data-pal-close]')){palOpen(false);return}
+  var lg=e.target.closest('[data-lang]');
+  if(lg){setLang(lg.getAttribute('data-lang'));return}
   var an=e.target.closest('[data-an-k]');
   if(an){S.anim=an.getAttribute('data-an-k');save();AN.key='';PIX.shown=0;palPaint();if(cur==='dash')render();else if(!PIX.raf)PIX.raf=requestAnimationFrame(pixFrame);return}
   var b=e.target.closest('[data-pal-k]');
@@ -3760,6 +3764,93 @@ palBtn.addEventListener('click',function(){palOpen(true)});
   },{passive:true});
   window.appRefresh=go;
 })();
+/* ===== Language (English / বাংলা) ===== */
+var BN={
+"Dashboard":"ড্যাশবোর্ড","Add / hide":"যোগ / লুকাও","Add / hide subjects":"সাবজেক্ট যোগ / লুকাও","Community":"কমিউনিটি","Admin":"অ্যাডমিন","Focus":"ফোকাস","Chat":"চ্যাট","Study room":"স্টাডি রুম",
+"Overall Progress":"সামগ্রিক অগ্রগতি","Overall progress":"সামগ্রিক অগ্রগতি","Overall":"সামগ্রিক","Study time":"পড়ার সময়","Study streak":"পড়ার ধারা","Streak":"ধারা","Today":"আজ","This week":"এই সপ্তাহ","Last 7 days":"গত ৭ দিন","Total time":"মোট সময়","Total study":"মোট পড়া",
+"Today's goal":"আজকের লক্ষ্য","Daily target in minutes":"দৈনিক লক্ষ্য (মিনিটে)","Start studying":"পড়া শুরু করো","Start":"শুরু","Pause":"থামাও","Reset":"রিসেট","Break":"বিরতি","Long break":"লম্বা বিরতি","Set timer length":"টাইমারের সময় ঠিক করো","Set time":"সময় ঠিক করো",
+"Subject progress":"সাবজেক্টের অগ্রগতি","Subjects":"সাবজেক্ট","Your subjects":"তোমার সাবজেক্ট","Ready-made subjects":"তৈরি করা সাবজেক্ট","Create your own":"নিজে বানাও","Type the subject, papers and chapters yourself":"সাবজেক্ট, পত্র আর অধ্যায় নিজে লিখে নাও","+ Add subject":"+ সাবজেক্ট যোগ করো","Save subject":"সাবজেক্ট সেভ করো","Subject name":"সাবজেক্টের নাম","Paper name":"পত্রের নাম","Chapter name":"অধ্যায়ের নাম","+ Add chapter":"+ অধ্যায় যোগ করো","+ Add another paper":"+ আরেকটা পত্র যোগ করো","Remove paper":"পত্র সরাও","Remove chapter":"অধ্যায় সরাও","Hide":"লুকাও","Show":"দেখাও","Hidden":"লুকানো","Added":"যোগ হয়েছে","Add":"যোগ করো","Edit":"এডিট","Delete":"মুছো","Cancel":"বাতিল","Close":"বন্ধ করো","Save":"সেভ","Done":"শেষ","Back":"পেছনে","Next":"পরের","Copy":"কপি","Refresh":"রিফ্রেশ","Loading…":"লোড হচ্ছে…","Connecting…":"সংযোগ হচ্ছে…","Refreshing…":"রিফ্রেশ হচ্ছে…","Pull to refresh":"টেনে রিফ্রেশ করো","Release to refresh":"ছেড়ে দিলে রিফ্রেশ হবে",
+"Next exams":"পরের পরীক্ষা","Exam Countdown":"পরীক্ষার কাউন্টডাউন","Exam date":"পরীক্ষার তারিখ","Exam name":"পরীক্ষার নাম","Delete exam":"পরীক্ষা মুছো","No exams added yet.":"এখনো কোনো পরীক্ষা যোগ করা হয়নি।","Add an exam in Exam Countdown below.":"নিচের পরীক্ষার কাউন্টডাউনে একটা পরীক্ষা যোগ করো।","Add an exam date below to get a daily study plan.":"দৈনিক পড়ার প্ল্যান পেতে নিচে পরীক্ষার তারিখ দাও।","Set the exam date to see your plan.":"প্ল্যান দেখতে পরীক্ষার তারিখ দাও।","This exam date has passed.":"এই পরীক্ষার তারিখ পেরিয়ে গেছে।","Everything is finished. Use the time left to revise.":"সব শেষ। বাকি সময় রিভিশনে কাজে লাগাও।","exam today":"আজ পরীক্ষা","no date":"তারিখ নেই","None scheduled":"কিছু নির্ধারিত নেই",
+"Daily reminder":"দৈনিক রিমাইন্ডার","Weekly report":"সাপ্তাহিক রিপোর্ট","Remind me at":"কখন মনে করাব","Send test":"টেস্ট পাঠাও","A summary every Friday at 6 PM: time studied, topics done and streak.":"প্রতি শুক্রবার সন্ধ্যা ৬টায় একটা সারাংশ: কত পড়লে, কত টপিক শেষ, আর ধারা।",
+"Revision queue":"রিভিশনের তালিকা","Revise today":"আজ রিভিশন","Revised":"রিভিশন হয়েছে","Add a revision":"রিভিশন যোগ করো","Nothing to revise today. Nice work!":"আজ রিভিশনের কিছু নেই। দারুণ কাজ!","Finished chapters with no revision yet will show up here.":"শেষ করা অধ্যায়, যেগুলোর রিভিশন এখনো হয়নি, এখানে দেখা যাবে।","Study heatmap":"পড়ার হিটম্যাপ","Badges":"ব্যাজ","Tap a badge to see what it needs.":"কী লাগবে দেখতে একটা ব্যাজে চাপো।","Active today":"আজ সক্রিয়","Days studied":"পড়ার দিন","Best day:":"সেরা দিন:","Keep it going":"চালিয়ে যাও","Keep going! Your hard work will pay off.":"এগিয়ে যাও! তোমার পরিশ্রম কাজে লাগবে।",
+"Chapters done":"শেষ করা অধ্যায়","Topics":"টপিক","Topics left":"বাকি টপিক","All topics done":"সব টপিক শেষ","Weak chapter":"দুর্বল অধ্যায়","Progress":"অগ্রগতি","Status":"অবস্থা","Target":"লক্ষ্য","Finished":"শেষ","finished":"শেষ","chapters left":"অধ্যায় বাকি","chapters per day":"দিনে অধ্যায়","min":"মিনিট",
+"Mon":"সোম","Tue":"মঙ্গল","Wed":"বুধ","Thu":"বৃহ","Fri":"শুক্র","Sat":"শনি","Sun":"রবি",
+"Language":"ভাষা","App text language":"অ্যাপের লেখার ভাষা","Themes":"থিম","Themes & animation":"থিম ও অ্যানিমেশন","Progress animation":"অগ্রগতির অ্যানিমেশন","Switch theme":"লাইট / ডার্ক বদলাও","Theme":"মোড","Light mode":"লাইট মোড","Sign out":"সাইন আউট","Sign out?":"সাইন আউট করবে?","Sign in":"সাইন ইন","Create account":"অ্যাকাউন্ট খোলো","Sign in to continue. Your progress syncs to your account.":"চালিয়ে যেতে সাইন ইন করো। তোমার অগ্রগতি অ্যাকাউন্টে সিঙ্ক হয়।","Forgot password?":"পাসওয়ার্ড ভুলে গেছ?","Email":"ইমেইল","Password":"পাসওয়ার্ড","Your name":"তোমার নাম","Invite code":"ইনভাইট কোড","Change password":"পাসওয়ার্ড বদলাও","New password":"নতুন পাসওয়ার্ড","Reset password":"পাসওয়ার্ড রিসেট","Reset your password":"পাসওয়ার্ড রিসেট করো","Back to sign in":"সাইন ইনে ফিরে যাও","Send code":"কোড পাঠাও","Set new password":"নতুন পাসওয়ার্ড দাও","Check your email":"ইমেইল দেখো","6-digit code":"৬ সংখ্যার কোড","Verify and continue":"যাচাই করে এগোও","Verify your email":"ইমেইল যাচাই করো","Resend code":"আবার কোড পাঠাও","Use a different email":"অন্য ইমেইল ব্যবহার করো","Getting your chapters ready…":"তোমার অধ্যায়গুলো তৈরি হচ্ছে…","Made by Azmain (DC-27)":"তৈরি করেছে আজমাইন (DC-27)",
+"Groups":"গ্রুপ","Your groups":"তোমার গ্রুপ","Group name":"গ্রুপের নাম","Create a group":"গ্রুপ খোলো","Join":"যোগ দাও","Join with an invite code":"ইনভাইট কোড দিয়ে যোগ দাও","Members":"সদস্য","Leaderboard":"লিডারবোর্ড","Studying now":"এখন পড়ছে","Write a message":"মেসেজ লেখো","Send":"পাঠাও","No groups yet.":"এখনো কোনো গ্রুপ নেই।","No messages yet. Say hello!":"এখনো কোনো মেসেজ নেই। হ্যালো বলো!","No messages in this group.":"এই গ্রুপে কোনো মেসেজ নেই।","You are not in a group yet. Create one or join with an invite code.":"তুমি এখনো কোনো গ্রুপে নেই। একটা খোলো বা ইনভাইট কোড দিয়ে যোগ দাও।","Friends in this group who are studying right now":"এই গ্রুপের যে বন্ধুরা এখন পড়ছে","Last seen":"শেষ দেখা","Sharing":"শেয়ার করছে",
+"Add account":"অ্যাকাউন্ট যোগ করো","+ Add account":"+ অ্যাকাউন্ট যোগ করো","Create an account for a friend. No code or email verification needed.":"বন্ধুর জন্য অ্যাকাউন্ট খোলো। কোড বা ইমেইল যাচাই লাগবে না।","Temporary password":"সাময়িক পাসওয়ার্ড","Generate":"বানাও","Copy message":"মেসেজ কপি করো","Total users":"মোট ইউজার",
+"Install app":"অ্যাপ ইনস্টল করো","Add to Home Screen":"হোম স্ক্রিনে যোগ করো","Add to Home screen":"হোম স্ক্রিনে যোগ করো","Sync now":"এখন সিঙ্ক করো","Not found":"পাওয়া যায়নি","Could not load":"লোড করা যায়নি","There is nothing here.":"এখানে কিছু নেই।","Name":"নাম","Subject":"সাবজেক্ট","Chapter":"অধ্যায়","Light":"লাইট","Dark":"ডার্ক",
+"Enter your email. We will send a 6-digit code.":"তোমার ইমেইল দাও। আমরা ৬ সংখ্যার কোড পাঠাব।","Did not get the code? Send again":"কোড পাওনি? আবার পাঠাও","What are you studying?":"তুমি কী পড়ছ?","No subject (just Pomodoro)":"কোনো সাবজেক্ট নয় (শুধু পোমোডোরো)","No subjects chosen":"কোনো সাবজেক্ট বাছা হয়নি","Choose subjects":"সাবজেক্ট বাছো"
+};
+var DAYS_BN={0:'শূন্য'};
+var BNR=[
+ [/^(\d+) days?$/,'$1 দিন'],
+ [/^(\d+)h (\d+)m$/,'$1 ঘণ্টা $2 মিনিট'],
+ [/^(\d+)h$/,'$1 ঘণ্টা'],
+ [/^(\d+)m$/,'$1 মিনিট'],
+ [/^(\d+) of (\d+) chapters completed$/,'$1 / $2টি অধ্যায় সম্পন্ন'],
+ [/^(\d+) chapters? left$/,'$1টি অধ্যায় বাকি'],
+ [/^(\d+) topics? left$/,'$1টি টপিক বাকি'],
+ [/^(\d+) papers?$/,'$1টি পত্র'],
+ [/^(\d+) chapters$/,'$1টি অধ্যায়'],
+ [/^(\d+)\/(\d+) chapters$/,'$1/$2টি অধ্যায়'],
+ [/^(\d+)s$/,'$1 সেকেন্ড'],
+ [/^(\d+) revisions?$/,'$1টি রিভিশন'],
+ [/^Studying: (.+)$/,'পড়ছি: $1'],
+ [/^Round (\d+) of (\d+)$/,'রাউন্ড $1 / $2']
+];
+var BN2={"Good morning":"শুভ সকাল","Good afternoon":"শুভ দুপুর","Good evening":"শুভ সন্ধ্যা","Good night":"শুভ রাত্রি","Good start":"ভালো শুরু","Set your name":"তোমার নাম দাও","Manage":"পরিচালনা","Together":"একসাথে","Today's plan":"আজকের প্ল্যান","Let's begin":"চলো শুরু করি","1st paper":"১ম পত্র","2nd paper":"২য় পত্র","+ Add exam":"+ পরীক্ষা যোগ করো","All":"সব","All chapters":"সব অধ্যায়","All clear":"সব ঠিক আছে","Needs revision":"রিভিশন দরকার","Weak only":"শুধু দুর্বল","Studying":"পড়ছি","Mark done":"শেষ করো","Mark weak":"দুর্বল চিহ্নিত করো","Mark whole chapter as done":"পুরো অধ্যায় শেষ করো","Mark a whole chapter or a single topic as weak.":"পুরো অধ্যায় বা একটা টপিক দুর্বল হিসেবে চিহ্নিত করো।","Topics done":"শেষ করা টপিক","No study time":"পড়ার সময় নেই","No tasks for today. Add one below.":"আজকের জন্য কোনো কাজ নেই। নিচে একটা যোগ করো।","Add a task for today":"আজকের জন্য একটা কাজ যোগ করো","New task":"নতুন কাজ","Nothing saved for this day. Pick a chapter above and press Start studying.":"এই দিনের কিছু সেভ হয়নি। উপরে একটা অধ্যায় বেছে পড়া শুরু করো।","Tick your first topic and your journey starts.":"প্রথম টপিকে টিক দাও, তোমার যাত্রা শুরু।","vs previous 7 days":"আগের ৭ দিনের তুলনায়","or":"বা","Skip":"বাদ দাও","View":"দেখো","More":"আরও","Less":"কম","Study with friends. Join a private group to see each other's progress and chat.":"বন্ধুদের সাথে পড়ো। প্রাইভেট গ্রুপে যোগ দিয়ে একে অপরের অগ্রগতি দেখো আর চ্যাট করো।","Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.":"এইচএসসির বাইরে? নিজের সাবজেক্ট পত্র, অধ্যায় আর টপিক সহ যোগ করো। যেগুলো লাগবে না সেগুলো লুকাও।","A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.":"এই সময়ের মধ্যে না পড়লে একটা মনে করিয়ে দেওয়া। সাইন ইন থাকলে অ্যাপ বন্ধ থাকলেও আসে। নোটিফিকেশন বন্ধ থাকলে অ্যাপ খুললে ব্যানার দেখাবে।","Finish a chapter and it will show up here to revise after 1, 3, 7 and 14 days.":"একটা অধ্যায় শেষ করলে ১, ৩, ৭ আর ১৪ দিন পর রিভিশনের জন্য এখানে দেখা যাবে।","Backup & Restore":"ব্যাকআপ ও রিস্টোর","Copy backup":"ব্যাকআপ কপি করো","Download file":"ফাইল ডাউনলোড","Restore":"রিস্টোর","Restore from file":"ফাইল থেকে রিস্টোর","Keep a backup file somewhere safe.":"ব্যাকআপ ফাইল কোথাও নিরাপদে রাখো।","Copy or paste backup text":"ব্যাকআপ লেখা কপি বা পেস্ট করো","Colour theme":"রঙের থিম","Light and dark":"লাইট ও ডার্ক","Light only":"শুধু লাইট","Dark only":"শুধু ডার্ক","Default":"ডিফল্ট","Round 1 of 4":"রাউন্ড ১ / ৪","Studying:":"পড়ছি:","Pomodoro":"পোমোডোরো","Round":"রাউন্ড","HSC Exam":"এইচএসসি পরীক্ষা","Needs revision (0)":"রিভিশন দরকার (০)","Weak topics (0)":"দুর্বল টপিক (০)","The community service did not load. Check your internet connection and reload the page.":"কমিউনিটি সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিলোড করো।"};
+for(var k in BN2)BN[k]=BN2[k];
+var TXW=new WeakMap(),AXW=new WeakMap(),TRA=['placeholder','aria-label','title'];
+function trStr(s){
+  var t=s.trim();if(!t)return null;
+  var b=BN[t];if(b===undefined){for(var i=0;i<BNR.length;i++){if(BNR[i][0].test(t)){b=t.replace(BNR[i][0],BNR[i][1]);break}}}
+  return b===undefined?null:s.replace(t,b);
+}
+function trText(n){
+  var r=TXW.get(n);
+  if(r&&n.nodeValue===r.b){if(S.lang!=='bn'){n.nodeValue=r.o;TXW.delete(n)}return}
+  if(r)TXW.delete(n);
+  if(S.lang!=='bn')return;
+  var o=n.nodeValue,b=trStr(o);
+  if(b!==null&&b!==o){TXW.set(n,{o:o,b:b});n.nodeValue=b}
+}
+function trAttrs(el){
+  var m=AXW.get(el);
+  TRA.forEach(function(a){
+    if(!el.hasAttribute(a))return;
+    var v=el.getAttribute(a),r=m&&m[a];
+    if(r&&v===r.b){if(S.lang!=='bn'){el.setAttribute(a,r.o);delete m[a]}return}
+    if(r)delete m[a];
+    if(S.lang!=='bn')return;
+    var b=trStr(v);
+    if(b!==null&&b!==v){if(!m){m={};AXW.set(el,m)}m[a]={o:v,b:b};el.setAttribute(a,b)}
+  });
+}
+function trWalk(root){
+  if(!root)return;
+  if(root.nodeType===3){trText(root);return}
+  if(root.nodeType!==1)return;
+  var tg=root.tagName;if(tg==='SCRIPT'||tg==='STYLE')return;
+  trAttrs(root);
+  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(trAttrs);
+  var w=document.createTreeWalker(root,4,null),n;
+  while((n=w.nextNode())){var p=n.parentNode&&n.parentNode.tagName;if(p==='SCRIPT'||p==='STYLE'||p==='TEXTAREA')continue;trText(n)}
+}
+var trCfg={childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:TRA},trObs=null;
+function trRun(f){if(trObs)trObs.disconnect();try{f()}finally{if(trObs)trObs.observe(document.body,trCfg)}}
+trObs=new MutationObserver(function(ms){
+  trRun(function(){
+    ms.forEach(function(m){
+      if(m.type==='childList')m.addedNodes.forEach(trWalk);
+      else if(m.type==='characterData')trText(m.target);
+      else if(m.type==='attributes')trAttrs(m.target);
+    });
+  });
+});
+function trAll(){trRun(function(){trWalk(document.body)});document.documentElement.lang=S.lang==='bn'?'bn':'en'}
+function setLang(l){S.lang=l==='bn'?'bn':'en';save();trAll();try{palPaint()}catch(e){}trAll()}
+trAll();
+
 cmInit();document.documentElement.classList.remove('pre');
 setInterval(cmPushStats,60000);
 route();
