@@ -2737,7 +2737,7 @@ function cmVal(id){var e=cmEl(id);return e?e.value:''}
 /* ===== Login gate: everyone must sign in ===== */
 var GT_CAP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>';
 var GT_TIPS=['Small steps every day add up.','Revise yesterday\'s topic before starting a new one.','Take a 5 minute break after every 50 minutes.','Start with the hardest chapter while your mind is fresh.','Teach a topic to a friend. If you can explain it, you know it.','Sleep well. Memory is built at night.','Solve past questions after finishing a chapter.','Write short notes in your own words.','Drink water and stretch between sessions.','Consistency beats long, rare study days.'],GT_TI=Math.floor(Math.random()*10);
-var GT={mode:'in',msg:'',err:false,busy:false,verify:''},gtEl=null,gtKey='';
+var GT={mode:'in',msg:'',err:false,busy:false,verify:'',fp:0,fpe:''},gtEl=null,gtKey='';
 function gtOn(){return !!(SB_URL&&SB_KEY&&cmSb)}
 function gtHtml(){
   if(!CM.ready)return '<div class="gt-c gt-ld"><div class="gt-logo" aria-hidden="true">'+GT_CAP+'</div><div class="gt-bars" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><div class="gt-wm">StudyMate</div><div class="sub">Getting your chapters ready…</div><div class="gt-tip" id="gt-tip" aria-live="off">'+esc(GT_TIPS[GT_TI%GT_TIPS.length])+'</div><div class="gt-ldf">Made by Azmain (DC-27)</div></div>';
@@ -2749,6 +2749,18 @@ function gtHtml(){
     v+='<p class="sub gt-n"><a href="#" data-gt-resend>Resend code</a> · <a href="#" data-gt-back>Use a different email</a></p>';
     return v+'<p class="sub gt-f">Made by Azmain (DC-27)</p></div>';
   }
+  if(GT.fp===1||GT.fp===2){
+    var f='<div class="gt-c card"><div class="gt-logo" aria-hidden="true">'+GT_CAP+'</div><h1 class="gt-t">'+(GT.fp===1?'Reset your password':'Check your email')+'</h1>';
+    if(GT.fp===1){
+      f+='<p class="sub gt-s">Enter your email. We will send a 6-digit code.</p><label class="cm-l" for="gt-fe">Email</label><input class="cm-in" id="gt-fe" type="email" autocomplete="email" placeholder="you@example.com">';
+    }else{
+      f+='<p class="sub gt-s">We sent a code to <b>'+esc(GT.fpe)+'</b>.</p><label class="cm-l" for="gt-fc">6-digit code</label><input class="cm-in" id="gt-fc" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" style="letter-spacing:4px;text-align:center;font-size:1.2em"><label class="cm-l" for="gt-fn">New password</label><input class="cm-in" id="gt-fn" type="password" autocomplete="new-password" placeholder="At least 6 characters">';
+    }
+    if(GT.msg)f+='<p class="cm-note '+(GT.err?'err':'ok')+'" role="status">'+esc(GT.msg)+'</p>';
+    f+='<button class="btn pri gt-go" type="button" '+(GT.fp===1?'data-gt-fpsend':'data-gt-fpset')+(GT.busy?' disabled':'')+'>'+(GT.fp===1?'Send code':'Set new password')+'</button>';
+    f+='<p class="sub gt-n">'+(GT.fp===2?'<a href="#" data-gt-fpsend2>Did not get the code? Send again</a> · ':'')+'<a href="#" data-gt-fpback>Back to sign in</a></p>';
+    return f+'<p class="sub gt-f">Made by Azmain (DC-27)</p></div>';
+  }
   var up=GT.mode==='up';
   var h='<div class="gt-c card"><div class="gt-logo" aria-hidden="true">'+GT_CAP+'</div><h1 class="gt-t">StudyMate</h1><p class="sub gt-s">Sign in to continue. Your progress syncs to your account.</p>';
   h+='<div class="cm-tabs"><button type="button" class="'+(up?'':'on')+'" data-gt="in">Sign in</button><button type="button" class="'+(up?'on':'')+'" data-gt="up">Create account</button></div>';
@@ -2758,6 +2770,7 @@ function gtHtml(){
   h+='<label class="cm-l" for="gt-pass">Password</label><input class="cm-in" id="gt-pass" type="password" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="At least 6 characters">';
   if(GT.msg)h+='<p class="cm-note '+(GT.err?'err':'ok')+'" role="status">'+esc(GT.msg)+'</p>';
   h+='<button class="btn pri gt-go" type="button" data-gt-go'+(GT.busy?' disabled':'')+'>'+(up?'Create account':'Sign in')+'</button>';
+  if(!up)h+='<p class="sub gt-n"><a href="#" data-gt-fp>Forgot password?</a></p>';
   if(up)h+='<p class="sub gt-n">Your overall progress, study time and streak are visible to the people in your groups. Your notes and topic lists stay private.</p>';
   return h+'<p class="sub gt-f">Made by Azmain (DC-27)</p></div>';
 }
@@ -2770,16 +2783,21 @@ function gtRender(keep){
     gtEl.addEventListener('click',function(e){
       var m=e.target.closest('[data-gt]');
       if(m){GT.mode=m.getAttribute('data-gt');GT.msg='';gtRender();var f=document.getElementById(GT.mode==='up'?'gt-name':'gt-email');if(f)f.focus();return}
+      if(e.target.closest('[data-gt-fp]')){e.preventDefault();GT.fp=1;GT.msg='';gtRender();return}
+      if(e.target.closest('[data-gt-fpback]')){e.preventDefault();GT.fp=0;GT.msg='';gtRender();return}
+      if(e.target.closest('[data-gt-fpsend]')){gtFpSend(false);return}
+      if(e.target.closest('[data-gt-fpsend2]')){e.preventDefault();gtFpSend(true);return}
+      if(e.target.closest('[data-gt-fpset]')){gtFpSet();return}
       if(e.target.closest('[data-gt-go]'))gtAuth();
       if(e.target.closest('[data-gt-verify]'))gtVerify();
       if(e.target.closest('[data-gt-resend]')){e.preventDefault();gtResend()}
       if(e.target.closest('[data-gt-back]')){e.preventDefault();GT.verify='';GT.msg='';gtRender()}
     });
-    gtEl.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(GT.verify)gtVerify();else gtAuth()}});
+    gtEl.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT'){if(GT.fp===1)gtFpSend(false);else if(GT.fp===2)gtFpSet();else if(GT.verify)gtVerify();else gtAuth()}});
     document.body.appendChild(gtEl);
   }
   document.documentElement.classList.add('gated');
-  var saved={};['gt-name','gt-code','gt-email','gt-pass','gt-otp'].forEach(function(id){var e=document.getElementById(id);if(e)saved[id]=e.value});
+  var saved={};['gt-name','gt-code','gt-email','gt-pass','gt-otp','gt-fe','gt-fc','gt-fn'].forEach(function(id){var e=document.getElementById(id);if(e)saved[id]=e.value});
   gtEl.innerHTML=gtHtml();
   for(var k in saved){var e2=document.getElementById(k);if(e2)e2.value=saved[k]}
 }
@@ -2811,6 +2829,31 @@ function gtVerify(){
     GT.busy=false;if(r.error)throw r.error;
     GT.verify='';gtRender();
   }).catch(function(e){GT.busy=false;gtMsg(/expired|invalid/i.test((e&&e.message)||'')?'That code is wrong or expired. Check it or tap Resend code.':((e&&e.message)||'Something went wrong. Try again.'),true)});
+}
+function gtFpSend(again){
+  if(GT.busy||!cmSb)return;
+  var e=document.getElementById('gt-fe'),em=again?GT.fpe:(e?e.value.trim():'');
+  if(!em||em.indexOf('@')<1)return gtMsg('Enter your email.',true);
+  GT.busy=true;GT.msg='';gtRender();
+  Promise.resolve(cmSb.auth.resetPasswordForEmail(em)).then(function(r){
+    GT.busy=false;if(r&&r.error)throw r.error;
+    GT.fp=2;GT.fpe=em;gtMsg(again?'A new code was sent.':'Code sent. Check your email (and spam folder).');
+  }).catch(function(er){GT.busy=false;gtMsg((er&&er.message)||'Could not send the code. Wait a minute and try again.',true)});
+}
+function gtFpSet(){
+  if(GT.busy||!cmSb||!GT.fpe)return;
+  var g=function(id){var e=document.getElementById(id);return e?e.value:''};
+  var tok=g('gt-fc').replace(/\s/g,''),pw=g('gt-fn');
+  if(tok.length<6)return gtMsg('Enter the code from your email.',true);
+  if(pw.length<6)return gtMsg('Choose a password of at least 6 characters.',true);
+  GT.busy=true;GT.msg='';gtRender();
+  Promise.resolve(cmSb.auth.verifyOtp({email:GT.fpe,token:tok,type:'recovery'})).then(function(r){
+    if(r.error)throw r.error;
+    return Promise.resolve(cmSb.auth.updateUser({password:pw}));
+  }).then(function(r){
+    GT.busy=false;if(r&&r.error)throw r.error;
+    GT.fp=0;GT.fpe='';gtRender();
+  }).catch(function(er){GT.busy=false;gtMsg(/expired|invalid/i.test((er&&er.message)||'')?'That code is wrong or expired. Check it or send a new one.':((er&&er.message)||'Something went wrong. Try again.'),true)});
 }
 function gtResend(){
   if(!cmSb||!GT.verify)return;
