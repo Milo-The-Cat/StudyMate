@@ -658,6 +658,7 @@ html.gated body{overflow:hidden}
 .mlist{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
 .mlist li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);flex-wrap:wrap}
 .mlist li.off{opacity:.55}
+.mgpick{border:1px solid var(--accent);background:var(--accent-soft,rgba(217,154,38,.12));border-radius:14px;padding:12px 14px;margin-top:12px}.mgpick>b{font-size:.9rem}.mgpick .mlist{margin:8px 0 0}.mgpick .dot{background:var(--accent)!important}
 .mlist .dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:0 0 auto}
 .mlist .mn{flex:1 1 9rem;min-width:0;display:flex;flex-direction:column}
 .mlist .mn small{color:var(--muted);font-size:.78rem}
@@ -2372,6 +2373,15 @@ app.addEventListener('keydown',function(e){
 
 /* ===== Manage subjects ===== */
 var ED=null;
+var MG={pick:false,msg:''};
+var BN_P1=['বাঙ্গালার নব্য লেখকদিগের প্রতি নিবেদন','অপরিচিতা','সাহিত্যে খেলা','বিলাসী','অর্ধাঙ্গী','যৌবনের গান','জীবন ও বৃক্ষ','গন্তব্য কাবুল','মাসি-পিসি','কপিলদাস মুর্মুর শেষ কাজ','রেইনকোট','নেকলেস','লালসালু','সিরাজউদ্দৌলা','ঋতু-বর্ণন','বিভীষণের প্রতি মেঘনাদ','সোনার তরী','বিদ্রোহী','সুচেতনা','প্রতিদান','তাহারেই পড়ে মনে','পদ্মা','ফেব্রুয়ারি ১৯৬৯','আঠার বছর বয়স','আমি কিংবদন্তির কথা বলছি','প্রত্যাবর্তনের লজ্জা'];
+var BN_P2=['বাংলা উচ্চারণের নিয়ম','বাংলা বানানের নিয়ম','বাংলা ভাষার ব্যাকরণিক শব্দশ্রেণি','বাংলা শব্দ গঠন: উপসর্গ, সমাস ও প্রত্যয়','বাক্যতত্ত্ব','বাংলা ভাষার অপপ্রয়োগ ও শুদ্ধ প্রয়োগ','পারিভাষিক রূপ ও অনুবাদ','দিনলিপি লিখন ও প্রতিবেদন রচনা','বৈদ্যুতিন চিঠি ও আবেদন পত্র','সারাংশ/সারমর্ম ও ভাবসম্প্রসারণ','সংলাপ ও ক্ষুদে গল্প','প্রবন্ধ-নিবন্ধ রচনা'];
+function bnHas(){return S.cs.some(function(c){return c.name==='বাংলা'&&c.cls==='HSC'})}
+function bnAdd(){
+  var mk=function(a){return a.map(function(t){return {t:t,tp:[t]}})};
+  var rec={id:'c'+Date.now().toString(36),name:'বাংলা',cls:'HSC',cc:S.cs.length%6,papers:[{pid:'p1',n:'১ম পত্র',ch:mk(BN_P1)},{pid:'p2',n:'২য় পত্র',ch:mk(BN_P2)}]};
+  S.cs.push(rec);rebuild();save();return rec;
+}
 function newDraft(){return {id:'',name:'',cls:'',papers:[{pid:null,n:'Paper 1',ch:[{t:'',tp:''}]}]}}
 function draftOf(c){return {id:c.id,name:c.name,cls:c.cls||'',papers:c.papers.map(function(p){return {pid:p.pid,n:p.n,ch:p.ch.map(function(h){return {t:h.t,tp:h.tp.join('\n')}})}})}}
 function csById(id){for(var i=0;i<S.cs.length;i++)if(S.cs[i].id===id)return S.cs[i]}
@@ -2404,7 +2414,10 @@ function renderManage(){
     h+='<li class="s-'+c.id+'"><span class="dot"></span><span class="mn"><b>'+esc(c.name)+'</b><small>'+(c.cls?esc(c.cls)+' · ':'')+c.papers.length+(c.papers.length>1?' papers':' paper')+' · '+nChap(c)+' chapters</small></span><button class="btn" type="button" data-act="subedit" data-id="'+c.id+'">Edit</button><button class="btn" type="button" data-act="subdel" data-id="'+c.id+'">Delete</button></li>';
   });
   h+='</ul>';
-  if(!ED)h+='<div class="acts"><button class="btn pri" type="button" data-act="subnew">+ Add subject</button></div>';
+  if(!ED)h+='<div class="acts"><button class="btn pri" type="button" data-act="subnew">'+(MG.pick?'Close':'+ Add subject')+'</button></div>';
+  if(!ED&&MG.pick){
+    h+='<div class="mgpick"><b>Ready-made subjects</b><ul class="mlist"><li><span class="dot"></span><span class="mn"><b>বাংলা (HSC)</b><small>১ম পত্র · ২য় পত্র · '+(BN_P1.length+BN_P2.length)+' chapters</small></span>'+(bnHas()?'<button class="btn" type="button" disabled>Added</button>':'<button class="btn pri" type="button" data-act="subbn">Add</button>')+'</li><li><span class="mn"><b>Create your own</b><small>Type the subject, papers and chapters yourself</small></span><button class="btn" type="button" data-act="subown">Start</button></li></ul></div>';
+  }
   h+='</section>';
   if(ED)h+=edHtml();
   app.innerHTML=h+'</div>';
@@ -2412,7 +2425,9 @@ function renderManage(){
 function mngClick(el,act){
   var p=+el.dataset.p,c=+el.dataset.c;
   function msg(t){var m=document.getElementById('edmsg');if(m)m.textContent=t}
-  if(act==='subnew'){ED=newDraft();render();return true}
+  if(act==='subnew'){MG.pick=!MG.pick;render();return true}
+  if(act==='subown'){MG.pick=false;ED=newDraft();render();return true}
+  if(act==='subbn'){if(!bnHas()){var r=bnAdd();MG.pick=false;location.hash='#'+r.id}return true}
   if(act==='subedit'){var cs=csById(el.dataset.id);if(cs){ED=draftOf(cs);render()}return true}
   if(act==='subdel'){
     var id=el.dataset.id;
