@@ -2379,7 +2379,7 @@ var BN_P2=['বাংলা উচ্চারণের নিয়ম','বা
 function bnHas(){return S.cs.some(function(c){return c.name==='বাংলা'&&c.cls==='HSC'})}
 function bnAdd(){
   var mk=function(a){return a.map(function(t){return {t:t,tp:[t]}})};
-  var rec={id:'c'+Date.now().toString(36),name:'বাংলা',cls:'HSC',cc:S.cs.length%6,papers:[{pid:'p1',n:'১ম পত্র',ch:mk(BN_P1)},{pid:'p2',n:'২য় পত্র',ch:mk(BN_P2)}]};
+  var rec={id:'c'+Date.now().toString(36),name:'বাংলা',cls:'HSC',cc:S.cs.length%6,papers:[{pid:'p1',n:'১ম · গদ্য',ch:mk(BN_P1.slice(0,12))},{pid:'p2',n:'১ম · উপন্যাস ও নাটক',ch:mk(BN_P1.slice(12,14))},{pid:'p3',n:'১ম · কবিতা',ch:mk(BN_P1.slice(14))},{pid:'p4',n:'২য় · ব্যাকরণ',ch:mk(BN_P2.slice(0,6))},{pid:'p5',n:'২য় · নির্মিতি',ch:mk(BN_P2.slice(6))}]};
   S.cs.push(rec);rebuild();save();return rec;
 }
 function newDraft(){return {id:'',name:'',cls:'',papers:[{pid:null,n:'Paper 1',ch:[{t:'',tp:''}]}]}}
