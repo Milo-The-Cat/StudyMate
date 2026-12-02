@@ -786,7 +786,20 @@ html.gated body{overflow:hidden}
 .sx .sxh{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:12px 4px 0}
 .sxc{padding:0;overflow:hidden}.sxr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);min-height:50px;flex-wrap:wrap}.sxr:first-child{border-top:0}
 .sxl{min-width:0;flex:1 1 9rem}.sxl small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px;line-height:1.4}
-.sxin{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.sxin .in{width:auto;min-width:0}.sxin .sxn{width:58px;text-align:center}.sxin #nm{width:11rem}
+.fld{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;height:42px;transition:border-color .15s,box-shadow .15s}
+.fld:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.fld input{font:inherit;font-size:.95rem;font-weight:600;color:var(--fg);background:transparent;border:0;outline:0;text-align:center;width:42px;padding:0;min-width:0;font-variant-numeric:tabular-nums;-moz-appearance:textfield;box-shadow:none}
+.fld input::-webkit-outer-spin-button,.fld input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fld .u{color:var(--muted);font-size:.75rem;margin-left:-2px;padding-right:10px}
+.fld button.s{width:34px;height:100%;flex:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:1.1rem;line-height:1;cursor:pointer;border-radius:11px;padding:0}
+.fld button.s:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}.fld button.s:active{transform:scale(.92)}
+.fld.txt{padding:0 4px 0 12px;flex:1 1 10rem;min-width:0;max-width:14rem}.fld.txt input{text-align:left;width:100%;font-weight:500}.fld.txt svg{width:16px;height:16px;flex:none;color:var(--muted);margin-right:8px}
+.sxchips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 14px}.sxchips .chip{font:inherit;font-size:.78rem;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:32px}.sxchips .chip.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+.sxpm{padding:14px 16px;border-top:1px solid var(--line)}.sxpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.sxpg .pc{display:flex;flex-direction:column;gap:6px;min-width:0}.sxpg .pc label{font-size:.75rem;color:var(--muted);font-weight:600}.sxpg .fld{justify-content:space-between}.sxpg .fld input{flex:1;width:auto}.sxpg .fld button.s{width:28px}
+.sxpm .sxchips{padding:0}.sxsv{display:flex;justify-content:flex-end;margin-top:12px}
+.sxin .btn.pri{height:34px;padding:0 14px}
+.sxin{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .sxp{padding:4px 16px 14px;border-top:1px solid var(--line)}.sxp .in{width:100%;box-sizing:border-box;margin:4px 0 8px}
 .sx .msg{padding:0 16px}.sx .msg:empty{display:none}.sx .msg{padding-block:8px}
 .sx .card.inst,.sx .card.bk{margin:0}
@@ -2447,12 +2460,30 @@ var ST={pw:false,msg:'',err:false,snd:false};
 function sxRow(l,sm,c){return '<div class="sxr"><div class="sxl">'+l+(sm?'<small>'+sm+'</small>':'')+'</div>'+(c||'')+'</div>'}
 function sxSw(act,on,lab){return '<button type="button" class="swt'+(on?' on':'')+'" role="switch" aria-checked="'+!!on+'" aria-label="'+lab+'" data-act="'+act+'"><i></i></button>'}
 function sxTok(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k))return true}}catch(e){}return false}
+function sxFld(id,val,mn,mx,st,lab,unit,act){
+  var h='<div class="fld"><button class="s" type="button" tabindex="-1" data-act="sxstep" data-t="'+id+'" data-d="'+(-st)+'" aria-label="Less '+lab+'">−</button><input id="'+id+'" type="number" inputmode="numeric" min="'+mn+'" max="'+mx+'" value="'+val+'" aria-label="'+lab+'"'+(act?' data-act="'+act+'"':'')+'>';
+  if(unit)h+='<span class="u">'+unit+'</span>';
+  return h+'<button class="s" type="button" tabindex="-1" data-act="sxstep" data-t="'+id+'" data-d="'+st+'" aria-label="More '+lab+'">+</button></div>';
+}
+var GCH=[60,120,180,240,360],PCH=[[25,5,15],[50,10,20],[45,15,30]];
+function sxChipsSync(){
+  var g=document.getElementById('sx-gh'),m=document.getElementById('sx-gm');
+  if(g&&m){var t=(+g.value||0)*60+(+m.value||0);document.querySelectorAll('[data-act=sxgc]').forEach(function(b){var on=+b.dataset.v===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+  var f=document.getElementById('pm-f'),b2=document.getElementById('pm-b'),l=document.getElementById('pm-l');
+  if(f&&b2&&l){var k=f.value+','+b2.value+','+l.value;document.querySelectorAll('[data-act=sxpp]').forEach(function(b){var on=b.dataset.p===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+}
+function sxGoalSave(){
+  var h=Math.max(0,Math.min(24,Math.floor(+(document.getElementById('sx-gh')||{}).value||0))),m=Math.max(0,Math.min(59,Math.floor(+(document.getElementById('sx-gm')||{}).value||0)));
+  var v=Math.max(1,Math.min(1440,h*60+m));S.goalMin=v;save();
+  var a=document.getElementById('sx-gh'),b=document.getElementById('sx-gm');if(a)a.value=Math.floor(v/60);if(b)b.value=v%60;
+  sxChipsSync();try{live()}catch(x){}
+}
 function renderSettings(){
   var si=!!(cmSb&&(CM.user||sxTok())),gm=Math.max(1,Math.floor(+S.goalMin||120)),ps=S.pset,perm=(typeof Notification!=='undefined')?Notification.permission:'denied';
   var h='<div class="narrow sx"><div class="subhead"><h1>Settings</h1></div>';
   if(si){
     h+='<div class="sxh">Account</div><section class="card sxc">';
-    h+=sxRow('Name','Shown to your groups','<span class="sxin"><input class="in" id="nm" maxlength="30" value="'+esc(S.name||'')+'" aria-label="Your name"><button class="btn" type="button" data-act="sxnsave">Save</button></span>');
+    h+=sxRow('Name','Shown to your groups','<span class="sxin"><span class="fld txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="nm" maxlength="30" value="'+esc(S.name||'')+'" aria-label="Your name"></span><button class="btn pri" type="button" data-act="sxnsave">Save</button></span>');
     h+=sxRow('Cloud sync','<span id="sy-st">'+syText()+'</span>','<button class="btn" type="button" data-act="cmsync">Sync now</button>');
     h+=sxRow('Change password','','<button class="btn" type="button" data-act="sxpw">'+(ST.pw?'Close':'Change')+'</button>');
     if(ST.pw)h+='<div class="sxp"><label class="nl" for="sx-np">New password</label><input class="in" id="sx-np" type="password" autocomplete="new-password" placeholder="At least 6 characters"><label class="nl" for="sx-np2">Repeat new password</label><input class="in" id="sx-np2" type="password" autocomplete="new-password"><div class="acts"><button class="btn pri" type="button" data-act="sxpwsave">Save password</button></div>'+(ST.msg?'<p class="cm-note '+(ST.err?'err':'ok')+'" role="status">'+esc(ST.msg)+'</p>':'')+'</div>';
@@ -2462,7 +2493,8 @@ function renderSettings(){
   h+='<div class="sxh">General</div><section class="card sxc">';
   h+=sxRow('Language','App text language','<span class="langseg" role="group" aria-label="Language"><button type="button" class="'+(S.lang==='bn'?'':'on')+'" data-act="sxlang" data-l="en">English</button><button type="button" class="'+(S.lang==='bn'?'on':'')+'" data-act="sxlang" data-l="bn">বাংলা</button></span>');
   h+=sxRow('Theme and animation','','<button class="btn" type="button" data-act="sxpal">Open</button>');
-  h+=sxRow('Daily goal','Hours and minutes per day','<span class="sxin"><input class="in sxn" id="sx-gh" type="number" inputmode="numeric" min="0" max="24" value="'+Math.floor(gm/60)+'" data-act="sxgoal" aria-label="Hours"><span class="sub">hr</span><input class="in sxn" id="sx-gm" type="number" inputmode="numeric" min="0" max="59" value="'+(gm%60)+'" data-act="sxgoal" aria-label="Minutes"><span class="sub">min</span></span>');
+  h+=sxRow('Daily goal','Hours and minutes per day','<span class="sxin">'+sxFld('sx-gh',Math.floor(gm/60),0,24,1,'Hours','hr','sxgoal')+sxFld('sx-gm',gm%60,0,59,5,'Minutes','min','sxgoal')+'</span>');
+  h+='<div class="sxchips" role="group" aria-label="Quick goals">'+GCH.map(function(v){var on=v===gm;return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="sxgc" data-v="'+v+'">'+(v/60)+' hr</button>'}).join('')+'</div>';
   h+='</section>';
   h+='<div class="sxh">Notifications</div><section class="card sxc">';
   h+=sxRow('Daily reminder','A nudge if you have not studied',sxSw('remtoggle',S.rem.on,'Daily reminder'));
@@ -2471,7 +2503,7 @@ function renderSettings(){
   h+=sxRow('Weekly report','Every Friday, 6 PM',sxSw('wktoggle',S.wkr,'Weekly report'));
   h+='<div class="msg" id="remmsg" role="status">'+(perm==='denied'?'Notifications are blocked in your browser or phone settings for this site.':'')+'</div></section>';
   h+='<div class="sxh">Study</div><section class="card sxc">';
-  h+=sxRow('Pomodoro length','Focus, short break and long break (minutes)','<span class="sxin"><input class="in sxn" id="pm-f" type="number" inputmode="numeric" min="1" max="180" value="'+ps.f+'" aria-label="Focus"><input class="in sxn" id="pm-b" type="number" inputmode="numeric" min="1" max="90" value="'+ps.b+'" aria-label="Break"><input class="in sxn" id="pm-l" type="number" inputmode="numeric" min="1" max="90" value="'+ps.l+'" aria-label="Long break"><button class="btn" type="button" data-act="pmsave">Save</button></span>');
+  h+='<div class="sxpm"><div class="sxl">Pomodoro length<small>Focus, short break and long break (minutes)</small></div><div class="sxpg"><div class="pc"><label for="pm-f">Focus</label>'+sxFld('pm-f',ps.f,1,180,5,'Focus minutes','')+'</div><div class="pc"><label for="pm-b">Short break</label>'+sxFld('pm-b',ps.b,1,90,1,'Break minutes','')+'</div><div class="pc"><label for="pm-l">Long break</label>'+sxFld('pm-l',ps.l,1,90,5,'Long break minutes','')+'</div></div><div class="sxchips" role="group" aria-label="Presets">'+PCH.map(function(a){var k=a.join(','),on=k===(ps.f+','+ps.b+','+ps.l);return '<button type="button" class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="sxpp" data-p="'+k+'">'+a.join(' \u00b7 ')+'</button>'}).join('')+'</div><div class="sxsv"><button class="btn pri" type="button" data-act="pmsave">Save</button></div></div>';
   h+=sxRow('Alert sound','Plays when a Pomodoro session ends','<button class="btn" type="button" data-act="sxsndtog">'+esc(sndName(S.snd))+' \u203a</button>');
   if(ST.snd){h+='<div class="sxp sxs">';SNDS.forEach(function(q){h+='<div class="sxo"><button type="button" class="sxopt'+(S.snd===q[0]?' on':'')+'" role="radio" aria-checked="'+(S.snd===q[0])+'" data-act="sxsnd" data-sk="'+q[0]+'"><i></i>'+q[1]+'</button>'+(q[0]==='none'?'':'<button type="button" class="btn" data-act="sxprev" data-sk="'+q[0]+'">Preview</button>')+'</div>'});h+='</div>'}
   if(si)h+=sxRow('Share my progress','Group members can see progress, study time and streak',sxSw('sxshare',S.share,'Share my progress'));
@@ -2482,6 +2514,14 @@ function renderSettings(){
   app.innerHTML=h;
 }
 function sxClick(el,act){
+  if(act==='sxstep'){
+    var ti=document.getElementById(el.dataset.t);if(!ti)return true;
+    var nv=Math.max(+ti.min,Math.min(+ti.max,(+ti.value||0)+(+el.dataset.d)));ti.value=nv;
+    if(ti.dataset.act==='sxgoal')sxGoalSave();else sxChipsSync();
+    return true;
+  }
+  if(act==='sxgc'){var gv=+el.dataset.v;document.getElementById('sx-gh').value=Math.floor(gv/60);document.getElementById('sx-gm').value=gv%60;sxGoalSave();return true}
+  if(act==='sxpp'){var pa=el.dataset.p.split(',');['pm-f','pm-b','pm-l'].forEach(function(id,k){document.getElementById(id).value=pa[k]});sxChipsSync();return true}
   if(act==='sxpin'){pinOpen(pinHas()?'off':'set');return true}
   if(act==='sxsndtog'){ST.snd=!ST.snd;render();return true}
   if(act==='sxsnd'){S.snd=el.dataset.sk;save();sndPlay(S.snd);render();return true}
@@ -2511,13 +2551,10 @@ function sxClick(el,act){
 }
 app.addEventListener('change',function(e){
   var el=e.target;
-  if(el.dataset&&el.dataset.act==='sxgoal'){
-    var h=Math.max(0,Math.min(24,Math.floor(+(document.getElementById('sx-gh')||{}).value||0))),m=Math.max(0,Math.min(59,Math.floor(+(document.getElementById('sx-gm')||{}).value||0)));
-    var v=Math.max(1,Math.min(1440,h*60+m));S.goalMin=v;save();
-    var a=document.getElementById('sx-gh'),b=document.getElementById('sx-gm');if(a)a.value=Math.floor(v/60);if(b)b.value=v%60;
-    try{live()}catch(x){}
-  }
+  if(el.dataset&&el.dataset.act==='sxgoal')sxGoalSave();
+  else if(el.id==='pm-f'||el.id==='pm-b'||el.id==='pm-l')sxChipsSync();
 });
+app.addEventListener('input',function(e){var i=e.target&&e.target.id;if(i==='sx-gh'||i==='sx-gm'||i==='pm-f'||i==='pm-b'||i==='pm-l')sxChipsSync()});
 function renderManage(){
   var h='<div class="narrow mng"><div class="subhead"><h1>Add / hide subjects</h1><p class="sub">Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.</p></div>';
   h+='<section class="card"><div class="chead"><h2>Your subjects</h2></div><ul class="mlist">';
