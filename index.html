@@ -790,6 +790,14 @@ html.gated body{overflow:hidden}
 .sxp{padding:4px 16px 14px;border-top:1px solid var(--line)}.sxp .in{width:100%;box-sizing:border-box;margin:4px 0 8px}
 .sx .msg{padding:0 16px}.sx .msg:empty{display:none}.sx .msg{padding-block:8px}
 .sx .card.inst,.sx .card.bk{margin:0}
+.sxo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0}.sxopt{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--fg);font:inherit;text-align:left;padding:8px 0;cursor:pointer}.sxopt i{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);flex:none}.sxopt.on i{border-color:var(--accent);background:radial-gradient(circle,var(--accent) 45%,transparent 50%)}
+.pin-ov{position:fixed;inset:0;z-index:9500;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.pin-on body{overflow:hidden}
+.pin-c{width:100%;max-width:320px;text-align:center}.pin-c h2{font-size:1.15rem;margin:12px 0 4px}.pin-ic{width:52px;height:52px;margin:0 auto;border-radius:16px;background:var(--accent);color:var(--accent-ink,#06292e);display:grid;place-items:center}.pin-ic svg{width:26px;height:26px}
+.pin-d{display:flex;gap:14px;justify-content:center;margin:20px 0 8px}.pin-d i{width:15px;height:15px;border-radius:50%;border:2px solid var(--accent)}.pin-d i.f{background:var(--accent)}
+.pin-d.shk{animation:pinshk .35s}@keyframes pinshk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pin-m{min-height:1.3em;font-size:.82rem;color:var(--muted);margin:0 0 10px}
+.pin-k{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center}.pin-k button{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card,transparent);color:var(--fg);font:inherit;font-size:1.2rem;cursor:pointer}.pin-k button:disabled{opacity:.4}
+.pin-l{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;margin-top:14px;padding:10px;cursor:pointer}.pin-acts{display:flex;gap:8px;justify-content:center;margin-top:14px}
 .palh{margin:18px 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .anopt{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:2px solid var(--line);background:var(--bg);text-align:left;min-width:0}
 .anopt b{color:var(--accent);font-size:1rem;flex:0 0 auto;width:1.2em}
@@ -1046,6 +1054,7 @@ function normalize(o){
     npd:true,
     wkr:o.wkr!==false,
     lang:o.lang==='bn'?'bn':'en',
+    snd:(['chime','bell','beep','marimba','none'].indexOf(o.snd)>=0?o.snd:'chime'),
     pset:psetNorm(o.pset),
     pomo:(o.pomo&&typeof o.pomo==='object'&&(o.pomo.m==='f'||o.pomo.m==='b')&&+o.pomo.rem>0)?{m:o.pomo.m,end:+o.pomo.end||0,rem:+o.pomo.rem,round:Math.max(1,Math.floor(+o.pomo.round||1))}:{m:'f',end:0,rem:psetNorm(o.pset).f*60,round:1}
   };
@@ -1263,6 +1272,7 @@ function pomoTick(){
   var p=S.pomo;
   if(p.end>0&&pomoRem()<=0){
     pomoNext();save();
+    try{sndPlay()}catch(e){}
     try{document.title='Time is up - StudyMate'}catch(e){}
     if(cur==='dash')render();
     return;
@@ -2433,7 +2443,7 @@ function instBkHtml(){
   return h;
 }
 
-var ST={pw:false,msg:'',err:false};
+var ST={pw:false,msg:'',err:false,snd:false};
 function sxRow(l,sm,c){return '<div class="sxr"><div class="sxl">'+l+(sm?'<small>'+sm+'</small>':'')+'</div>'+(c||'')+'</div>'}
 function sxSw(act,on,lab){return '<button type="button" class="swt'+(on?' on':'')+'" role="switch" aria-checked="'+!!on+'" aria-label="'+lab+'" data-act="'+act+'"><i></i></button>'}
 function renderSettings(){
@@ -2461,13 +2471,20 @@ function renderSettings(){
   h+='<div class="msg" id="remmsg" role="status">'+(perm==='denied'?'Notifications are blocked in your browser or phone settings for this site.':'')+'</div></section>';
   h+='<div class="sxh">Study</div><section class="card sxc">';
   h+=sxRow('Pomodoro length','Focus, short break and long break (minutes)','<span class="sxin"><input class="in sxn" id="pm-f" type="number" inputmode="numeric" min="1" max="180" value="'+ps.f+'" aria-label="Focus"><input class="in sxn" id="pm-b" type="number" inputmode="numeric" min="1" max="90" value="'+ps.b+'" aria-label="Break"><input class="in sxn" id="pm-l" type="number" inputmode="numeric" min="1" max="90" value="'+ps.l+'" aria-label="Long break"><button class="btn" type="button" data-act="pmsave">Save</button></span>');
+  h+=sxRow('Alert sound','Plays when a Pomodoro session ends','<button class="btn" type="button" data-act="sxsndtog">'+esc(sndName(S.snd))+' \u203a</button>');
+  if(ST.snd){h+='<div class="sxp sxs">';SNDS.forEach(function(q){h+='<div class="sxo"><button type="button" class="sxopt'+(S.snd===q[0]?' on':'')+'" role="radio" aria-checked="'+(S.snd===q[0])+'" data-act="sxsnd" data-sk="'+q[0]+'"><i></i>'+q[1]+'</button>'+(q[0]==='none'?'':'<button type="button" class="btn" data-act="sxprev" data-sk="'+q[0]+'">Preview</button>')+'</div>'});h+='</div>'}
   if(si)h+=sxRow('Share my progress','Group members can see progress, study time and streak',sxSw('sxshare',S.share,'Share my progress'));
   h+='</section>';
+  h+='<div class="sxh">Privacy</div><section class="card sxc">'+sxRow('PIN lock','Ask for a 4-digit PIN when the app opens. Stays on this device only.',sxSw('sxpin',pinHas(),'PIN lock'))+'</section>';
   h+='<div class="sxh">Data</div>'+instBkHtml();
   h+='<div class="sxh">About</div><section class="card sxc">'+sxRow('StudyMate','Made by Azmain (DC-27)','')+'</section></div>';
   app.innerHTML=h;
 }
 function sxClick(el,act){
+  if(act==='sxpin'){pinOpen(pinHas()?'off':'set');return true}
+  if(act==='sxsndtog'){ST.snd=!ST.snd;render();return true}
+  if(act==='sxsnd'){S.snd=el.dataset.sk;save();sndPlay(S.snd);render();return true}
+  if(act==='sxprev'){sndPlay(el.dataset.sk);return true}
   if(act==='sxlang'){setLang(el.dataset.l);render();return true}
   if(act==='sxpal'){palOpen(true);return true}
   if(act==='sxnsave'){saveName();return true}
@@ -3899,7 +3916,7 @@ var BNR=[
  [/^Studying: (.+)$/,'পড়ছি: $1'],
  [/^Round (\d+) of (\d+)$/,'রাউন্ড $1 / $2']
 ];
-var BN2={"Settings":"সেটিংস","Account":"অ্যাকাউন্ট","General":"সাধারণ","Notifications":"নোটিফিকেশন","Study":"পড়াশোনা","Data":"ডাটা","About":"সম্পর্কে","Name":"নাম","Shown to your groups":"তোমার গ্রুপে দেখা যাবে","Cloud sync":"ক্লাউড সিঙ্ক","Theme and animation":"থিম ও অ্যানিমেশন","Open":"খোলো","Daily goal":"দৈনিক লক্ষ্য","Hours and minutes per day":"দিনে কত ঘণ্টা ও মিনিট","hr":"ঘণ্টা","Daily reminder":"দৈনিক রিমাইন্ডার","A nudge if you have not studied":"না পড়লে একটা মনে করিয়ে দেওয়া","Group chat":"গ্রুপ চ্যাট","Messages from your groups":"তোমার গ্রুপের মেসেজ","Every Friday, 6 PM":"প্রতি শুক্রবার সন্ধ্যা ৬টা","Pomodoro length":"পোমোডোরোর সময়","Focus, short break and long break (minutes)":"ফোকাস, ছোট বিরতি আর লম্বা বিরতি (মিনিট)","Share my progress":"আমার অগ্রগতি শেয়ার করো","Group members can see progress, study time and streak":"গ্রুপের সদস্যরা অগ্রগতি, পড়ার সময় আর ধারা দেখতে পারবে","Save password":"পাসওয়ার্ড সেভ করো","Repeat new password":"নতুন পাসওয়ার্ড আবার দাও","At least 6 characters":"কমপক্ষে ৬ অক্ষর","Notifications are blocked in your browser or phone settings for this site.":"এই সাইটের জন্য ব্রাউজার বা ফোনের সেটিংসে নোটিফিকেশন বন্ধ করা আছে।","Password changed.":"পাসওয়ার্ড বদলেছে।","Good morning":"শুভ সকাল","Good afternoon":"শুভ দুপুর","Good evening":"শুভ সন্ধ্যা","Good night":"শুভ রাত্রি","Good start":"ভালো শুরু","Set your name":"তোমার নাম দাও","Manage":"পরিচালনা","Together":"একসাথে","Today's plan":"আজকের প্ল্যান","Let's begin":"চলো শুরু করি","1st paper":"১ম পত্র","2nd paper":"২য় পত্র","+ Add exam":"+ পরীক্ষা যোগ করো","All":"সব","All chapters":"সব অধ্যায়","All clear":"সব ঠিক আছে","Needs revision":"রিভিশন দরকার","Weak only":"শুধু দুর্বল","Studying":"পড়ছি","Mark done":"শেষ করো","Mark weak":"দুর্বল চিহ্নিত করো","Mark whole chapter as done":"পুরো অধ্যায় শেষ করো","Mark a whole chapter or a single topic as weak.":"পুরো অধ্যায় বা একটা টপিক দুর্বল হিসেবে চিহ্নিত করো।","Topics done":"শেষ করা টপিক","No study time":"পড়ার সময় নেই","No tasks for today. Add one below.":"আজকের জন্য কোনো কাজ নেই। নিচে একটা যোগ করো।","Add a task for today":"আজকের জন্য একটা কাজ যোগ করো","New task":"নতুন কাজ","Nothing saved for this day. Pick a chapter above and press Start studying.":"এই দিনের কিছু সেভ হয়নি। উপরে একটা অধ্যায় বেছে পড়া শুরু করো।","Tick your first topic and your journey starts.":"প্রথম টপিকে টিক দাও, তোমার যাত্রা শুরু।","vs previous 7 days":"আগের ৭ দিনের তুলনায়","or":"বা","Skip":"বাদ দাও","View":"দেখো","More":"আরও","Less":"কম","Study with friends. Join a private group to see each other's progress and chat.":"বন্ধুদের সাথে পড়ো। প্রাইভেট গ্রুপে যোগ দিয়ে একে অপরের অগ্রগতি দেখো আর চ্যাট করো।","Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.":"এইচএসসির বাইরে? নিজের সাবজেক্ট পত্র, অধ্যায় আর টপিক সহ যোগ করো। যেগুলো লাগবে না সেগুলো লুকাও।","A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.":"এই সময়ের মধ্যে না পড়লে একটা মনে করিয়ে দেওয়া। সাইন ইন থাকলে অ্যাপ বন্ধ থাকলেও আসে। নোটিফিকেশন বন্ধ থাকলে অ্যাপ খুললে ব্যানার দেখাবে।","Finish a chapter and it will show up here to revise after 1, 3, 7 and 14 days.":"একটা অধ্যায় শেষ করলে ১, ৩, ৭ আর ১৪ দিন পর রিভিশনের জন্য এখানে দেখা যাবে।","Backup & Restore":"ব্যাকআপ ও রিস্টোর","Copy backup":"ব্যাকআপ কপি করো","Download file":"ফাইল ডাউনলোড","Restore":"রিস্টোর","Restore from file":"ফাইল থেকে রিস্টোর","Keep a backup file somewhere safe.":"ব্যাকআপ ফাইল কোথাও নিরাপদে রাখো।","Copy or paste backup text":"ব্যাকআপ লেখা কপি বা পেস্ট করো","Colour theme":"রঙের থিম","Light and dark":"লাইট ও ডার্ক","Light only":"শুধু লাইট","Dark only":"শুধু ডার্ক","Default":"ডিফল্ট","Round 1 of 4":"রাউন্ড ১ / ৪","Studying:":"পড়ছি:","Pomodoro":"পোমোডোরো","Round":"রাউন্ড","HSC Exam":"এইচএসসি পরীক্ষা","Needs revision (0)":"রিভিশন দরকার (০)","Weak topics (0)":"দুর্বল টপিক (০)","The community service did not load. Check your internet connection and reload the page.":"কমিউনিটি সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিলোড করো।"};
+var BN2={"Privacy":"গোপনীয়তা","PIN lock":"পিন লক","Ask for a 4-digit PIN when the app opens. Stays on this device only.":"অ্যাপ খুললে ৪ সংখ্যার পিন চাইবে। শুধু এই ডিভাইসেই থাকে।","Alert sound":"অ্যালার্ট সাউন্ড","Plays when a Pomodoro session ends":"পোমোডোরো সেশন শেষ হলে বাজবে","Preview":"শুনে দেখো","Classic chime":"ক্লাসিক চাইম","Soft bell":"নরম ঘণ্টা","Digital beep":"ডিজিটাল বিপ","Marimba":"মারিম্বা","Silent":"নীরব","Enter your PIN":"তোমার পিন দাও","Choose a 4-digit PIN":"৪ সংখ্যার একটা পিন বাছো","Repeat the PIN":"পিনটা আবার দাও","Enter your PIN to turn it off":"বন্ধ করতে তোমার পিন দাও","Forgot PIN?":"পিন ভুলে গেছ?","Forgot your PIN?":"পিন ভুলে গেছ?","Signing out removes the PIN lock. Then sign in again with your email and password.":"সাইন আউট করলে পিন লক সরে যায়। তারপর ইমেইল ও পাসওয়ার্ড দিয়ে আবার সাইন ইন করো।","The two PINs do not match. Try again.":"দুটো পিন মেলেনি। আবার চেষ্টা করো।","Wrong PIN. Try again.":"ভুল পিন। আবার চেষ্টা করো।","Too many tries. Wait a moment.":"অনেকবার ভুল হয়েছে। একটু অপেক্ষা করো।","Settings":"সেটিংস","Account":"অ্যাকাউন্ট","General":"সাধারণ","Notifications":"নোটিফিকেশন","Study":"পড়াশোনা","Data":"ডাটা","About":"সম্পর্কে","Name":"নাম","Shown to your groups":"তোমার গ্রুপে দেখা যাবে","Cloud sync":"ক্লাউড সিঙ্ক","Theme and animation":"থিম ও অ্যানিমেশন","Open":"খোলো","Daily goal":"দৈনিক লক্ষ্য","Hours and minutes per day":"দিনে কত ঘণ্টা ও মিনিট","hr":"ঘণ্টা","Daily reminder":"দৈনিক রিমাইন্ডার","A nudge if you have not studied":"না পড়লে একটা মনে করিয়ে দেওয়া","Group chat":"গ্রুপ চ্যাট","Messages from your groups":"তোমার গ্রুপের মেসেজ","Every Friday, 6 PM":"প্রতি শুক্রবার সন্ধ্যা ৬টা","Pomodoro length":"পোমোডোরোর সময়","Focus, short break and long break (minutes)":"ফোকাস, ছোট বিরতি আর লম্বা বিরতি (মিনিট)","Share my progress":"আমার অগ্রগতি শেয়ার করো","Group members can see progress, study time and streak":"গ্রুপের সদস্যরা অগ্রগতি, পড়ার সময় আর ধারা দেখতে পারবে","Save password":"পাসওয়ার্ড সেভ করো","Repeat new password":"নতুন পাসওয়ার্ড আবার দাও","At least 6 characters":"কমপক্ষে ৬ অক্ষর","Notifications are blocked in your browser or phone settings for this site.":"এই সাইটের জন্য ব্রাউজার বা ফোনের সেটিংসে নোটিফিকেশন বন্ধ করা আছে।","Password changed.":"পাসওয়ার্ড বদলেছে।","Good morning":"শুভ সকাল","Good afternoon":"শুভ দুপুর","Good evening":"শুভ সন্ধ্যা","Good night":"শুভ রাত্রি","Good start":"ভালো শুরু","Set your name":"তোমার নাম দাও","Manage":"পরিচালনা","Together":"একসাথে","Today's plan":"আজকের প্ল্যান","Let's begin":"চলো শুরু করি","1st paper":"১ম পত্র","2nd paper":"২য় পত্র","+ Add exam":"+ পরীক্ষা যোগ করো","All":"সব","All chapters":"সব অধ্যায়","All clear":"সব ঠিক আছে","Needs revision":"রিভিশন দরকার","Weak only":"শুধু দুর্বল","Studying":"পড়ছি","Mark done":"শেষ করো","Mark weak":"দুর্বল চিহ্নিত করো","Mark whole chapter as done":"পুরো অধ্যায় শেষ করো","Mark a whole chapter or a single topic as weak.":"পুরো অধ্যায় বা একটা টপিক দুর্বল হিসেবে চিহ্নিত করো।","Topics done":"শেষ করা টপিক","No study time":"পড়ার সময় নেই","No tasks for today. Add one below.":"আজকের জন্য কোনো কাজ নেই। নিচে একটা যোগ করো।","Add a task for today":"আজকের জন্য একটা কাজ যোগ করো","New task":"নতুন কাজ","Nothing saved for this day. Pick a chapter above and press Start studying.":"এই দিনের কিছু সেভ হয়নি। উপরে একটা অধ্যায় বেছে পড়া শুরু করো।","Tick your first topic and your journey starts.":"প্রথম টপিকে টিক দাও, তোমার যাত্রা শুরু।","vs previous 7 days":"আগের ৭ দিনের তুলনায়","or":"বা","Skip":"বাদ দাও","View":"দেখো","More":"আরও","Less":"কম","Study with friends. Join a private group to see each other's progress and chat.":"বন্ধুদের সাথে পড়ো। প্রাইভেট গ্রুপে যোগ দিয়ে একে অপরের অগ্রগতি দেখো আর চ্যাট করো।","Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.":"এইচএসসির বাইরে? নিজের সাবজেক্ট পত্র, অধ্যায় আর টপিক সহ যোগ করো। যেগুলো লাগবে না সেগুলো লুকাও।","A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.":"এই সময়ের মধ্যে না পড়লে একটা মনে করিয়ে দেওয়া। সাইন ইন থাকলে অ্যাপ বন্ধ থাকলেও আসে। নোটিফিকেশন বন্ধ থাকলে অ্যাপ খুললে ব্যানার দেখাবে।","Finish a chapter and it will show up here to revise after 1, 3, 7 and 14 days.":"একটা অধ্যায় শেষ করলে ১, ৩, ৭ আর ১৪ দিন পর রিভিশনের জন্য এখানে দেখা যাবে।","Backup & Restore":"ব্যাকআপ ও রিস্টোর","Copy backup":"ব্যাকআপ কপি করো","Download file":"ফাইল ডাউনলোড","Restore":"রিস্টোর","Restore from file":"ফাইল থেকে রিস্টোর","Keep a backup file somewhere safe.":"ব্যাকআপ ফাইল কোথাও নিরাপদে রাখো।","Copy or paste backup text":"ব্যাকআপ লেখা কপি বা পেস্ট করো","Colour theme":"রঙের থিম","Light and dark":"লাইট ও ডার্ক","Light only":"শুধু লাইট","Dark only":"শুধু ডার্ক","Default":"ডিফল্ট","Round 1 of 4":"রাউন্ড ১ / ৪","Studying:":"পড়ছি:","Pomodoro":"পোমোডোরো","Round":"রাউন্ড","HSC Exam":"এইচএসসি পরীক্ষা","Needs revision (0)":"রিভিশন দরকার (০)","Weak topics (0)":"দুর্বল টপিক (০)","The community service did not load. Check your internet connection and reload the page.":"কমিউনিটি সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিলোড করো।"};
 for(var k in BN2)BN[k]=BN2[k];
 var TXW=new WeakMap(),AXW=new WeakMap(),TRA=['placeholder','aria-label','title'];
 function trStr(s){
@@ -3951,6 +3968,130 @@ trObs=new MutationObserver(function(ms){
 function trAll(){trRun(function(){trWalk(document.body)});document.documentElement.lang=S.lang==='bn'?'bn':'en'}
 function setLang(l){S.lang=l==='bn'?'bn':'en';save();trAll();try{palPaint()}catch(e){}trAll()}
 trAll();
+
+/* ===== Alert sounds ===== */
+var SNDS=[['chime','Classic chime'],['bell','Soft bell'],['beep','Digital beep'],['marimba','Marimba'],['none','Silent']];
+var SNDC=null;
+function sndName(k){for(var i=0;i<SNDS.length;i++)if(SNDS[i][0]===k)return SNDS[i][1];return SNDS[0][1]}
+function sndPlay(k){
+  if(!k)k=S.snd||'chime';
+  if(k==='none')return;
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!SNDC)SNDC=new AC();
+    if(SNDC.state==='suspended')SNDC.resume();
+    var c=SNDC,t0=c.currentTime+.02;
+    var tone=function(f,at,d,type,g){
+      var o=c.createOscillator(),v=c.createGain();o.type=type||'sine';o.frequency.value=f;
+      v.gain.setValueAtTime(0.0001,t0+at);v.gain.exponentialRampToValueAtTime(g||.35,t0+at+.01);v.gain.exponentialRampToValueAtTime(.0001,t0+at+d);
+      o.connect(v);v.connect(c.destination);o.start(t0+at);o.stop(t0+at+d+.05);
+    };
+    if(k==='chime'){tone(880,0,1.1);tone(1320,.18,1.3);tone(1760,.36,1.4,'sine',.22)}
+    else if(k==='bell'){tone(660,0,2.2,'sine',.4);tone(1320,0,1.4,'sine',.15);tone(1980,0,.8,'sine',.08)}
+    else if(k==='beep'){for(var i=0;i<3;i++)tone(900,i*.28,.16,'square',.12)}
+    else if(k==='marimba'){[523,659,784,1047].forEach(function(f,i){tone(f,i*.16,.5,'triangle',.4)})}
+  }catch(e){}
+}
+/* ===== PIN lock (stored on this device only) ===== */
+var PINK='studyTracker.pin',PINS={buf:'',mode:'',step:1,first:'',msg:'',fails:0,until:0,hid:0};
+function pinGet(){try{var o=JSON.parse(localStorage.getItem(PINK)||'null');return o&&o.h?o:null}catch(e){return null}}
+function pinHas(){return !!pinGet()}
+function pinHash(pin,salt){
+  var txt=salt+':'+pin;
+  try{
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      return crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('')});
+    }
+  }catch(e){}
+  var h1=0xdeadbeef,h2=0x41c6ce57;
+  for(var i=0;i<txt.length;i++){var ch=txt.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+  return Promise.resolve('x'+(h1>>>0).toString(16)+(h2>>>0).toString(16));
+}
+function pinSalt(){var a='';for(var i=0;i<12;i++)a+=Math.floor(Math.random()*36).toString(36);return a}
+function pinTitle(){
+  if(PINS.mode==='set')return PINS.step===1?'Choose a 4-digit PIN':'Repeat the PIN';
+  if(PINS.mode==='off')return 'Enter your PIN to turn it off';
+  return 'Enter your PIN';
+}
+function pinPaint(){
+  var o=document.getElementById('pin-ov');if(!o)return;
+  var d='';for(var i=0;i<4;i++)d+='<i class="'+(i<PINS.buf.length?'f':'')+'"></i>';
+  var wait=PINS.until>Date.now();
+  var k='';['1','2','3','4','5','6','7','8','9','','0','x'].forEach(function(x){
+    if(x==='')k+='<span></span>';else if(x==='x')k+='<button type="button" data-pk="del" aria-label="Delete">\u232b</button>';else k+='<button type="button" data-pk="'+x+'"'+(wait?' disabled':'')+'>'+x+'</button>';
+  });
+  var lk='';
+  if(PINS.mode==='lock')lk='<button type="button" class="pin-l" data-pk="forgot">Forgot PIN?</button>';
+  else lk='<button type="button" class="pin-l" data-pk="cancel">Cancel</button>';
+  o.innerHTML='<div class="pin-c"><div class="pin-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h2>'+pinTitle()+'</h2><div class="pin-d" id="pin-d">'+d+'</div><p class="pin-m" role="status">'+(wait?'Too many tries. Wait a moment.':PINS.msg)+'</p><div class="pin-k">'+k+'</div>'+lk+'</div>';
+  if(S.lang==='bn')try{trAll()}catch(e){}
+}
+function pinOpen(mode){
+  PINS.mode=mode;PINS.buf='';PINS.step=1;PINS.first='';PINS.msg='';
+  var o=document.getElementById('pin-ov');
+  if(!o){o=document.createElement('div');o.id='pin-ov';o.className='pin-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','PIN');document.body.appendChild(o);
+    o.addEventListener('click',function(e){var b=e.target.closest('[data-pk]');if(b)pinKey(b.getAttribute('data-pk'))});
+  }
+  document.documentElement.classList.add('pin-on');
+  pinPaint();
+}
+function pinClose(){var o=document.getElementById('pin-ov');if(o)o.remove();document.documentElement.classList.remove('pin-on');PINS.buf='';PINS.mode=''}
+function pinShake(msg){
+  PINS.msg=msg||'';PINS.buf='';pinPaint();
+  var d=document.getElementById('pin-d');if(d&&!RM){d.classList.remove('shk');void d.offsetWidth;d.classList.add('shk')}
+}
+function pinKey(k){
+  if(!PINS.mode)return;
+  if(k==='cancel'){pinClose();return}
+  if(k==='forgot'){
+    PINS.msg='';var o=document.getElementById('pin-ov');
+    if(o){o.innerHTML='<div class="pin-c"><h2>Forgot your PIN?</h2><p class="pin-m" style="min-height:0">Signing out removes the PIN lock. Then sign in again with your email and password.</p><div class="pin-acts"><button type="button" class="btn" data-pk="back">Back</button><button type="button" class="btn pri" data-pk="signout">Sign out</button></div></div>';if(S.lang==='bn')try{trAll()}catch(e){}}
+    return;
+  }
+  if(k==='back'){pinPaint();return}
+  if(k==='signout'){try{localStorage.removeItem(PINK)}catch(e){}pinClose();try{syOut().catch(cmFail)}catch(e){location.reload()};return}
+  if(PINS.until>Date.now())return;
+  if(k==='del'){PINS.buf=PINS.buf.slice(0,-1);PINS.msg='';pinPaint();return}
+  if(!/^\d$/.test(k)||PINS.buf.length>=4)return;
+  PINS.buf+=k;PINS.msg='';pinPaint();
+  if(PINS.buf.length<4)return;
+  var pin=PINS.buf;
+  setTimeout(function(){pinDone(pin)},120);
+}
+function pinDone(pin){
+  var cur=pinGet();
+  if(PINS.mode==='set'){
+    if(PINS.step===1){PINS.first=pin;PINS.step=2;PINS.buf='';PINS.msg='';pinPaint();return}
+    if(pin!==PINS.first){PINS.step=1;PINS.first='';pinShake('The two PINs do not match. Try again.');return}
+    var salt=pinSalt();
+    pinHash(pin,salt).then(function(h){try{localStorage.setItem(PINK,JSON.stringify({s:salt,h:h}))}catch(e){}pinClose();if(cur==='settings')render()});
+    return;
+  }
+  if(!cur){pinClose();return}
+  pinHash(pin,cur.s).then(function(h){
+    if(h===cur.h){
+      PINS.fails=0;var m=PINS.mode;
+      if(m==='off'){try{localStorage.removeItem(PINK)}catch(e){}}
+      pinClose();if(window.cur==='settings'||document.querySelector('.sx'))try{render()}catch(e){}
+    }else{
+      PINS.fails++;
+      if(PINS.fails>=5){PINS.fails=0;PINS.until=Date.now()+30000;pinShake('Too many tries. Wait a moment.');setTimeout(function(){PINS.msg='';pinPaint()},30200)}
+      else pinShake('Wrong PIN. Try again.');
+    }
+  });
+}
+document.addEventListener('keydown',function(e){
+  if(!PINS.mode)return;
+  if(/^\d$/.test(e.key)){pinKey(e.key);e.preventDefault()}
+  else if(e.key==='Backspace'){pinKey('del');e.preventDefault()}
+  else if(e.key==='Escape'&&PINS.mode!=='lock')pinClose();
+},true);
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){PINS.hid=Date.now();return}
+  if(pinHas()&&!PINS.mode&&PINS.hid&&Date.now()-PINS.hid>60000)pinOpen('lock');
+});
+if(pinHas())pinOpen('lock');
 
 cmInit();document.documentElement.classList.remove('pre');
 setInterval(cmPushStats,60000);
