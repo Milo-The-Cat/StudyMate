@@ -2446,8 +2446,9 @@ function instBkHtml(){
 var ST={pw:false,msg:'',err:false,snd:false};
 function sxRow(l,sm,c){return '<div class="sxr"><div class="sxl">'+l+(sm?'<small>'+sm+'</small>':'')+'</div>'+(c||'')+'</div>'}
 function sxSw(act,on,lab){return '<button type="button" class="swt'+(on?' on':'')+'" role="switch" aria-checked="'+!!on+'" aria-label="'+lab+'" data-act="'+act+'"><i></i></button>'}
+function sxTok(){try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^sb-.*-auth-token$/.test(k)&&localStorage.getItem(k))return true}}catch(e){}return false}
 function renderSettings(){
-  var si=!!(cmSb&&CM.user),gm=Math.max(1,Math.floor(+S.goalMin||120)),ps=S.pset,perm=(typeof Notification!=='undefined')?Notification.permission:'denied';
+  var si=!!(cmSb&&(CM.user||sxTok())),gm=Math.max(1,Math.floor(+S.goalMin||120)),ps=S.pset,perm=(typeof Notification!=='undefined')?Notification.permission:'denied';
   var h='<div class="narrow sx"><div class="subhead"><h1>Settings</h1></div>';
   if(si){
     h+='<div class="sxh">Account</div><section class="card sxc">';
@@ -3056,6 +3057,7 @@ function cmSetUser(u){
   SY.ready=false;if(u){syPull();setTimeout(rpSync,1500)}
   if(u&&cmSb){cmRun(cmSb.rpc('is_admin')).then(function(r){var v=(r===true);if(v!==CM.isAdmin){CM.isAdmin=v;renderNav();updateStats()}}).catch(function(){})}
   cmPaint();gtRender();
+  if(cur==='settings'&&!document.querySelector('#sx-np'))try{render()}catch(e){}
   if(u)setTimeout(cmCheck,1500);
 }
 function cmLoadMutes(){
