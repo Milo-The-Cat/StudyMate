@@ -783,6 +783,13 @@ html.gated body{overflow:hidden}
 .pix.big{height:130px;max-width:560px;margin-top:10px}
 .overall.vx .ov .bar{display:none}
 .langseg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px;margin-bottom:6px}.langseg button{font:inherit;font-size:.85rem;border:0;background:transparent;color:var(--fg);border-radius:99px;padding:7px 18px;cursor:pointer;min-height:36px}.langseg button.on{background:var(--accent);color:var(--accent-ink,#06292e);font-weight:700}
+.sx .sxh{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:12px 4px 0}
+.sxc{padding:0;overflow:hidden}.sxr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line);min-height:50px;flex-wrap:wrap}.sxr:first-child{border-top:0}
+.sxl{min-width:0;flex:1 1 9rem}.sxl small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px;line-height:1.4}
+.sxin{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.sxin .in{width:auto;min-width:0}.sxin .sxn{width:58px;text-align:center}.sxin #nm{width:11rem}
+.sxp{padding:4px 16px 14px;border-top:1px solid var(--line)}.sxp .in{width:100%;box-sizing:border-box;margin:4px 0 8px}
+.sx .msg{padding:0 16px}.sx .msg:empty{display:none}.sx .msg{padding-block:8px}
+.sx .card.inst,.sx .card.bk{margin:0}
 .palh{margin:18px 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .anopt{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:2px solid var(--line);background:var(--bg);text-align:left;min-width:0}
 .anopt b{color:var(--accent);font-size:1rem;flex:0 0 auto;width:1.2em}
@@ -2215,7 +2222,7 @@ function render(){
   var s=byId(DATA,cur);
   renderNav();
   app.classList.remove('enter');
-  if(s)renderSubject(s);else if(cur==='admin')renderAdmin();else if(cur==='subjects')renderManage();else if(cur==='community')renderCommunity();else renderDash();
+  if(s)renderSubject(s);else if(cur==='admin')renderAdmin();else if(cur==='subjects')renderManage();else if(cur==='settings')renderSettings();else if(cur==='community')renderCommunity();else renderDash();
   if(ENTER&&!RM){
     var seen=[];
     app.querySelectorAll(STAG).forEach(function(n){if(seen.indexOf(n)<0)seen.push(n)});
@@ -2232,7 +2239,7 @@ function render(){
 }
 function route(){
   var h=location.hash.slice(1);
-  cur=(h&&(byId(DATA,h)||h==='community'||h==='subjects'||h==='admin'))?h:'dash';
+  cur=(h&&(byId(DATA,h)||h==='community'||h==='subjects'||h==='admin'||h==='settings'))?h:'dash';
   var ord=['dash'].concat(DATA.map(function(x){return x.id}),['subjects','community']);
   var oi=ord.indexOf(route._prev),ni=ord.indexOf(cur);
   app.dataset.dir=(oi<0||ni<0||oi===ni)?'0':(ni>oi?'1':'-1');
@@ -2405,6 +2412,94 @@ function edHtml(){
   h+='<div class="msg" id="edmsg" role="status"></div><div class="acts"><button class="btn pri" type="button" data-act="edsave">Save subject</button><button class="btn" type="button" data-act="edcancel">Cancel</button></div></section>';
   return h;
 }
+function instBkHtml(){
+  var h='';
+  /* install app */
+  if(!isStandalone()){
+    var ua=(navigator.userAgent||''),it=/iPhone|iPad|iPod/.test(ua)?'ios':(/Android/.test(ua)?'and':'pc');
+    h+='<section class="card inst"><div class="chead"><h2>Install app</h2></div>';
+    h+='<div class="tabs insttabs" role="tablist"><button type="button" role="tab" class="'+(it==='and'?'on':'')+'" data-act="insttab" data-v="and">Android</button><button type="button" role="tab" class="'+(it==='ios'?'on':'')+'" data-act="insttab" data-v="ios">iPhone</button><button type="button" role="tab" class="'+(it==='pc'?'on':'')+'" data-act="insttab" data-v="pc">Computer</button></div>';
+    h+='<p class="sub inst-p'+(it==='and'?' on':'')+'" data-p="and">Tap the \u22ee menu in Chrome, then <b>Install app</b> or <b>Add to Home screen</b>.</p>';
+    h+='<p class="sub inst-p'+(it==='ios'?' on':'')+'" data-p="ios">In Safari, tap the Share button, then <b>Add to Home Screen</b>.</p>';
+    h+='<p class="sub inst-p'+(it==='pc'?' on':'')+'" data-p="pc">In Chrome or Edge, click the install icon at the right end of the address bar.</p>';
+    h+='<div class="acts"><button class="btn pri" type="button" id="instBtn" data-act="install"'+(deferredInstall?'':' hidden')+'>Install app</button></div>';
+    h+='<p class="sub" style="margin:0;font-size:.74rem">Opens full screen like an app, and works without internet.</p></section>';
+  }
+  /* backup */
+  h+='<section class="card bk"><div class="chead"><h2>Backup &amp; Restore</h2></div><p class="sub" style="margin:0 0 8px;font-size:.78rem">Keep a backup file somewhere safe.</p>';
+  h+='<div class="acts"><button class="btn pri" type="button" data-act="bkdl">Download file</button><button class="btn" type="button" data-act="bkpick">Restore from file</button><input type="file" id="bkf" data-act="bkfile" accept=".json,application/json" hidden></div>';
+  h+='<div class="msg" id="bkmsg" role="status"></div>';
+  h+='<details class="bkt"><summary>Copy or paste backup text</summary><div class="acts"><button class="btn" type="button" data-act="backup">Copy backup</button><button class="btn" type="button" data-act="restore">Restore</button></div><label class="nl" for="bk">To restore, paste an earlier backup here and press Restore</label><textarea id="bk" spellcheck="false"></textarea></details></section>';
+  return h;
+}
+
+var ST={pw:false,msg:'',err:false};
+function sxRow(l,sm,c){return '<div class="sxr"><div class="sxl">'+l+(sm?'<small>'+sm+'</small>':'')+'</div>'+(c||'')+'</div>'}
+function sxSw(act,on,lab){return '<button type="button" class="swt'+(on?' on':'')+'" role="switch" aria-checked="'+!!on+'" aria-label="'+lab+'" data-act="'+act+'"><i></i></button>'}
+function renderSettings(){
+  var si=!!(cmSb&&CM.user),gm=Math.max(1,Math.floor(+S.goalMin||120)),ps=S.pset,perm=(typeof Notification!=='undefined')?Notification.permission:'denied';
+  var h='<div class="narrow sx"><div class="subhead"><h1>Settings</h1></div>';
+  if(si){
+    h+='<div class="sxh">Account</div><section class="card sxc">';
+    h+=sxRow('Name','Shown to your groups','<span class="sxin"><input class="in" id="nm" maxlength="30" value="'+esc(S.name||'')+'" aria-label="Your name"><button class="btn" type="button" data-act="sxnsave">Save</button></span>');
+    h+=sxRow('Cloud sync','<span id="sy-st">'+syText()+'</span>','<button class="btn" type="button" data-act="cmsync">Sync now</button>');
+    h+=sxRow('Change password','','<button class="btn" type="button" data-act="sxpw">'+(ST.pw?'Close':'Change')+'</button>');
+    if(ST.pw)h+='<div class="sxp"><label class="nl" for="sx-np">New password</label><input class="in" id="sx-np" type="password" autocomplete="new-password" placeholder="At least 6 characters"><label class="nl" for="sx-np2">Repeat new password</label><input class="in" id="sx-np2" type="password" autocomplete="new-password"><div class="acts"><button class="btn pri" type="button" data-act="sxpwsave">Save password</button></div>'+(ST.msg?'<p class="cm-note '+(ST.err?'err':'ok')+'" role="status">'+esc(ST.msg)+'</p>':'')+'</div>';
+    h+=sxRow('Sign out','','<button class="btn" type="button" data-act="cmout">Sign out</button>');
+    h+='</section>';
+  }
+  h+='<div class="sxh">General</div><section class="card sxc">';
+  h+=sxRow('Language','App text language','<span class="langseg" role="group" aria-label="Language"><button type="button" class="'+(S.lang==='bn'?'':'on')+'" data-act="sxlang" data-l="en">English</button><button type="button" class="'+(S.lang==='bn'?'on':'')+'" data-act="sxlang" data-l="bn">বাংলা</button></span>');
+  h+=sxRow('Theme and animation','','<button class="btn" type="button" data-act="sxpal">Open</button>');
+  h+=sxRow('Daily goal','Hours and minutes per day','<span class="sxin"><input class="in sxn" id="sx-gh" type="number" inputmode="numeric" min="0" max="24" value="'+Math.floor(gm/60)+'" data-act="sxgoal" aria-label="Hours"><span class="sub">hr</span><input class="in sxn" id="sx-gm" type="number" inputmode="numeric" min="0" max="59" value="'+(gm%60)+'" data-act="sxgoal" aria-label="Minutes"><span class="sub">min</span></span>');
+  h+='</section>';
+  h+='<div class="sxh">Notifications</div><section class="card sxc">';
+  h+=sxRow('Daily reminder','A nudge if you have not studied',sxSw('remtoggle',S.rem.on,'Daily reminder'));
+  h+=sxRow('Remind me at','','<input type="time" id="remt" class="remt" data-act="remtime" value="'+S.rem.t+'">');
+  h+=sxRow('Group chat','Messages from your groups',sxSw('sxcp',S.cpush,'Group chat'));
+  h+=sxRow('Weekly report','Every Friday, 6 PM',sxSw('wktoggle',S.wkr,'Weekly report'));
+  h+='<div class="msg" id="remmsg" role="status">'+(perm==='denied'?'Notifications are blocked in your browser or phone settings for this site.':'')+'</div></section>';
+  h+='<div class="sxh">Study</div><section class="card sxc">';
+  h+=sxRow('Pomodoro length','Focus, short break and long break (minutes)','<span class="sxin"><input class="in sxn" id="pm-f" type="number" inputmode="numeric" min="1" max="180" value="'+ps.f+'" aria-label="Focus"><input class="in sxn" id="pm-b" type="number" inputmode="numeric" min="1" max="90" value="'+ps.b+'" aria-label="Break"><input class="in sxn" id="pm-l" type="number" inputmode="numeric" min="1" max="90" value="'+ps.l+'" aria-label="Long break"><button class="btn" type="button" data-act="pmsave">Save</button></span>');
+  if(si)h+=sxRow('Share my progress','Group members can see progress, study time and streak',sxSw('sxshare',S.share,'Share my progress'));
+  h+='</section>';
+  h+='<div class="sxh">Data</div>'+instBkHtml();
+  h+='<div class="sxh">About</div><section class="card sxc">'+sxRow('StudyMate','Made by Azmain (DC-27)','')+'</section></div>';
+  app.innerHTML=h;
+}
+function sxClick(el,act){
+  if(act==='sxlang'){setLang(el.dataset.l);render();return true}
+  if(act==='sxpal'){palOpen(true);return true}
+  if(act==='sxnsave'){saveName();return true}
+  if(act==='sxpw'){ST.pw=!ST.pw;ST.msg='';render();return true}
+  if(act==='sxpwsave'){
+    var a=(document.getElementById('sx-np')||{}).value||'',b=(document.getElementById('sx-np2')||{}).value||'';
+    var m=function(t,e){ST.msg=t;ST.err=!!e;render();var x=document.getElementById('sx-np');if(x&&e)x.focus()};
+    if(a.length<6)return m('The password must be at least 6 characters.',true),true;
+    if(a!==b)return m('The two passwords do not match.',true),true;
+    if(!cmSb)return true;
+    Promise.resolve(cmSb.auth.updateUser({password:a})).then(function(r){if(r&&r.error)throw r.error;ST.pw=false;ST.msg='';render();var rm=document.getElementById('remmsg');if(rm)rm.textContent='Password changed.'}).catch(function(er){m((er&&er.message)||'Could not change the password. Try again.',true)});
+    return true;
+  }
+  if(act==='sxshare'){S.share=!S.share;save();try{cmPushStats();cmBeat(true)}catch(e){}render();return true}
+  if(act==='sxcp'){
+    if(S.cpush){S.cpush=false;save();render();rpSync();return true}
+    S.cpush=true;RP.t='*';save();
+    var go=function(){render();rpSync()};
+    try{if(typeof Notification!=='undefined'&&Notification.permission==='default'){var pr=Notification.requestPermission();if(pr&&pr.then)pr.then(go);else go()}else go()}catch(e){go()}
+    return true;
+  }
+  return false;
+}
+app.addEventListener('change',function(e){
+  var el=e.target;
+  if(el.dataset&&el.dataset.act==='sxgoal'){
+    var h=Math.max(0,Math.min(24,Math.floor(+(document.getElementById('sx-gh')||{}).value||0))),m=Math.max(0,Math.min(59,Math.floor(+(document.getElementById('sx-gm')||{}).value||0)));
+    var v=Math.max(1,Math.min(1440,h*60+m));S.goalMin=v;save();
+    var a=document.getElementById('sx-gh'),b=document.getElementById('sx-gm');if(a)a.value=Math.floor(v/60);if(b)b.value=v%60;
+    try{live()}catch(x){}
+  }
+});
 function renderManage(){
   var h='<div class="narrow mng"><div class="subhead"><h1>Add / hide subjects</h1><p class="sub">Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.</p></div>';
   h+='<section class="card"><div class="chead"><h2>Your subjects</h2></div><ul class="mlist">';
@@ -2613,6 +2708,7 @@ app.addEventListener('click',function(e){
   if(act==='exgo'){var xe=document.getElementById('examsec');if(xe)xe.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
   if(act==='wktoggle'){S.wkr=!S.wkr;RP.t='*';save();render();rpSync();return}
   if(act==='remtoggle'||act==='remtest'){remClick(act);return}
+  if(act.indexOf('sx')===0&&sxClick(el,act))return;
   if(mngClick(el,act))return;
   if(act.indexOf('cm')===0){cmClick(el,act);return}
   if(act.indexOf('ad')===0&&adClick(el,act))return;
@@ -3689,11 +3785,16 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')palOpen(fals
 var palBtn=document.createElement('button');palBtn.className='btn sidebtn';palBtn.type='button';palBtn.textContent='Themes & animation';
 themeBtn.parentNode.insertBefore(palBtn,themeBtn);
 palBtn.addEventListener('click',function(){palOpen(true)});
+var setBtn=document.createElement('button');setBtn.className='btn sidebtn';setBtn.type='button';setBtn.textContent='Settings';
+palBtn.parentNode.insertBefore(setBtn,palBtn);
+setBtn.addEventListener('click',function(){location.hash='#settings'});
 (function(){
   var t2=document.getElementById('themeBtn2'),w=document.createElement('span');w.className='mbtns';
   var b2=document.createElement('button');b2.className='btn';b2.type='button';b2.textContent='Themes';
   t2.parentNode.insertBefore(w,t2);w.appendChild(b2);w.appendChild(t2);
   b2.addEventListener('click',function(){palOpen(true)});
+  var b3=document.createElement('button');b3.className='btn';b3.type='button';b3.textContent='Settings';b3.setAttribute('aria-label','Settings');w.insertBefore(b3,b2);
+  b3.addEventListener('click',function(){location.hash='#settings'});
 })();
 
 /* ===== Pull down to refresh ===== */
@@ -3798,7 +3899,7 @@ var BNR=[
  [/^Studying: (.+)$/,'পড়ছি: $1'],
  [/^Round (\d+) of (\d+)$/,'রাউন্ড $1 / $2']
 ];
-var BN2={"Good morning":"শুভ সকাল","Good afternoon":"শুভ দুপুর","Good evening":"শুভ সন্ধ্যা","Good night":"শুভ রাত্রি","Good start":"ভালো শুরু","Set your name":"তোমার নাম দাও","Manage":"পরিচালনা","Together":"একসাথে","Today's plan":"আজকের প্ল্যান","Let's begin":"চলো শুরু করি","1st paper":"১ম পত্র","2nd paper":"২য় পত্র","+ Add exam":"+ পরীক্ষা যোগ করো","All":"সব","All chapters":"সব অধ্যায়","All clear":"সব ঠিক আছে","Needs revision":"রিভিশন দরকার","Weak only":"শুধু দুর্বল","Studying":"পড়ছি","Mark done":"শেষ করো","Mark weak":"দুর্বল চিহ্নিত করো","Mark whole chapter as done":"পুরো অধ্যায় শেষ করো","Mark a whole chapter or a single topic as weak.":"পুরো অধ্যায় বা একটা টপিক দুর্বল হিসেবে চিহ্নিত করো।","Topics done":"শেষ করা টপিক","No study time":"পড়ার সময় নেই","No tasks for today. Add one below.":"আজকের জন্য কোনো কাজ নেই। নিচে একটা যোগ করো।","Add a task for today":"আজকের জন্য একটা কাজ যোগ করো","New task":"নতুন কাজ","Nothing saved for this day. Pick a chapter above and press Start studying.":"এই দিনের কিছু সেভ হয়নি। উপরে একটা অধ্যায় বেছে পড়া শুরু করো।","Tick your first topic and your journey starts.":"প্রথম টপিকে টিক দাও, তোমার যাত্রা শুরু।","vs previous 7 days":"আগের ৭ দিনের তুলনায়","or":"বা","Skip":"বাদ দাও","View":"দেখো","More":"আরও","Less":"কম","Study with friends. Join a private group to see each other's progress and chat.":"বন্ধুদের সাথে পড়ো। প্রাইভেট গ্রুপে যোগ দিয়ে একে অপরের অগ্রগতি দেখো আর চ্যাট করো।","Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.":"এইচএসসির বাইরে? নিজের সাবজেক্ট পত্র, অধ্যায় আর টপিক সহ যোগ করো। যেগুলো লাগবে না সেগুলো লুকাও।","A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.":"এই সময়ের মধ্যে না পড়লে একটা মনে করিয়ে দেওয়া। সাইন ইন থাকলে অ্যাপ বন্ধ থাকলেও আসে। নোটিফিকেশন বন্ধ থাকলে অ্যাপ খুললে ব্যানার দেখাবে।","Finish a chapter and it will show up here to revise after 1, 3, 7 and 14 days.":"একটা অধ্যায় শেষ করলে ১, ৩, ৭ আর ১৪ দিন পর রিভিশনের জন্য এখানে দেখা যাবে।","Backup & Restore":"ব্যাকআপ ও রিস্টোর","Copy backup":"ব্যাকআপ কপি করো","Download file":"ফাইল ডাউনলোড","Restore":"রিস্টোর","Restore from file":"ফাইল থেকে রিস্টোর","Keep a backup file somewhere safe.":"ব্যাকআপ ফাইল কোথাও নিরাপদে রাখো।","Copy or paste backup text":"ব্যাকআপ লেখা কপি বা পেস্ট করো","Colour theme":"রঙের থিম","Light and dark":"লাইট ও ডার্ক","Light only":"শুধু লাইট","Dark only":"শুধু ডার্ক","Default":"ডিফল্ট","Round 1 of 4":"রাউন্ড ১ / ৪","Studying:":"পড়ছি:","Pomodoro":"পোমোডোরো","Round":"রাউন্ড","HSC Exam":"এইচএসসি পরীক্ষা","Needs revision (0)":"রিভিশন দরকার (০)","Weak topics (0)":"দুর্বল টপিক (০)","The community service did not load. Check your internet connection and reload the page.":"কমিউনিটি সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিলোড করো।"};
+var BN2={"Settings":"সেটিংস","Account":"অ্যাকাউন্ট","General":"সাধারণ","Notifications":"নোটিফিকেশন","Study":"পড়াশোনা","Data":"ডাটা","About":"সম্পর্কে","Name":"নাম","Shown to your groups":"তোমার গ্রুপে দেখা যাবে","Cloud sync":"ক্লাউড সিঙ্ক","Theme and animation":"থিম ও অ্যানিমেশন","Open":"খোলো","Daily goal":"দৈনিক লক্ষ্য","Hours and minutes per day":"দিনে কত ঘণ্টা ও মিনিট","hr":"ঘণ্টা","Daily reminder":"দৈনিক রিমাইন্ডার","A nudge if you have not studied":"না পড়লে একটা মনে করিয়ে দেওয়া","Group chat":"গ্রুপ চ্যাট","Messages from your groups":"তোমার গ্রুপের মেসেজ","Every Friday, 6 PM":"প্রতি শুক্রবার সন্ধ্যা ৬টা","Pomodoro length":"পোমোডোরোর সময়","Focus, short break and long break (minutes)":"ফোকাস, ছোট বিরতি আর লম্বা বিরতি (মিনিট)","Share my progress":"আমার অগ্রগতি শেয়ার করো","Group members can see progress, study time and streak":"গ্রুপের সদস্যরা অগ্রগতি, পড়ার সময় আর ধারা দেখতে পারবে","Save password":"পাসওয়ার্ড সেভ করো","Repeat new password":"নতুন পাসওয়ার্ড আবার দাও","At least 6 characters":"কমপক্ষে ৬ অক্ষর","Notifications are blocked in your browser or phone settings for this site.":"এই সাইটের জন্য ব্রাউজার বা ফোনের সেটিংসে নোটিফিকেশন বন্ধ করা আছে।","Password changed.":"পাসওয়ার্ড বদলেছে।","Good morning":"শুভ সকাল","Good afternoon":"শুভ দুপুর","Good evening":"শুভ সন্ধ্যা","Good night":"শুভ রাত্রি","Good start":"ভালো শুরু","Set your name":"তোমার নাম দাও","Manage":"পরিচালনা","Together":"একসাথে","Today's plan":"আজকের প্ল্যান","Let's begin":"চলো শুরু করি","1st paper":"১ম পত্র","2nd paper":"২য় পত্র","+ Add exam":"+ পরীক্ষা যোগ করো","All":"সব","All chapters":"সব অধ্যায়","All clear":"সব ঠিক আছে","Needs revision":"রিভিশন দরকার","Weak only":"শুধু দুর্বল","Studying":"পড়ছি","Mark done":"শেষ করো","Mark weak":"দুর্বল চিহ্নিত করো","Mark whole chapter as done":"পুরো অধ্যায় শেষ করো","Mark a whole chapter or a single topic as weak.":"পুরো অধ্যায় বা একটা টপিক দুর্বল হিসেবে চিহ্নিত করো।","Topics done":"শেষ করা টপিক","No study time":"পড়ার সময় নেই","No tasks for today. Add one below.":"আজকের জন্য কোনো কাজ নেই। নিচে একটা যোগ করো।","Add a task for today":"আজকের জন্য একটা কাজ যোগ করো","New task":"নতুন কাজ","Nothing saved for this day. Pick a chapter above and press Start studying.":"এই দিনের কিছু সেভ হয়নি। উপরে একটা অধ্যায় বেছে পড়া শুরু করো।","Tick your first topic and your journey starts.":"প্রথম টপিকে টিক দাও, তোমার যাত্রা শুরু।","vs previous 7 days":"আগের ৭ দিনের তুলনায়","or":"বা","Skip":"বাদ দাও","View":"দেখো","More":"আরও","Less":"কম","Study with friends. Join a private group to see each other's progress and chat.":"বন্ধুদের সাথে পড়ো। প্রাইভেট গ্রুপে যোগ দিয়ে একে অপরের অগ্রগতি দেখো আর চ্যাট করো।","Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.":"এইচএসসির বাইরে? নিজের সাবজেক্ট পত্র, অধ্যায় আর টপিক সহ যোগ করো। যেগুলো লাগবে না সেগুলো লুকাও।","A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.":"এই সময়ের মধ্যে না পড়লে একটা মনে করিয়ে দেওয়া। সাইন ইন থাকলে অ্যাপ বন্ধ থাকলেও আসে। নোটিফিকেশন বন্ধ থাকলে অ্যাপ খুললে ব্যানার দেখাবে।","Finish a chapter and it will show up here to revise after 1, 3, 7 and 14 days.":"একটা অধ্যায় শেষ করলে ১, ৩, ৭ আর ১৪ দিন পর রিভিশনের জন্য এখানে দেখা যাবে।","Backup & Restore":"ব্যাকআপ ও রিস্টোর","Copy backup":"ব্যাকআপ কপি করো","Download file":"ফাইল ডাউনলোড","Restore":"রিস্টোর","Restore from file":"ফাইল থেকে রিস্টোর","Keep a backup file somewhere safe.":"ব্যাকআপ ফাইল কোথাও নিরাপদে রাখো।","Copy or paste backup text":"ব্যাকআপ লেখা কপি বা পেস্ট করো","Colour theme":"রঙের থিম","Light and dark":"লাইট ও ডার্ক","Light only":"শুধু লাইট","Dark only":"শুধু ডার্ক","Default":"ডিফল্ট","Round 1 of 4":"রাউন্ড ১ / ৪","Studying:":"পড়ছি:","Pomodoro":"পোমোডোরো","Round":"রাউন্ড","HSC Exam":"এইচএসসি পরীক্ষা","Needs revision (0)":"রিভিশন দরকার (০)","Weak topics (0)":"দুর্বল টপিক (০)","The community service did not load. Check your internet connection and reload the page.":"কমিউনিটি সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিলোড করো।"};
 for(var k in BN2)BN[k]=BN2[k];
 var TXW=new WeakMap(),AXW=new WeakMap(),TRA=['placeholder','aria-label','title'];
 function trStr(s){
