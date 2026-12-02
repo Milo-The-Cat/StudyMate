@@ -3357,7 +3357,15 @@ function adViewHtml(){
   var d=v.data;
   if(!d||!d.done)return h+'<p class="sub">No synced progress yet. This user has not saved data to the cloud.</p></section>';
   var tot=0,dn=0,chd=0,cht=0,rows='';
-  PAPERS.forEach(function(pp){
+  var hid=d.hide||{},usubs=BASE.filter(function(x){return !hid[x.id]}).concat((Array.isArray(d.cs)?d.cs:[]).map(function(c){try{return toSubj(c)}catch(e){return null}}).filter(Boolean));
+  if(!usubs.length)usubs=BASE.slice();
+  var plist=[];
+  usubs.forEach(function(sb){sb.papers.forEach(function(pq,qi){
+    var o=Object.create(pq);
+    o.en=sb.cust?(sb.name+(sb.papers.length>1?' \u00b7 '+pq.n:'')):(EN[sb.id]+(sb.papers.length>1?(qi?' 2nd Paper':' 1st Paper'):''));
+    plist.push(o)
+  })});
+  plist.forEach(function(pp){
     var pt=0,pd=0;
     pp.ch.forEach(function(c,i){
       var ids=c[1].split('|').map(function(_,j){return pp.id+'.'+i+'.'+j});
