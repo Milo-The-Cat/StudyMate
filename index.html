@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StudyMate</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.03.7"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);var y=K.getItem('studyTracker.sty');if(y&&/^([1-9]|10)$/.test(y)){d.setAttribute('data-sty',y);d.setAttribute('data-theme',(y==='3'||y==='10')?'dark':'light');var m=K.getItem('studyTracker.m7');if(y==='7'&&m&&/^[a-z]+$/.test(m)&&m!=='loud')d.setAttribute('data-m7',m)}d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
+<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.04.1"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);var y=K.getItem('studyTracker.sty');if(y&&/^([1-9]|10)$/.test(y)){d.setAttribute('data-sty',y);d.setAttribute('data-theme',(y==='3'||y==='10')?'dark':'light');var m=K.getItem('studyTracker.m7');if(y==='7'&&m&&/^[a-z]+$/.test(m)&&m!=='loud')d.setAttribute('data-m7',m)}d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StudyMate">
@@ -909,6 +909,24 @@ html.gated body{overflow:hidden}
 .ptile span{max-width:100%;overflow-wrap:anywhere}.ptile small{color:var(--muted);font-size:.64rem;font-weight:400}
 .pnote{font-size:.82rem;color:var(--muted);line-height:1.5;margin:10px 2px 0}
 .psub{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.adtool{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.adtool .cm-in{flex:1 1 220px;min-width:0}
+.adchips{display:flex;gap:6px;flex-wrap:wrap}.adchip{font:inherit;font-size:.8rem;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:99px;padding:6px 12px;cursor:pointer}.adchip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.adstt{font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 9px;background:var(--accent-soft);color:var(--accent)}.adstt.s{background:rgba(220,80,40,.14);color:#d9522b}.adstt.m{background:rgba(160,120,0,.16);color:#b07d00}
+.adb.on{border-color:var(--accent);color:var(--accent)}
+.admg{margin-top:14px}.admg .adh{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 2px}
+.adrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);flex-wrap:wrap}.adh+.adrow{border-top:0}
+.adrow.adcol{flex-direction:column;align-items:stretch}.adrow.adcol>.adrt{flex:0 0 auto}.adrt{min-width:0;flex:1 1 220px}.adrt b{display:block;font-weight:600;overflow-wrap:anywhere}.adrt small{display:block;color:var(--muted);font-size:.78rem;line-height:1.45;margin-top:2px}
+.adin{display:flex;gap:8px;align-items:center}.adin .cm-in{min-width:0;width:12rem;max-width:100%}
+.adgr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+.adsw{width:42px;height:24px;border-radius:99px;background:var(--line);border:0;position:relative;cursor:pointer;flex:none}.adsw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.adsw.on{background:var(--accent)}.adsw.on::after{left:21px}
+.admg textarea.cm-in,.adan textarea.cm-in{resize:vertical;min-height:60px;font:inherit}
+.adan{margin-top:14px}.adsub{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem}.adsub .cm-in{width:auto}
+.admg .adst{margin-top:6px}
+#ntc-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:8900;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--surface);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+#upd-b~#ntc-b{top:calc(env(safe-area-inset-top,0px) + 92px)}
+#ntc-b .ut{flex:1 1 12rem;min-width:0;font-size:.88rem;line-height:1.4}#ntc-b .ut b{display:block}#ntc-b .ut span{color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}#ntc-b .btn{height:36px;padding:0 16px}
+#sus-ov{position:fixed;inset:0;z-index:9600;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
+#sus-ov .sus-c{max-width:380px;text-align:center}#sus-ov h2{margin:0 0 10px}#sus-ov p{color:var(--muted);line-height:1.55;margin:0 0 18px}
 .palgrid.off{opacity:.4;pointer-events:none}
 html:root[data-sty="1"][data-theme]{--bg:#d9c8a6;--glow:transparent;--surface:#f1e4c8;--fg:#3a2a1a;--muted:#7a6444;--line:#a88a5a;--track:#b9a174;--accent:#3f9a2a;--accent2:#7fc95a;--accent-ink:#fff;--accent-soft:#e6d9b8;--side:#cdb88f;--font-d:Georgia,"Times New Roman","Noto Serif Bengali",serif;color-scheme:light}
 html:root[data-sty="1"][data-theme] body{background:repeating-linear-gradient(45deg,rgba(90,60,20,.05) 0 2px,transparent 2px 5px),linear-gradient(135deg,#e2d2b0,#c7b289);background-attachment:fixed}
@@ -3082,7 +3100,12 @@ var CM={mutes:{},isAdmin:false,pw:false,ready:false,user:null,name:'Student',mod
 
 function cmRun(b){return Promise.resolve(b).then(function(r){if(r&&r.error)throw r.error;return r?r.data:null})}
 function cmMsg(t,isErr){CM.msg=t||'';CM.err=!!isErr;cmPaint()}
-function cmFail(e){CM.busy=false;cmMsg((e&&e.message)?e.message:'Something went wrong. Check your connection and try again.',true)}
+function usFriendly(m){
+  if(/banned/i.test(m||''))return 'This account is suspended. Please contact the admin.';
+  if(/row-level security|violates/i.test(m||''))return CM.muted?'You are muted by an admin, so you cannot send messages.':'That is not allowed right now.';
+  return m;
+}
+function cmFail(e){CM.busy=false;cmMsg((e&&e.message)?usFriendly(e.message):'Something went wrong. Check your connection and try again.',true)}
 function cmNote(){return CM.msg?'<p class="cm-note '+(CM.err?'err':'ok')+'" role="status">'+esc(CM.msg)+'</p>':''}
 function cmGroup(){for(var i=0;i<CM.groups.length;i++)if(CM.groups[i].id===CM.gid)return CM.groups[i];return null}
 function cmEl(id){return document.getElementById(id)}
@@ -3173,7 +3196,7 @@ function gtAuth(){
     if(up&&!(r.data&&r.data.session)){GT.verify=email;gtMsg('Code sent. Check your email (and spam folder).')}
     else gtRender();
   }).catch(function(e){GT.busy=false;var m=(e&&e.message)||'';
-    if(!up&&/not confirmed/i.test(m)){GT.verify=email;cmSb.auth.resend({type:'signup',email:email});return gtMsg('Your email is not verified yet. We sent you a new code.')}if(up&&/database error saving new user|invite/i.test(m))m='Invalid invite code. Ask Azmain for the right one.';gtMsg(m||'Something went wrong. Check your connection and try again.',true)});
+    if(!up&&/not confirmed/i.test(m)){GT.verify=email;cmSb.auth.resend({type:'signup',email:email});return gtMsg('Your email is not verified yet. We sent you a new code.')}if(up&&/database error saving new user|invite/i.test(m))m='Invalid invite code. Ask Azmain for the right one.';m=usFriendly(m);gtMsg(m||'Something went wrong. Check your connection and try again.',true)});
 }
 function gtVerify(){
   if(GT.busy||!cmSb||!GT.verify)return;
@@ -3283,7 +3306,51 @@ function cmSetUser(u){
   cmPaint();gtRender();
   if(cur==='settings'&&!document.querySelector('#sx-np'))try{render()}catch(e){}
   if(u)setTimeout(cmCheck,1500);
+  if(u)setTimeout(usCheck,800);else{CM.muted=false;usSuspendedUi(false);US.ntc=[];usBanner()}
 }
+
+/* ---- Admin controls on the user side: suspension, mute, notices ---- */
+var US={ntc:[],at:0};
+function usSeen(){try{return JSON.parse(localStorage.getItem('studyTracker.ntc')||'[]')}catch(e){return []}}
+function usSeenAdd(id){var a=usSeen();if(a.indexOf(id)<0)a.push(id);try{localStorage.setItem('studyTracker.ntc',JSON.stringify(a.slice(-60)))}catch(e){}}
+function usSuspendedUi(on){
+  var o=document.getElementById('sus-ov');
+  if(!on){if(o)o.remove();return}
+  if(o)return;
+  o=document.createElement('div');o.id='sus-ov';o.setAttribute('role','alertdialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','sus-t');
+  o.innerHTML='<div class="sus-c"><h2 id="sus-t">Account suspended</h2><p>An admin has suspended this account, so StudyMate is locked. If you think this is a mistake, please contact the admin.</p><button class="btn pri" type="button" data-us="out">Sign out</button></div>';
+  document.body.appendChild(o);
+  o.addEventListener('click',function(e){if(e.target.closest('[data-us="out"]')){try{cmSb.auth.signOut()}catch(x){}usSuspendedUi(false)}});
+  if(S.lang==='bn')try{trAll()}catch(e){}
+}
+function usBanner(){
+  var seen=usSeen(),n=null,i;
+  for(i=0;i<US.ntc.length;i++){if(seen.indexOf(US.ntc[i].id)<0){n=US.ntc[i];break}}
+  var b=document.getElementById('ntc-b');
+  if(!n||!CM.user){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.id='ntc-b';b.setAttribute('role','status');document.body.appendChild(b);
+    b.addEventListener('click',function(e){var x=e.target.closest('[data-nid]');if(!x)return;usSeenAdd(+x.getAttribute('data-nid'));usBanner()})}
+  b.innerHTML='<div class="ut"><b>Message from admin</b><span>'+esc(n.body)+'</span></div><button class="btn pri" type="button" data-nid="'+n.id+'">Got it</button>';
+  if(S.lang==='bn')try{trAll()}catch(e){}
+}
+function usCheck(){
+  if(!cmSb||!CM.user)return;
+  US.at=Date.now();
+  var uid=CM.user.id;
+  Promise.all([
+    Promise.resolve(cmRun(cmSb.from('user_status').select('suspended,muted').eq('user_id',uid).maybeSingle())).catch(function(){return null}),
+    Promise.resolve(cmRun(cmSb.from('notices').select('id,body').order('id',{ascending:false}).limit(5))).catch(function(){return null})
+  ]).then(function(a){
+    if(!CM.user||CM.user.id!==uid)return;
+    var st=a[0]||{},was=!!CM.muted;
+    CM.muted=!!st.muted;
+    usSuspendedUi(!!st.suspended);
+    if(was!==CM.muted&&cur==='community')try{cmPaint()}catch(e){}
+    if(a[1]){US.ntc=a[1];usBanner()}
+  });
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-US.at>30000)usCheck()});
+setInterval(function(){if(!document.hidden)usCheck()},300000);
 function cmLoadMutes(){
   if(!cmSb||!CM.user)return;
   Promise.resolve(cmRun(cmSb.from('chat_mutes').select('group_id').eq('user_id',CM.user.id))).then(function(r){
@@ -3516,7 +3583,7 @@ window.addEventListener('pagehide',function(){syFlush()});
 
 
 /* ===== Admin page (#admin) — protected by Supabase policies, not by this code ===== */
-var AD={na:{open:false,name:'',email:'',pw:'',busy:false,err:'',res:null,msg:''},adm:null,rp:null,ok2:'',lmsg:'',lbusy:false,ok:null,loading:false,tab:'users',users:[],prof:{},stats:{},groups:[],mem:[],msgs:[],gsel:null,arm:null,err:'',view:null,code:null,codeMsg:''};
+var AD={na:{open:false,name:'',email:'',pw:'',busy:false,err:'',res:null,msg:''},adm:null,rp:null,ok2:'',lmsg:'',lbusy:false,ok:null,loading:false,tab:'users',users:[],prof:{},stats:{},groups:[],mem:[],msgs:[],gsel:null,arm:null,err:'',view:null,code:null,codeMsg:'',meta:null,q:'',f:'all',mg:null,tx:{},mgmsg:'',mgerr:false,anmsg:'',anerr:false,ntc:[]};
 function adLogin(){
   var e0=(document.getElementById('ad-email')||{}).value||'';
   app.innerHTML='<div class="narrow"><section class="card cm-auth"><h2>Admin sign in</h2><label class="cm-l" for="ad-email">Email</label><input class="cm-in" id="ad-email" type="email" autocomplete="email" data-act="adin" placeholder="you@example.com"><label class="cm-l" for="ad-pass">Password</label><input class="cm-in" id="ad-pass" type="password" autocomplete="current-password" data-act="adin" placeholder="Password">'+(AD.lmsg?'<p class="cm-note err" role="status">'+esc(AD.lmsg)+'</p>':'')+'<button class="btn pri" type="button" data-act="adlogin"'+(AD.lbusy?' disabled':'')+'>'+(AD.lbusy?'Signing in…':'Sign in')+'</button></section></div>';
@@ -3581,8 +3648,12 @@ function adLoad(){
     cmRun(cmSb.from('members').select('group_id,user_id')),
     cmRun(cmSb.from('messages').select('*').order('id',{ascending:false}).limit(400)),
     Promise.resolve(cmRun(cmSb.from('admins').select('user_id'))).catch(function(){return null}),
-    Promise.resolve(cmRun(cmSb.rpc('admin_get_signup_code'))).catch(function(){return null})
+    Promise.resolve(cmRun(cmSb.rpc('admin_get_signup_code'))).catch(function(){return null}),
+    Promise.resolve(cmRun(cmSb.rpc('admin_user_meta'))).catch(function(){return null}),
+    Promise.resolve(cmRun(cmSb.from('notices').select('id,user_id,body,expires_at').is('user_id',null).gt('expires_at',new Date().toISOString()).order('id',{ascending:false}).limit(20))).catch(function(){return []})
   ]).then(function(a){
+    AD.meta=null;if(a[8]){AD.meta={};a[8].forEach(function(r){AD.meta[r.user_id]=r})}
+    AD.ntc=a[9]||[];
     AD.code=a[7];
     AD.adm=null;if(a[6]){AD.adm={};a[6].forEach(function(r){AD.adm[r.user_id]=1})}
     AD.users=a[0]||[];AD.prof={};(a[1]||[]).forEach(function(p){AD.prof[p.id]=p.name});
@@ -3608,14 +3679,23 @@ function renderAdmin(){
   function btn(label,a,id,extra){var armed=AD.arm===a+':'+id;return '<button type="button" class="adb d'+(armed?' arm':'')+'" data-act="'+a+'" data-id="'+esc(id)+'"'+(extra||'')+'>'+(armed?'Sure?':label)+'</button>'}
   if(AD.tab==='users'){
     h+=adAddHtml();
-    h+='<div class="adtb"><table><tr><th>Name</th><th>Email</th><th>Progress</th><th>Today</th><th>Streak</th><th>Last seen</th><th>Sharing</th><th></th></tr>';
-    AD.users.slice().sort(function(a,b){return new Date(b.last_sign_in_at||b.created_at)-new Date(a.last_sign_in_at||a.created_at)}).forEach(function(u){
-      var st=AD.stats[u.id]||{},seen=st.updated_at||u.last_sign_in_at,days=seen?Math.floor((Date.now()-new Date(seen))/864e5):null;
+    h+=adToolbar();
+    h+='<div class="adtb"><table><tr><th>Name</th><th>Email</th><th>Progress</th><th>Today</th><th>Streak</th><th>Last seen</th><th>Status</th><th></th></tr>';
+    var qq=(AD.q||'').trim().toLowerCase(),shown=0;
+    AD.users.slice().sort(function(a,b){return new Date(adSeen(b)||b.created_at)-new Date(adSeen(a)||a.created_at)}).forEach(function(u){
+      var mt=(AD.meta&&AD.meta[u.id])||{},stt=mt.suspended?'s':mt.muted?'m':'a';
+      if(AD.f==='a'&&mt.suspended)return;if(AD.f==='s'&&!mt.suspended)return;if(AD.f==='m'&&!mt.muted)return;
+      if(qq&&(nm(u.id)+' '+(u.email||'')).toLowerCase().indexOf(qq)<0)return;
+      shown++;
+      var st=AD.stats[u.id]||{},seen=adSeen(u),days=seen?Math.floor((Date.now()-new Date(seen))/864e5):null;
       var me=CM.user&&u.id===CM.user.id;
-      h+='<tr><td>'+esc(nm(u.id))+(me?' (you)':'')+(AD.adm&&AD.adm[u.id]?' <small class="sub">· admin</small>':'')+'</td><td>'+esc(u.email||'')+'</td><td>'+(st.overall_pct!=null?(+st.overall_pct).toFixed(1)+'%':'–')+'</td><td>'+(st.today_date===td?fmt(+st.today_sec||0):'0m')+'</td><td>'+(+st.streak||0)+'</td><td>'+(days===null?'–':days===0?'Today':days+' d ago')+'</td><td>'+(st.topics_total==null?'–':(+st.topics_total>0?'On':'Off'))+'</td><td><button type="button" class="adb" data-act="adview" data-id="'+esc(u.id)+'">View</button> '+(me?'':(AD.adm?'<button type="button" class="adb'+(AD.arm==='adrole:'+u.id?' d arm':'')+'" data-act="adrole" data-id="'+esc(u.id)+'">'+(AD.arm==='adrole:'+u.id?'Sure?':(AD.adm[u.id]?'Remove admin':'Make admin'))+'</button> ':'')+'<button type="button" class="adb" data-act="adpw" data-id="'+esc(u.id)+'">Reset password</button> '+btn('Remove','adrmuser',u.id))+'</td></tr>';
+      h+='<tr><td>'+esc(nm(u.id))+(me?' (you)':'')+(AD.adm&&AD.adm[u.id]?' <small class="sub">· admin</small>':'')+'</td><td>'+esc(u.email||'')+'</td><td>'+(st.overall_pct!=null?(+st.overall_pct).toFixed(1)+'%':'–')+'</td><td>'+(st.today_date===td?fmt(+st.today_sec||0):'0m')+'</td><td>'+(+st.streak||0)+'</td><td>'+(days===null?'–':days===0?'Today':days+' d ago')+'</td><td><span class="adstt '+stt+'">'+(stt==='s'?'Suspended':stt==='m'?'Muted':'Active')+'</span></td><td><button type="button" class="adb" data-act="adview" data-id="'+esc(u.id)+'">View</button> <button type="button" class="adb'+(AD.mg===u.id?' on':'')+'" data-act="admg" data-id="'+esc(u.id)+'">Manage</button></td></tr>';
     });
+    if(!shown)h+='<tr><td colspan="8">No users match.</td></tr>';
     h+='</table></div>';
     h+='<section class="card adcode"><h2>Invite code</h2><p class="sub">New people need this code to create an account. Changing it does not affect existing users.</p><div class="cm-row"><input class="cm-in" id="ad-code" type="text" autocomplete="off" spellcheck="false" value="'+esc(AD.code||'')+'" aria-label="Invite code"><button class="btn pri" type="button" data-act="adcodeset">Save</button></div>'+(AD.codeMsg?'<p class="cm-note '+(AD.codeErr?'err':'ok')+'" role="status">'+esc(AD.codeMsg)+'</p>':'')+'</section>';
+    h+=adMgHtml();
+    h+=adAnHtml();
     h+=adViewHtml();
     if(AD.rp){h+='<section class="card adpw"><h2>New password for '+esc(nm(AD.rp))+'</h2><label class="cm-l" for="ad-np">New password</label><input class="cm-in" id="ad-np" type="text" autocomplete="off" data-act="adpwin" placeholder="At least 6 characters"><div class="cm-row"><button class="btn pri" type="button" data-act="adpwset">Set password</button><button class="btn" type="button" data-act="adpw" data-id="">Cancel</button></div><p class="sub">Tell the user this password. They can change it themselves from the Community page.</p></section>'}
     if(AD.ok2)h+='<p class="cm-note ok" role="status">'+esc(AD.ok2)+'</p>';
@@ -3640,9 +3720,68 @@ function renderAdmin(){
   }
   app.innerHTML=h+'</div>';
 }
+
+function adSeen(u){var st=AD.stats[u.id]||{},a=st.updated_at?new Date(st.updated_at).getTime():0,b=u.last_sign_in_at?new Date(u.last_sign_in_at).getTime():0,m=Math.max(a,b);return m?new Date(m).toISOString():null}
+function adAgo(iso){if(!iso)return '–';var d=Math.floor((Date.now()-new Date(iso))/864e5);return d<=0?'Today':d===1?'Yesterday':d+' days ago'}
+function adToolbar(){
+  var fl=[['all','All'],['a','Active'],['s','Suspended'],['m','Muted']];
+  return '<div class="adtool"><input class="cm-in" id="ad-q" type="search" autocomplete="off" data-act="adsearch" placeholder="Search name or email" aria-label="Search users" value="'+esc(AD.q)+'"><div class="adchips">'+fl.map(function(x){return '<button type="button" class="adchip'+(AD.f===x[0]?' on':'')+'" data-act="adfilt" data-f="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div></div>';
+}
+function adMgHtml(){
+  var id=AD.mg;if(!id)return '';
+  var u=null;AD.users.forEach(function(x){if(x.id===id)u=x});if(!u){AD.mg=null;return ''}
+  var m=(AD.meta&&AD.meta[id])||{},st=AD.stats[id]||{},me=CM.user&&id===CM.user.id,isA=!!(AD.adm&&AD.adm[id]),td=dkey(new Date()),name=AD.prof[id]||'Student';
+  function arm(label,a,extra){var k=a+':'+(extra||id),on=AD.arm===k;return '<button type="button" class="adb d'+(on?' arm':'')+'" data-act="'+a+'" data-id="'+esc(id)+'"'+(extra?' data-gid="'+esc(extra)+'"':'')+'>'+(on?'Tap again to confirm':label)+'</button>'}
+  function row(t,d,c){return '<div class="adrow"><div class="adrt"><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</div>'+(c||'')+'</div>'}
+  function sw(a,on,l){return '<button type="button" class="adsw'+(on?' on':'')+'" role="switch" aria-checked="'+on+'" aria-label="'+l+'" data-act="'+a+'" data-id="'+esc(id)+'"></button>'}
+  var h='<section class="card admg" id="admg"><div class="chead"><h2>'+esc(name)+(isA?' <small class="sub">· admin</small>':'')+'<small class="sub" style="display:block;font-weight:400">'+esc(u.email||'')+'</small></h2><button class="adb" type="button" data-act="admgx">Close</button></div>';
+  h+='<div class="adst"><div><b>'+new Date(u.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</b><span>Joined</span></div><div><b>'+adAgo(adSeen(u))+'</b><span>Last active</span></div><div><b>'+(st.today_date===td?fmt(+st.today_sec||0):'0m')+'</b><span>Study today</span></div><div><b>'+(st.overall_pct!=null?(+st.overall_pct).toFixed(1)+'%':'–')+'</b><span>Progress</span></div></div>';
+  if(AD.mgmsg)h+='<p class="cm-note '+(AD.mgerr?'err':'ok')+'" role="status">'+esc(AD.mgmsg)+'</p>';
+  if(!AD.meta)h+='<p class="cm-note err">Some controls are unavailable until the database update is applied.</p>';
+  h+='<h3 class="adh">Account</h3>';
+  h+=row('View progress','Subjects, chapters and study time.','<button type="button" class="adb" data-act="adview" data-id="'+esc(id)+'">Open</button>');
+  h+=row('Name','Fix a wrong or inappropriate display name.','<div class="adin"><input class="cm-in" id="ad-nm" type="text" maxlength="30" autocomplete="off" data-act="adtx" data-k="nm" value="'+esc(AD.tx.nm!=null?AD.tx.nm:name)+'" aria-label="Display name"><button type="button" class="adb" data-act="adnamesave" data-id="'+esc(id)+'">Save</button></div>');
+  h+=row('Reset password','Set a new password and tell the user.','<button type="button" class="adb" data-act="adpw" data-id="'+esc(id)+'">Reset</button>');
+  h+=row('Sign out everywhere','Logs the user out on all devices, for a lost phone for example.',arm('Sign out','adsignout'));
+  if(!me&&AD.adm)h+=row('Admin access','Lets this user manage others.',arm(isA?'Remove admin':'Make admin','adrole'));
+  h+='<h3 class="adh">Access and community</h3>';
+  if(!me&&!isA)h+=row('Suspend account',m.suspended?'This account is suspended. The user is signed out and cannot sign in.':'Blocks sign-in and app use. Data is kept, and everything comes back when you unsuspend.',m.suspended?'<button type="button" class="adb" data-act="adunsusp" data-id="'+esc(id)+'">Unsuspend</button>':arm('Suspend','adsusp'));
+  h+=row('Mute in Community','Can read but cannot send messages in any group.',AD.meta?sw('admute',!!m.muted,'Mute in Community'):'');
+  var mine=AD.mem.filter(function(x){return x.user_id===id}),have={};
+  h+='<div class="adrow adcol"><div class="adrt"><b>Groups</b><small>'+(mine.length?'':'Not in any group.')+'</small></div>';
+  mine.forEach(function(x){have[x.group_id]=1;var g=null;AD.groups.forEach(function(y){if(y.id===x.group_id)g=y});h+='<div class="adgr"><span>'+esc(g?g.name:'Group')+'</span>'+arm('Remove','adgrm',x.group_id)+'</div>'});
+  var opts=AD.groups.filter(function(g){return !have[g.id]});
+  if(opts.length)h+='<div class="adin"><select class="cm-in" id="ad-addg" aria-label="Add to group">'+opts.map(function(g){return '<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>'}).join('')+'</select><button type="button" class="adb" data-act="adgradd" data-id="'+esc(id)+'">Add</button></div>';
+  h+='</div>';
+  h+='<h3 class="adh">Message and notes</h3>';
+  h+='<div class="adrow adcol"><div class="adrt"><b>Message to this user</b><small>Shows as a banner the next time they open the app. Stays for 7 days.</small></div><textarea class="cm-in" id="ad-msg" maxlength="300" rows="2" data-act="adtx" data-k="msg" placeholder="Write a short message to '+esc(name)+'">'+esc(AD.tx.msg||'')+'</textarea><div><button type="button" class="btn pri" data-act="admsgsend" data-id="'+esc(id)+'">Send</button></div></div>';
+  h+='<div class="adrow adcol"><div class="adrt"><b>Private admin note</b><small>Only admins can see this.</small></div><textarea class="cm-in" id="ad-note" maxlength="500" rows="2" data-act="adtx" data-k="note" placeholder="Add a note">'+esc(AD.tx.note!=null?AD.tx.note:(m.note||''))+'</textarea><div><button type="button" class="btn" data-act="adnotesave" data-id="'+esc(id)+'">Save note</button></div></div>';
+  h+='<h3 class="adh">Data</h3>';
+  h+=row('Download backup','Get this user\'s data as a file. Useful before a reset.','<button type="button" class="adb" data-act="adbackup" data-id="'+esc(id)+'">Download</button>');
+  h+=row('Reset progress','Clears all chapters and study time. This cannot be undone.',arm('Reset progress','adreset'));
+  if(!me)h+=row('Remove user','Deletes the account and all data for good.',arm('Remove','adrmuser'));
+  return h+'</section>';
+}
+function adAnHtml(){
+  var h='<section class="card adan"><h2>Announcement to everyone</h2><p class="sub">Shows as a banner when users open the app, for example "Exams moved to April".</p>';
+  h+='<textarea class="cm-in" id="ad-an" maxlength="300" rows="2" data-act="adtx" data-k="an" placeholder="Write a short message">'+esc(AD.tx.an||'')+'</textarea>';
+  h+='<div class="cm-row"><label class="adsub">Show for <select class="cm-in" id="ad-andays" data-act="adtx" data-k="andays">'+[1,3,7].map(function(d){return '<option value="'+d+'"'+(String(AD.tx.andays||3)===String(d)?' selected':'')+'>'+d+(d===1?' day':' days')+'</option>'}).join('')+'</select></label><button type="button" class="btn pri" data-act="adansend">Send to all</button></div>';
+  if(AD.anmsg)h+='<p class="cm-note '+(AD.anerr?'err':'ok')+'" role="status">'+esc(AD.anmsg)+'</p>';
+  if(AD.ntc&&AD.ntc.length){h+='<h3 class="adh">Showing now</h3>';AD.ntc.forEach(function(n){var k='adandel:'+n.id,on=AD.arm===k,left=Math.max(1,Math.ceil((new Date(n.expires_at)-Date.now())/864e5));h+='<div class="adrow"><div class="adrt"><b>'+esc(n.body)+'</b><small>'+left+(left===1?' day':' days')+' left</small></div><button type="button" class="adb d'+(on?' arm':'')+'" data-act="adandel" data-id="'+esc(String(n.id))+'">'+(on?'Tap again to confirm':'Remove')+'</button></div>'})}
+  return h+'</section>';
+}
+function adDo(p,ok,reload,after){
+  AD.mgmsg='';AD.mgerr=false;
+  cmRun(p).then(function(r){AD.mgmsg=ok;if(after)after(r);if(reload){AD.ok=null;AD.loading=false}renderAdmin()}).catch(function(e){AD.mgmsg=(e&&e.message)||'Failed.';AD.mgerr=true;renderAdmin()});
+}
+function adSetMeta(id,k,v){if(!AD.meta)AD.meta={};if(!AD.meta[id])AD.meta[id]={user_id:id,suspended:false,muted:false,note:''};AD.meta[id][k]=v}
 function adGenPw(){var a='abcdefghjkmnpqrstuvwxyz23456789',s='',i;try{var r=new Uint32Array(8);crypto.getRandomValues(r);for(i=0;i<8;i++)s+=a[r[i]%a.length]}catch(e){for(i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)]}return s+'7'}
 /* admin add-account field typing (keeps values while the card re-renders) */
-app.addEventListener('input',function(e){var el=e.target;if(el.dataset&&el.dataset.act==='adnain'&&el.dataset.k){AD.na[el.dataset.k]=el.value}});
+app.addEventListener('input',function(e){var el=e.target;if(!el.dataset)return;
+  if(el.dataset.act==='adnain'&&el.dataset.k){AD.na[el.dataset.k]=el.value}
+  else if(el.dataset.act==='adtx'&&el.dataset.k){AD.tx[el.dataset.k]=el.value}
+  else if(el.dataset.act==='adsearch'){AD.q=el.value;var pos=el.selectionStart;renderAdmin();var f=document.getElementById('ad-q');if(f){f.focus();try{f.setSelectionRange(pos,pos)}catch(x){}}}});
+app.addEventListener('change',function(e){var el=e.target;if(el.dataset&&el.dataset.act==='adtx'&&el.dataset.k==='andays')AD.tx.andays=el.value});
 function adAddHtml(){
   var n=AD.na;
   var h='<section class="card adadd"><div class="adadd-h"><div><h2>Add account</h2><p class="sub">Create an account for a friend. No code or email verification needed.</p></div><button class="btn'+(n.open?'':' pri')+'" type="button" data-act="adnatog">'+(n.open?'Close':'+ Add account')+'</button></div>';
@@ -3689,6 +3828,42 @@ function adClick(el,a){
     return true;
   }
   var id=el.dataset.id;
+  if(a==='adfilt'){AD.f=el.dataset.f;renderAdmin();return true}
+  if(a==='admg'){AD.mg=(AD.mg===id)?null:id;AD.tx={};AD.mgmsg='';AD.arm=null;renderAdmin();var mg=document.getElementById('admg');if(mg)mg.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'});return true}
+  if(a==='admgx'){AD.mg=null;AD.tx={};AD.mgmsg='';AD.arm=null;renderAdmin();return true}
+  if(a==='adtx'||a==='adsearch')return true;
+  if(a==='adsusp'||a==='adsignout'||a==='adreset'||a==='adgrm'||a==='adandel'){
+    var ak=a+':'+(a==='adgrm'?el.dataset.gid:id);
+    if(AD.arm!==ak){AD.arm=ak;renderAdmin();return true}
+    AD.arm=null;
+    if(a==='adsusp')adDo(cmSb.rpc('admin_set_status',{uid:id,flag:'suspended',val:true}),'Account suspended. The user is signed out.',false,function(){adSetMeta(id,'suspended',true)});
+    else if(a==='adsignout')adDo(cmSb.rpc('admin_sign_out_user',{uid:id}),'Signed out on all devices.',false);
+    else if(a==='adreset')adDo(cmSb.rpc('admin_reset_progress',{uid:id}),'Progress reset.',true);
+    else if(a==='adgrm')adDo(cmSb.from('members').delete().eq('group_id',el.dataset.gid).eq('user_id',id),'Removed from the group.',true);
+    else adDo(cmSb.from('notices').delete().eq('id',id),'Announcement removed.',true);
+    return true;
+  }
+  if(a==='adunsusp'){adDo(cmSb.rpc('admin_set_status',{uid:id,flag:'suspended',val:false}),'Account restored.',false,function(){adSetMeta(id,'suspended',false)});return true}
+  if(a==='admute'){var mv=!((AD.meta&&AD.meta[id]&&AD.meta[id].muted)||false);adDo(cmSb.rpc('admin_set_status',{uid:id,flag:'muted',val:mv}),mv?'Muted in Community.':'Unmuted.',false,function(){adSetMeta(id,'muted',mv)});return true}
+  if(a==='adnamesave'){var nv=((document.getElementById('ad-nm')||{}).value||'').trim();if(!nv){AD.mgmsg='Name cannot be empty.';AD.mgerr=true;renderAdmin();return true}adDo(cmSb.rpc('admin_set_name',{uid:id,nm:nv}),'Name updated.',false,function(){AD.prof[id]=nv.slice(0,30);AD.tx.nm=null});return true}
+  if(a==='admsgsend'){var mv2=((document.getElementById('ad-msg')||{}).value||'').trim();if(!mv2){AD.mgmsg='Write a message first.';AD.mgerr=true;renderAdmin();return true}adDo(cmSb.rpc('admin_send_notice',{uid:id,msg:mv2,days:7}),'Message sent. They will see it next time they open the app.',false,function(){AD.tx.msg=''});return true}
+  if(a==='adnotesave'){var nt=(document.getElementById('ad-note')||{}).value||'';adDo(cmSb.rpc('admin_set_note',{uid:id,n:nt}),'Note saved.',false,function(){adSetMeta(id,'note',nt);AD.tx.note=null});return true}
+  if(a==='adgradd'){var gv=(document.getElementById('ad-addg')||{}).value;if(!gv)return true;adDo(cmSb.rpc('admin_add_member',{uid:id,gid:gv}),'Added to the group.',true);return true}
+  if(a==='adansend'){
+    var av=((document.getElementById('ad-an')||{}).value||'').trim();
+    if(!av){AD.anmsg='Write a message first.';AD.anerr=true;renderAdmin();return true}
+    cmRun(cmSb.rpc('admin_send_notice',{uid:null,msg:av,days:+(AD.tx.andays||3)})).then(function(){AD.anmsg='Announcement sent to everyone.';AD.anerr=false;AD.tx.an='';AD.ok=null;AD.loading=false;renderAdmin()}).catch(function(e){AD.anmsg=(e&&e.message)||'Failed.';AD.anerr=true;renderAdmin()});
+    return true;
+  }
+  if(a==='adbackup'){
+    cmRun(cmSb.rpc('admin_user_data',{uid:id})).then(function(r){
+      if(!r){AD.mgmsg='This user has no synced data yet.';AD.mgerr=true;renderAdmin();return}
+      var b=new Blob([JSON.stringify(r,null,2)],{type:'application/json'}),l=document.createElement('a'),slug=(AD.prof[id]||'user').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'user';
+      l.href=URL.createObjectURL(b);l.download='studymate-'+slug+'-'+dkey(new Date())+'.json';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},500);
+      AD.mgmsg='Backup downloaded.';AD.mgerr=false;renderAdmin();
+    }).catch(function(e){AD.mgmsg=(e&&e.message)||'Failed.';AD.mgerr=true;renderAdmin()});
+    return true;
+  }
   if(a==='adrole'){
     var rk='adrole:'+id;
     if(AD.arm!==rk){AD.arm=rk;renderAdmin();return true}
@@ -3862,7 +4037,7 @@ function cmBellHtml(){
   return '<div class="cm-bellrow"><span class="sub">'+note+'</span>'+b+'</div>';
 }
 function cmChatHtml(){
-  return cmBellHtml()+'<div class="cm-msgs" id="cm-msgs" aria-live="polite"></div><div class="cm-row"><input class="cm-in" id="cm-msg" maxlength="500" autocomplete="off" data-act="cmmsgin" placeholder="Write a message"><button class="btn pri" type="button" data-act="cmsend">Send</button></div>';
+  return cmBellHtml()+'<div class="cm-msgs" id="cm-msgs" aria-live="polite"></div>'+(CM.muted?'<p class="cm-note err" role="status">You are muted by an admin. You can read messages but cannot send.</p>':'<div class="cm-row"><input class="cm-in" id="cm-msg" maxlength="500" autocomplete="off" data-act="cmmsgin" placeholder="Write a message"><button class="btn pri" type="button" data-act="cmsend">Send</button></div>');
 }
 function cmPaintMsgs(force){
   var box=cmEl('cm-msgs');if(!box)return;
@@ -3910,7 +4085,7 @@ function cmJoin(){
 }
 function cmSend(){
   var i=cmEl('cm-msg'),v=i?i.value.trim():'';
-  if(!v||!CM.gid||!CM.user)return;
+  if(!v||!CM.gid||!CM.user||CM.muted)return;
   i.value='';
   cmRun(cmSb.from('messages').insert({group_id:CM.gid,user_id:CM.user.id,body:v}).select().single()).then(function(m){
     if(m&&!CM.msgs.some(function(x){return x.id===m.id})){CM.msgs.push(m);cmPaintMsgs(true)}
@@ -4196,7 +4371,7 @@ var BNR=[
  [/^Studying: (.+)$/,'পড়ছি: $1'],
  [/^Round (\d+) of (\d+)$/,'রাউন্ড $1 / $2']
 ];
-var BN2={"Colours":"রঙ","Animation":"অ্যানিমেশন","Carnival colours":"ম্যাক্সিমালিজমের রঙ","Style":"স্টাইল","Current":"বর্তমান","Your usual look":"তোমার চেনা চেহারা","This style has its own colours":"এই স্টাইলের নিজস্ব রঙ আছে","A new version is ready":"নতুন ভার্সন তৈরি","Tap Update. Your progress and settings stay as they are.":"Update চাপো। তোমার প্রগ্রেস আর সেটিংস যেমন আছে তেমনই থাকবে।","Update":"আপডেট","Updating…":"আপডেট হচ্ছে…","Later":"পরে","Updates":"আপডেট","Check for updates":"আপডেট দেখো","Checking…":"দেখা হচ্ছে…","A new version is available":"নতুন ভার্সন আছে","You are on the latest version":"তুমি সর্বশেষ ভার্সনেই আছ","Could not check. Try again later.":"দেখা যায়নি। পরে আবার চেষ্টা করো।","Tap the button to check":"দেখতে বাটনে চাপো","Mode":"মোড","Colour theme":"রঙের থিম","This theme is dark only":"এই থিম শুধু ডার্ক","This theme is light only":"এই থিম শুধু লাইট","Settings \u203a":"সেটিংস \u203a","Privacy":"গোপনীয়তা","PIN lock":"পিন লক","Ask for a 4-digit PIN when the app opens. Stays on this device only.":"অ্যাপ খুললে ৪ সংখ্যার পিন চাইবে। শুধু এই ডিভাইসেই থাকে।","Alert sound":"অ্যালার্ট সাউন্ড","Plays when a Pomodoro session ends":"পোমোডোরো সেশন শেষ হলে বাজবে","Preview":"শুনে দেখো","Classic chime":"ক্লাসিক চাইম","Soft bell":"নরম ঘণ্টা","Digital beep":"ডিজিটাল বিপ","Marimba":"মারিম্বা","Silent":"নীরব","Enter your PIN":"তোমার পিন দাও","Choose a 4-digit PIN":"৪ সংখ্যার একটা পিন বাছো","Repeat the PIN":"পিনটা আবার দাও","Enter your PIN to turn it off":"বন্ধ করতে তোমার পিন দাও","Forgot PIN?":"পিন ভুলে গেছ?","Forgot your PIN?":"পিন ভুলে গেছ?","Signing out removes the PIN lock. Then sign in again with your email and password.":"সাইন আউট করলে পিন লক সরে যায়। তারপর ইমেইল ও পাসওয়ার্ড দিয়ে আবার সাইন ইন করো।","The two PINs do not match. Try again.":"দুটো পিন মেলেনি। আবার চেষ্টা করো।","Wrong PIN. Try again.":"ভুল পিন। আবার চেষ্টা করো।","Too many tries. Wait a moment.":"অনেকবার ভুল হয়েছে। একটু অপেক্ষা করো।","Settings":"সেটিংস","Account":"অ্যাকাউন্ট","General":"সাধারণ","Notifications":"নোটিফিকেশন","Study":"পড়াশোনা","Data":"ডাটা","About":"সম্পর্কে","Name":"নাম","Shown to your groups":"তোমার গ্রুপে দেখা যাবে","Cloud sync":"ক্লাউড সিঙ্ক","Theme and animation":"থিম ও অ্যানিমেশন","Open":"খোলো","Daily goal":"দৈনিক লক্ষ্য","Hours and minutes per day":"দিনে কত ঘণ্টা ও মিনিট","hr":"ঘণ্টা","Daily reminder":"দৈনিক রিমাইন্ডার","A nudge if you have not studied":"না পড়লে একটা মনে করিয়ে দেওয়া","Group chat":"গ্রুপ চ্যাট","Messages from your groups":"তোমার গ্রুপের মেসেজ","Every Friday, 6 PM":"প্রতি শুক্রবার সন্ধ্যা ৬টা","Pomodoro length":"পোমোডোরোর সময়","Focus, short break and long break (minutes)":"ফোকাস, ছোট বিরতি আর লম্বা বিরতি (মিনিট)","Share my progress":"আমার অগ্রগতি শেয়ার করো","Group members can see progress, study time and streak":"গ্রুপের সদস্যরা অগ্রগতি, পড়ার সময় আর ধারা দেখতে পারবে","Save password":"পাসওয়ার্ড সেভ করো","Repeat new password":"নতুন পাসওয়ার্ড আবার দাও","At least 6 characters":"কমপক্ষে ৬ অক্ষর","Notifications are blocked in your browser or phone settings for this site.":"এই সাইটের জন্য ব্রাউজার বা ফোনের সেটিংসে নোটিফিকেশন বন্ধ করা আছে।","Password changed.":"পাসওয়ার্ড বদলেছে।","Good morning":"শুভ সকাল","Good afternoon":"শুভ দুপুর","Good evening":"শুভ সন্ধ্যা","Good night":"শুভ রাত্রি","Good start":"ভালো শুরু","Set your name":"তোমার নাম দাও","Manage":"পরিচালনা","Together":"একসাথে","Today's plan":"আজকের প্ল্যান","Let's begin":"চলো শুরু করি","1st paper":"১ম পত্র","2nd paper":"২য় পত্র","+ Add exam":"+ পরীক্ষা যোগ করো","All":"সব","All chapters":"সব অধ্যায়","All clear":"সব ঠিক আছে","Needs revision":"রিভিশন দরকার","Weak only":"শুধু দুর্বল","Studying":"পড়ছি","Mark done":"শেষ করো","Mark weak":"দুর্বল চিহ্নিত করো","Mark whole chapter as done":"পুরো অধ্যায় শেষ করো","Mark a whole chapter or a single topic as weak.":"পুরো অধ্যায় বা একটা টপিক দুর্বল হিসেবে চিহ্নিত করো।","Topics done":"শেষ করা টপিক","No study time":"পড়ার সময় নেই","No tasks for today. Add one below.":"আজকের জন্য কোনো কাজ নেই। নিচে একটা যোগ করো।","Add a task for today":"আজকের জন্য একটা কাজ যোগ করো","New task":"নতুন কাজ","Nothing saved for this day. Pick a chapter above and press Start studying.":"এই দিনের কিছু সেভ হয়নি। উপরে একটা অধ্যায় বেছে পড়া শুরু করো।","Tick your first topic and your journey starts.":"প্রথম টপিকে টিক দাও, তোমার যাত্রা শুরু।","vs previous 7 days":"আগের ৭ দিনের তুলনায়","or":"বা","Skip":"বাদ দাও","View":"দেখো","More":"আরও","Less":"কম","Study with friends. Join a private group to see each other's progress and chat.":"বন্ধুদের সাথে পড়ো। প্রাইভেট গ্রুপে যোগ দিয়ে একে অপরের অগ্রগতি দেখো আর চ্যাট করো।","Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.":"এইচএসসির বাইরে? নিজের সাবজেক্ট পত্র, অধ্যায় আর টপিক সহ যোগ করো। যেগুলো লাগবে না সেগুলো লুকাও।","A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.":"এই সময়ের মধ্যে না পড়লে একটা মনে করিয়ে দেওয়া। সাইন ইন থাকলে অ্যাপ বন্ধ থাকলেও আসে। নোটিফিকেশন বন্ধ থাকলে অ্যাপ খুললে ব্যানার দেখাবে।","Finish a chapter and it will show up here to revise after 1, 3, 7 and 14 days.":"একটা অধ্যায় শেষ করলে ১, ৩, ৭ আর ১৪ দিন পর রিভিশনের জন্য এখানে দেখা যাবে।","Backup & Restore":"ব্যাকআপ ও রিস্টোর","Copy backup":"ব্যাকআপ কপি করো","Download file":"ফাইল ডাউনলোড","Restore":"রিস্টোর","Restore from file":"ফাইল থেকে রিস্টোর","Keep a backup file somewhere safe.":"ব্যাকআপ ফাইল কোথাও নিরাপদে রাখো।","Copy or paste backup text":"ব্যাকআপ লেখা কপি বা পেস্ট করো","Colour theme":"রঙের থিম","Light and dark":"লাইট ও ডার্ক","Light only":"শুধু লাইট","Dark only":"শুধু ডার্ক","Default":"ডিফল্ট","Round 1 of 4":"রাউন্ড ১ / ৪","Studying:":"পড়ছি:","Pomodoro":"পোমোডোরো","Round":"রাউন্ড","HSC Exam":"এইচএসসি পরীক্ষা","Needs revision (0)":"রিভিশন দরকার (০)","Weak topics (0)":"দুর্বল টপিক (০)","The community service did not load. Check your internet connection and reload the page.":"কমিউনিটি সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিলোড করো।"};
+var BN2={"Message from admin":"অ্যাডমিনের বার্তা","Got it":"বুঝেছি","Account suspended":"অ্যাকাউন্ট সাসপেন্ড করা হয়েছে","An admin has suspended this account, so StudyMate is locked. If you think this is a mistake, please contact the admin.":"অ্যাডমিন এই অ্যাকাউন্ট সাসপেন্ড করেছেন, তাই StudyMate বন্ধ আছে। ভুল মনে হলে অ্যাডমিনের সাথে যোগাযোগ করো।","You are muted by an admin. You can read messages but cannot send.":"অ্যাডমিন তোমাকে মিউট করেছেন। তুমি মেসেজ পড়তে পারবে, পাঠাতে পারবে না।","Colours":"রঙ","Animation":"অ্যানিমেশন","Carnival colours":"ম্যাক্সিমালিজমের রঙ","Style":"স্টাইল","Current":"বর্তমান","Your usual look":"তোমার চেনা চেহারা","This style has its own colours":"এই স্টাইলের নিজস্ব রঙ আছে","A new version is ready":"নতুন ভার্সন তৈরি","Tap Update. Your progress and settings stay as they are.":"Update চাপো। তোমার প্রগ্রেস আর সেটিংস যেমন আছে তেমনই থাকবে।","Update":"আপডেট","Updating…":"আপডেট হচ্ছে…","Later":"পরে","Updates":"আপডেট","Check for updates":"আপডেট দেখো","Checking…":"দেখা হচ্ছে…","A new version is available":"নতুন ভার্সন আছে","You are on the latest version":"তুমি সর্বশেষ ভার্সনেই আছ","Could not check. Try again later.":"দেখা যায়নি। পরে আবার চেষ্টা করো।","Tap the button to check":"দেখতে বাটনে চাপো","Mode":"মোড","Colour theme":"রঙের থিম","This theme is dark only":"এই থিম শুধু ডার্ক","This theme is light only":"এই থিম শুধু লাইট","Settings \u203a":"সেটিংস \u203a","Privacy":"গোপনীয়তা","PIN lock":"পিন লক","Ask for a 4-digit PIN when the app opens. Stays on this device only.":"অ্যাপ খুললে ৪ সংখ্যার পিন চাইবে। শুধু এই ডিভাইসেই থাকে।","Alert sound":"অ্যালার্ট সাউন্ড","Plays when a Pomodoro session ends":"পোমোডোরো সেশন শেষ হলে বাজবে","Preview":"শুনে দেখো","Classic chime":"ক্লাসিক চাইম","Soft bell":"নরম ঘণ্টা","Digital beep":"ডিজিটাল বিপ","Marimba":"মারিম্বা","Silent":"নীরব","Enter your PIN":"তোমার পিন দাও","Choose a 4-digit PIN":"৪ সংখ্যার একটা পিন বাছো","Repeat the PIN":"পিনটা আবার দাও","Enter your PIN to turn it off":"বন্ধ করতে তোমার পিন দাও","Forgot PIN?":"পিন ভুলে গেছ?","Forgot your PIN?":"পিন ভুলে গেছ?","Signing out removes the PIN lock. Then sign in again with your email and password.":"সাইন আউট করলে পিন লক সরে যায়। তারপর ইমেইল ও পাসওয়ার্ড দিয়ে আবার সাইন ইন করো।","The two PINs do not match. Try again.":"দুটো পিন মেলেনি। আবার চেষ্টা করো।","Wrong PIN. Try again.":"ভুল পিন। আবার চেষ্টা করো।","Too many tries. Wait a moment.":"অনেকবার ভুল হয়েছে। একটু অপেক্ষা করো।","Settings":"সেটিংস","Account":"অ্যাকাউন্ট","General":"সাধারণ","Notifications":"নোটিফিকেশন","Study":"পড়াশোনা","Data":"ডাটা","About":"সম্পর্কে","Name":"নাম","Shown to your groups":"তোমার গ্রুপে দেখা যাবে","Cloud sync":"ক্লাউড সিঙ্ক","Theme and animation":"থিম ও অ্যানিমেশন","Open":"খোলো","Daily goal":"দৈনিক লক্ষ্য","Hours and minutes per day":"দিনে কত ঘণ্টা ও মিনিট","hr":"ঘণ্টা","Daily reminder":"দৈনিক রিমাইন্ডার","A nudge if you have not studied":"না পড়লে একটা মনে করিয়ে দেওয়া","Group chat":"গ্রুপ চ্যাট","Messages from your groups":"তোমার গ্রুপের মেসেজ","Every Friday, 6 PM":"প্রতি শুক্রবার সন্ধ্যা ৬টা","Pomodoro length":"পোমোডোরোর সময়","Focus, short break and long break (minutes)":"ফোকাস, ছোট বিরতি আর লম্বা বিরতি (মিনিট)","Share my progress":"আমার অগ্রগতি শেয়ার করো","Group members can see progress, study time and streak":"গ্রুপের সদস্যরা অগ্রগতি, পড়ার সময় আর ধারা দেখতে পারবে","Save password":"পাসওয়ার্ড সেভ করো","Repeat new password":"নতুন পাসওয়ার্ড আবার দাও","At least 6 characters":"কমপক্ষে ৬ অক্ষর","Notifications are blocked in your browser or phone settings for this site.":"এই সাইটের জন্য ব্রাউজার বা ফোনের সেটিংসে নোটিফিকেশন বন্ধ করা আছে।","Password changed.":"পাসওয়ার্ড বদলেছে।","Good morning":"শুভ সকাল","Good afternoon":"শুভ দুপুর","Good evening":"শুভ সন্ধ্যা","Good night":"শুভ রাত্রি","Good start":"ভালো শুরু","Set your name":"তোমার নাম দাও","Manage":"পরিচালনা","Together":"একসাথে","Today's plan":"আজকের প্ল্যান","Let's begin":"চলো শুরু করি","1st paper":"১ম পত্র","2nd paper":"২য় পত্র","+ Add exam":"+ পরীক্ষা যোগ করো","All":"সব","All chapters":"সব অধ্যায়","All clear":"সব ঠিক আছে","Needs revision":"রিভিশন দরকার","Weak only":"শুধু দুর্বল","Studying":"পড়ছি","Mark done":"শেষ করো","Mark weak":"দুর্বল চিহ্নিত করো","Mark whole chapter as done":"পুরো অধ্যায় শেষ করো","Mark a whole chapter or a single topic as weak.":"পুরো অধ্যায় বা একটা টপিক দুর্বল হিসেবে চিহ্নিত করো।","Topics done":"শেষ করা টপিক","No study time":"পড়ার সময় নেই","No tasks for today. Add one below.":"আজকের জন্য কোনো কাজ নেই। নিচে একটা যোগ করো।","Add a task for today":"আজকের জন্য একটা কাজ যোগ করো","New task":"নতুন কাজ","Nothing saved for this day. Pick a chapter above and press Start studying.":"এই দিনের কিছু সেভ হয়নি। উপরে একটা অধ্যায় বেছে পড়া শুরু করো।","Tick your first topic and your journey starts.":"প্রথম টপিকে টিক দাও, তোমার যাত্রা শুরু।","vs previous 7 days":"আগের ৭ দিনের তুলনায়","or":"বা","Skip":"বাদ দাও","View":"দেখো","More":"আরও","Less":"কম","Study with friends. Join a private group to see each other's progress and chat.":"বন্ধুদের সাথে পড়ো। প্রাইভেট গ্রুপে যোগ দিয়ে একে অপরের অগ্রগতি দেখো আর চ্যাট করো।","Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.":"এইচএসসির বাইরে? নিজের সাবজেক্ট পত্র, অধ্যায় আর টপিক সহ যোগ করো। যেগুলো লাগবে না সেগুলো লুকাও।","A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.":"এই সময়ের মধ্যে না পড়লে একটা মনে করিয়ে দেওয়া। সাইন ইন থাকলে অ্যাপ বন্ধ থাকলেও আসে। নোটিফিকেশন বন্ধ থাকলে অ্যাপ খুললে ব্যানার দেখাবে।","Finish a chapter and it will show up here to revise after 1, 3, 7 and 14 days.":"একটা অধ্যায় শেষ করলে ১, ৩, ৭ আর ১৪ দিন পর রিভিশনের জন্য এখানে দেখা যাবে।","Backup & Restore":"ব্যাকআপ ও রিস্টোর","Copy backup":"ব্যাকআপ কপি করো","Download file":"ফাইল ডাউনলোড","Restore":"রিস্টোর","Restore from file":"ফাইল থেকে রিস্টোর","Keep a backup file somewhere safe.":"ব্যাকআপ ফাইল কোথাও নিরাপদে রাখো।","Copy or paste backup text":"ব্যাকআপ লেখা কপি বা পেস্ট করো","Colour theme":"রঙের থিম","Light and dark":"লাইট ও ডার্ক","Light only":"শুধু লাইট","Dark only":"শুধু ডার্ক","Default":"ডিফল্ট","Round 1 of 4":"রাউন্ড ১ / ৪","Studying:":"পড়ছি:","Pomodoro":"পোমোডোরো","Round":"রাউন্ড","HSC Exam":"এইচএসসি পরীক্ষা","Needs revision (0)":"রিভিশন দরকার (০)","Weak topics (0)":"দুর্বল টপিক (০)","The community service did not load. Check your internet connection and reload the page.":"কমিউনিটি সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিলোড করো।"};
 for(var k in BN2)BN[k]=BN2[k];
 var TXW=new WeakMap(),AXW=new WeakMap(),TRA=['placeholder','aria-label','title'];
 function trStr(s){
