@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StudyMate</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
+<meta name="app-version" content="2026.12.03.1"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StudyMate">
@@ -811,6 +811,10 @@ html.gated body{overflow:hidden}
 .pin-m{min-height:1.3em;font-size:.82rem;color:var(--muted);margin:0 0 10px}
 .pin-k{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center}.pin-k button{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card,transparent);color:var(--fg);font:inherit;font-size:1.2rem;cursor:pointer}.pin-k button:disabled{opacity:.4}
 .pin-l{background:none;border:0;color:var(--muted);font:inherit;font-size:.85rem;margin-top:14px;padding:10px;cursor:pointer}.pin-acts{display:flex;gap:8px;justify-content:center;margin-top:14px}
+#upd-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:9000;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--surface);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+#upd-b .ut{flex:1 1 12rem;min-width:0;font-size:.88rem;line-height:1.4}#upd-b .ut b{display:block}#upd-b .ut span{color:var(--muted);font-size:.76rem}
+#upd-b .btn{height:36px;padding:0 16px}#upd-b .ul{font:inherit;font-size:.82rem;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:8px}
+.upd-ok{color:#2e9e5b}
 .palh{margin:18px 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .anopt{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:12px;border:2px solid var(--line);background:var(--bg);text-align:left;min-width:0}
 .anopt b{color:var(--accent);font-size:1rem;flex:0 0 auto;width:1.2em}
@@ -2508,7 +2512,7 @@ function renderSettings(){
   h+='</section>';
   h+='<div class="sxh">Privacy</div><section class="card sxc">'+sxRow('PIN lock','Ask for a 4-digit PIN when the app opens. Stays on this device only.',sxSw('sxpin',pinHas(),'PIN lock'))+'</section>';
   h+='<div class="sxh">Data</div>'+instBkHtml();
-  h+='<div class="sxh">About</div><section class="card sxc">'+sxRow('StudyMate','Made by Azmain (DC-27)','')+'</section></div>';
+  h+='<div class="sxh">About</div><section class="card sxc">'+sxRow('StudyMate','Made by Azmain (DC-27)','<span class="sub">Version '+esc(APP_V)+'</span>')+sxRow('Updates','<span class="'+(UPD.msg==='latest'&&!UPD.nv?'upd-ok':'')+'">'+updMsg()+'</span>','<button class="btn'+(UPD.nv?' pri':'')+'" type="button" data-act="'+(UPD.nv?'sxupdgo':'sxupd')+'"'+(UPD.busy?' disabled':'')+'>'+(UPD.nv?'Update':'Check for updates')+'</button>')+'</section></div>';
   app.innerHTML=h;
 }
 function sxClick(el,act){
@@ -2520,6 +2524,8 @@ function sxClick(el,act){
   }
   if(act==='sxgc'){var gv=+el.dataset.v;document.getElementById('sx-gh').value=Math.floor(gv/60);document.getElementById('sx-gm').value=gv%60;sxGoalSave();return true}
   if(act==='sxpp'){var pa=el.dataset.p.split(',');['pm-f','pm-b','pm-l'].forEach(function(id,k){document.getElementById(id).value=pa[k]});sxChipsSync();return true}
+  if(act==='sxupd'){updCheck(true);return true}
+  if(act==='sxupdgo'){updApply();return true}
   if(act==='sxpin'){pinOpen(pinHas()?'off':'set');return true}
   if(act==='sxsndtog'){ST.snd=!ST.snd;render();return true}
   if(act==='sxsnd'){S.snd=el.dataset.sk;save();sndPlay(S.snd);render();return true}
@@ -3964,7 +3970,7 @@ var BNR=[
  [/^Studying: (.+)$/,'পড়ছি: $1'],
  [/^Round (\d+) of (\d+)$/,'রাউন্ড $1 / $2']
 ];
-var BN2={"Mode":"মোড","Colour theme":"রঙের থিম","This theme is dark only":"এই থিম শুধু ডার্ক","This theme is light only":"এই থিম শুধু লাইট","Settings \u203a":"সেটিংস \u203a","Privacy":"গোপনীয়তা","PIN lock":"পিন লক","Ask for a 4-digit PIN when the app opens. Stays on this device only.":"অ্যাপ খুললে ৪ সংখ্যার পিন চাইবে। শুধু এই ডিভাইসেই থাকে।","Alert sound":"অ্যালার্ট সাউন্ড","Plays when a Pomodoro session ends":"পোমোডোরো সেশন শেষ হলে বাজবে","Preview":"শুনে দেখো","Classic chime":"ক্লাসিক চাইম","Soft bell":"নরম ঘণ্টা","Digital beep":"ডিজিটাল বিপ","Marimba":"মারিম্বা","Silent":"নীরব","Enter your PIN":"তোমার পিন দাও","Choose a 4-digit PIN":"৪ সংখ্যার একটা পিন বাছো","Repeat the PIN":"পিনটা আবার দাও","Enter your PIN to turn it off":"বন্ধ করতে তোমার পিন দাও","Forgot PIN?":"পিন ভুলে গেছ?","Forgot your PIN?":"পিন ভুলে গেছ?","Signing out removes the PIN lock. Then sign in again with your email and password.":"সাইন আউট করলে পিন লক সরে যায়। তারপর ইমেইল ও পাসওয়ার্ড দিয়ে আবার সাইন ইন করো।","The two PINs do not match. Try again.":"দুটো পিন মেলেনি। আবার চেষ্টা করো।","Wrong PIN. Try again.":"ভুল পিন। আবার চেষ্টা করো।","Too many tries. Wait a moment.":"অনেকবার ভুল হয়েছে। একটু অপেক্ষা করো।","Settings":"সেটিংস","Account":"অ্যাকাউন্ট","General":"সাধারণ","Notifications":"নোটিফিকেশন","Study":"পড়াশোনা","Data":"ডাটা","About":"সম্পর্কে","Name":"নাম","Shown to your groups":"তোমার গ্রুপে দেখা যাবে","Cloud sync":"ক্লাউড সিঙ্ক","Theme and animation":"থিম ও অ্যানিমেশন","Open":"খোলো","Daily goal":"দৈনিক লক্ষ্য","Hours and minutes per day":"দিনে কত ঘণ্টা ও মিনিট","hr":"ঘণ্টা","Daily reminder":"দৈনিক রিমাইন্ডার","A nudge if you have not studied":"না পড়লে একটা মনে করিয়ে দেওয়া","Group chat":"গ্রুপ চ্যাট","Messages from your groups":"তোমার গ্রুপের মেসেজ","Every Friday, 6 PM":"প্রতি শুক্রবার সন্ধ্যা ৬টা","Pomodoro length":"পোমোডোরোর সময়","Focus, short break and long break (minutes)":"ফোকাস, ছোট বিরতি আর লম্বা বিরতি (মিনিট)","Share my progress":"আমার অগ্রগতি শেয়ার করো","Group members can see progress, study time and streak":"গ্রুপের সদস্যরা অগ্রগতি, পড়ার সময় আর ধারা দেখতে পারবে","Save password":"পাসওয়ার্ড সেভ করো","Repeat new password":"নতুন পাসওয়ার্ড আবার দাও","At least 6 characters":"কমপক্ষে ৬ অক্ষর","Notifications are blocked in your browser or phone settings for this site.":"এই সাইটের জন্য ব্রাউজার বা ফোনের সেটিংসে নোটিফিকেশন বন্ধ করা আছে।","Password changed.":"পাসওয়ার্ড বদলেছে।","Good morning":"শুভ সকাল","Good afternoon":"শুভ দুপুর","Good evening":"শুভ সন্ধ্যা","Good night":"শুভ রাত্রি","Good start":"ভালো শুরু","Set your name":"তোমার নাম দাও","Manage":"পরিচালনা","Together":"একসাথে","Today's plan":"আজকের প্ল্যান","Let's begin":"চলো শুরু করি","1st paper":"১ম পত্র","2nd paper":"২য় পত্র","+ Add exam":"+ পরীক্ষা যোগ করো","All":"সব","All chapters":"সব অধ্যায়","All clear":"সব ঠিক আছে","Needs revision":"রিভিশন দরকার","Weak only":"শুধু দুর্বল","Studying":"পড়ছি","Mark done":"শেষ করো","Mark weak":"দুর্বল চিহ্নিত করো","Mark whole chapter as done":"পুরো অধ্যায় শেষ করো","Mark a whole chapter or a single topic as weak.":"পুরো অধ্যায় বা একটা টপিক দুর্বল হিসেবে চিহ্নিত করো।","Topics done":"শেষ করা টপিক","No study time":"পড়ার সময় নেই","No tasks for today. Add one below.":"আজকের জন্য কোনো কাজ নেই। নিচে একটা যোগ করো।","Add a task for today":"আজকের জন্য একটা কাজ যোগ করো","New task":"নতুন কাজ","Nothing saved for this day. Pick a chapter above and press Start studying.":"এই দিনের কিছু সেভ হয়নি। উপরে একটা অধ্যায় বেছে পড়া শুরু করো।","Tick your first topic and your journey starts.":"প্রথম টপিকে টিক দাও, তোমার যাত্রা শুরু।","vs previous 7 days":"আগের ৭ দিনের তুলনায়","or":"বা","Skip":"বাদ দাও","View":"দেখো","More":"আরও","Less":"কম","Study with friends. Join a private group to see each other's progress and chat.":"বন্ধুদের সাথে পড়ো। প্রাইভেট গ্রুপে যোগ দিয়ে একে অপরের অগ্রগতি দেখো আর চ্যাট করো।","Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.":"এইচএসসির বাইরে? নিজের সাবজেক্ট পত্র, অধ্যায় আর টপিক সহ যোগ করো। যেগুলো লাগবে না সেগুলো লুকাও।","A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.":"এই সময়ের মধ্যে না পড়লে একটা মনে করিয়ে দেওয়া। সাইন ইন থাকলে অ্যাপ বন্ধ থাকলেও আসে। নোটিফিকেশন বন্ধ থাকলে অ্যাপ খুললে ব্যানার দেখাবে।","Finish a chapter and it will show up here to revise after 1, 3, 7 and 14 days.":"একটা অধ্যায় শেষ করলে ১, ৩, ৭ আর ১৪ দিন পর রিভিশনের জন্য এখানে দেখা যাবে।","Backup & Restore":"ব্যাকআপ ও রিস্টোর","Copy backup":"ব্যাকআপ কপি করো","Download file":"ফাইল ডাউনলোড","Restore":"রিস্টোর","Restore from file":"ফাইল থেকে রিস্টোর","Keep a backup file somewhere safe.":"ব্যাকআপ ফাইল কোথাও নিরাপদে রাখো।","Copy or paste backup text":"ব্যাকআপ লেখা কপি বা পেস্ট করো","Colour theme":"রঙের থিম","Light and dark":"লাইট ও ডার্ক","Light only":"শুধু লাইট","Dark only":"শুধু ডার্ক","Default":"ডিফল্ট","Round 1 of 4":"রাউন্ড ১ / ৪","Studying:":"পড়ছি:","Pomodoro":"পোমোডোরো","Round":"রাউন্ড","HSC Exam":"এইচএসসি পরীক্ষা","Needs revision (0)":"রিভিশন দরকার (০)","Weak topics (0)":"দুর্বল টপিক (০)","The community service did not load. Check your internet connection and reload the page.":"কমিউনিটি সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিলোড করো।"};
+var BN2={"A new version is ready":"নতুন ভার্সন তৈরি","Tap Update. Your progress and settings stay as they are.":"Update চাপো। তোমার প্রগ্রেস আর সেটিংস যেমন আছে তেমনই থাকবে।","Update":"আপডেট","Updating…":"আপডেট হচ্ছে…","Later":"পরে","Updates":"আপডেট","Check for updates":"আপডেট দেখো","Checking…":"দেখা হচ্ছে…","A new version is available":"নতুন ভার্সন আছে","You are on the latest version":"তুমি সর্বশেষ ভার্সনেই আছ","Could not check. Try again later.":"দেখা যায়নি। পরে আবার চেষ্টা করো।","Tap the button to check":"দেখতে বাটনে চাপো","Mode":"মোড","Colour theme":"রঙের থিম","This theme is dark only":"এই থিম শুধু ডার্ক","This theme is light only":"এই থিম শুধু লাইট","Settings \u203a":"সেটিংস \u203a","Privacy":"গোপনীয়তা","PIN lock":"পিন লক","Ask for a 4-digit PIN when the app opens. Stays on this device only.":"অ্যাপ খুললে ৪ সংখ্যার পিন চাইবে। শুধু এই ডিভাইসেই থাকে।","Alert sound":"অ্যালার্ট সাউন্ড","Plays when a Pomodoro session ends":"পোমোডোরো সেশন শেষ হলে বাজবে","Preview":"শুনে দেখো","Classic chime":"ক্লাসিক চাইম","Soft bell":"নরম ঘণ্টা","Digital beep":"ডিজিটাল বিপ","Marimba":"মারিম্বা","Silent":"নীরব","Enter your PIN":"তোমার পিন দাও","Choose a 4-digit PIN":"৪ সংখ্যার একটা পিন বাছো","Repeat the PIN":"পিনটা আবার দাও","Enter your PIN to turn it off":"বন্ধ করতে তোমার পিন দাও","Forgot PIN?":"পিন ভুলে গেছ?","Forgot your PIN?":"পিন ভুলে গেছ?","Signing out removes the PIN lock. Then sign in again with your email and password.":"সাইন আউট করলে পিন লক সরে যায়। তারপর ইমেইল ও পাসওয়ার্ড দিয়ে আবার সাইন ইন করো।","The two PINs do not match. Try again.":"দুটো পিন মেলেনি। আবার চেষ্টা করো।","Wrong PIN. Try again.":"ভুল পিন। আবার চেষ্টা করো।","Too many tries. Wait a moment.":"অনেকবার ভুল হয়েছে। একটু অপেক্ষা করো।","Settings":"সেটিংস","Account":"অ্যাকাউন্ট","General":"সাধারণ","Notifications":"নোটিফিকেশন","Study":"পড়াশোনা","Data":"ডাটা","About":"সম্পর্কে","Name":"নাম","Shown to your groups":"তোমার গ্রুপে দেখা যাবে","Cloud sync":"ক্লাউড সিঙ্ক","Theme and animation":"থিম ও অ্যানিমেশন","Open":"খোলো","Daily goal":"দৈনিক লক্ষ্য","Hours and minutes per day":"দিনে কত ঘণ্টা ও মিনিট","hr":"ঘণ্টা","Daily reminder":"দৈনিক রিমাইন্ডার","A nudge if you have not studied":"না পড়লে একটা মনে করিয়ে দেওয়া","Group chat":"গ্রুপ চ্যাট","Messages from your groups":"তোমার গ্রুপের মেসেজ","Every Friday, 6 PM":"প্রতি শুক্রবার সন্ধ্যা ৬টা","Pomodoro length":"পোমোডোরোর সময়","Focus, short break and long break (minutes)":"ফোকাস, ছোট বিরতি আর লম্বা বিরতি (মিনিট)","Share my progress":"আমার অগ্রগতি শেয়ার করো","Group members can see progress, study time and streak":"গ্রুপের সদস্যরা অগ্রগতি, পড়ার সময় আর ধারা দেখতে পারবে","Save password":"পাসওয়ার্ড সেভ করো","Repeat new password":"নতুন পাসওয়ার্ড আবার দাও","At least 6 characters":"কমপক্ষে ৬ অক্ষর","Notifications are blocked in your browser or phone settings for this site.":"এই সাইটের জন্য ব্রাউজার বা ফোনের সেটিংসে নোটিফিকেশন বন্ধ করা আছে।","Password changed.":"পাসওয়ার্ড বদলেছে।","Good morning":"শুভ সকাল","Good afternoon":"শুভ দুপুর","Good evening":"শুভ সন্ধ্যা","Good night":"শুভ রাত্রি","Good start":"ভালো শুরু","Set your name":"তোমার নাম দাও","Manage":"পরিচালনা","Together":"একসাথে","Today's plan":"আজকের প্ল্যান","Let's begin":"চলো শুরু করি","1st paper":"১ম পত্র","2nd paper":"২য় পত্র","+ Add exam":"+ পরীক্ষা যোগ করো","All":"সব","All chapters":"সব অধ্যায়","All clear":"সব ঠিক আছে","Needs revision":"রিভিশন দরকার","Weak only":"শুধু দুর্বল","Studying":"পড়ছি","Mark done":"শেষ করো","Mark weak":"দুর্বল চিহ্নিত করো","Mark whole chapter as done":"পুরো অধ্যায় শেষ করো","Mark a whole chapter or a single topic as weak.":"পুরো অধ্যায় বা একটা টপিক দুর্বল হিসেবে চিহ্নিত করো।","Topics done":"শেষ করা টপিক","No study time":"পড়ার সময় নেই","No tasks for today. Add one below.":"আজকের জন্য কোনো কাজ নেই। নিচে একটা যোগ করো।","Add a task for today":"আজকের জন্য একটা কাজ যোগ করো","New task":"নতুন কাজ","Nothing saved for this day. Pick a chapter above and press Start studying.":"এই দিনের কিছু সেভ হয়নি। উপরে একটা অধ্যায় বেছে পড়া শুরু করো।","Tick your first topic and your journey starts.":"প্রথম টপিকে টিক দাও, তোমার যাত্রা শুরু।","vs previous 7 days":"আগের ৭ দিনের তুলনায়","or":"বা","Skip":"বাদ দাও","View":"দেখো","More":"আরও","Less":"কম","Study with friends. Join a private group to see each other's progress and chat.":"বন্ধুদের সাথে পড়ো। প্রাইভেট গ্রুপে যোগ দিয়ে একে অপরের অগ্রগতি দেখো আর চ্যাট করো।","Not in HSC? Add your own subjects with their papers, chapters and topics. Hide the ones you do not need.":"এইচএসসির বাইরে? নিজের সাবজেক্ট পত্র, অধ্যায় আর টপিক সহ যোগ করো। যেগুলো লাগবে না সেগুলো লুকাও।","A nudge if you have not studied by this time. When you are signed in it arrives even if the app is closed. If notifications are blocked you will see a banner on opening.":"এই সময়ের মধ্যে না পড়লে একটা মনে করিয়ে দেওয়া। সাইন ইন থাকলে অ্যাপ বন্ধ থাকলেও আসে। নোটিফিকেশন বন্ধ থাকলে অ্যাপ খুললে ব্যানার দেখাবে।","Finish a chapter and it will show up here to revise after 1, 3, 7 and 14 days.":"একটা অধ্যায় শেষ করলে ১, ৩, ৭ আর ১৪ দিন পর রিভিশনের জন্য এখানে দেখা যাবে।","Backup & Restore":"ব্যাকআপ ও রিস্টোর","Copy backup":"ব্যাকআপ কপি করো","Download file":"ফাইল ডাউনলোড","Restore":"রিস্টোর","Restore from file":"ফাইল থেকে রিস্টোর","Keep a backup file somewhere safe.":"ব্যাকআপ ফাইল কোথাও নিরাপদে রাখো।","Copy or paste backup text":"ব্যাকআপ লেখা কপি বা পেস্ট করো","Colour theme":"রঙের থিম","Light and dark":"লাইট ও ডার্ক","Light only":"শুধু লাইট","Dark only":"শুধু ডার্ক","Default":"ডিফল্ট","Round 1 of 4":"রাউন্ড ১ / ৪","Studying:":"পড়ছি:","Pomodoro":"পোমোডোরো","Round":"রাউন্ড","HSC Exam":"এইচএসসি পরীক্ষা","Needs revision (0)":"রিভিশন দরকার (০)","Weak topics (0)":"দুর্বল টপিক (০)","The community service did not load. Check your internet connection and reload the page.":"কমিউনিটি সার্ভিস লোড হয়নি। ইন্টারনেট দেখে পেজ রিলোড করো।"};
 for(var k in BN2)BN[k]=BN2[k];
 var TXW=new WeakMap(),AXW=new WeakMap(),TRA=['placeholder','aria-label','title'];
 function trStr(s){
@@ -4140,6 +4146,49 @@ document.addEventListener('visibilitychange',function(){
   if(pinHas()&&!PINS.mode&&PINS.hid&&Date.now()-PINS.hid>60000)pinOpen('lock');
 });
 if(pinHas())pinOpen('lock');
+/* ===== App updates ===== */
+var APP_V=(document.querySelector('meta[name="app-version"]')||{}).content||'';
+var UPD={nv:'',busy:false,msg:'',later:false,at:0};
+function updMsg(){return UPD.busy?'Checking…':UPD.nv?'A new version is available':UPD.msg==='latest'?'You are on the latest version':UPD.msg==='err'?'Could not check. Try again later.':'Tap the button to check'}
+function updBanner(){
+  var b=document.getElementById('upd-b');
+  if(!UPD.nv||UPD.later){if(b)b.remove();return}
+  if(!b){b=document.createElement('div');b.id='upd-b';b.setAttribute('role','status');document.body.appendChild(b);
+    b.addEventListener('click',function(e){var x=e.target.closest('[data-u]');if(!x)return;if(x.getAttribute('data-u')==='go')updApply();else{UPD.later=true;updBanner()}})}
+  b.innerHTML='<div class="ut"><b>A new version is ready</b><span>Tap Update. Your progress and settings stay as they are.</span></div><button class="btn pri" type="button" data-u="go"'+(UPD.busy?' disabled':'')+'>'+(UPD.busy?'Updating…':'Update')+'</button><button class="ul" type="button" data-u="later">Later</button>';
+  if(S.lang==='bn')try{trAll()}catch(e){}
+}
+function updFetch(){
+  return fetch(new URL('index.html',location.href).href,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var m=/<meta name="app-version" content="([^"]+)"/.exec(t);if(!m)throw 0;return m[1]});
+}
+function updCheck(manual){
+  if(UPD.busy)return;
+  if(!manual&&Date.now()-UPD.at<60000)return;
+  UPD.at=Date.now();
+  if(manual){UPD.busy=true;UPD.msg='';if(cur==='settings')render()}
+  updFetch().then(function(v){
+    UPD.busy=false;
+    if(v&&APP_V&&v!==APP_V){UPD.nv=v;UPD.later=false;UPD.msg=''}else{UPD.nv='';UPD.msg='latest'}
+  }).catch(function(){UPD.busy=false;if(manual)UPD.msg='err'}).then(function(){
+    updBanner();
+    var a=document.activeElement;
+    if(cur==='settings'&&(manual||!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))))render();
+  });
+}
+function updApply(){
+  if(UPD.busy)return;
+  UPD.busy=true;updBanner();if(cur==='settings')render();
+  var done=function(){location.reload()};
+  var jobs=[];
+  try{if(window.caches&&caches.keys)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}
+  try{jobs.push(fetch(new URL('index.html',location.href).href,{cache:'reload'}).catch(function(){}))}catch(e){}
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)jobs.push(navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){}))}catch(e){}
+  Promise.all(jobs.map(function(j){return Promise.resolve(j).catch(function(){})})).then(done,done);
+  setTimeout(done,6000);
+}
+setTimeout(function(){updCheck(false)},6000);
+setInterval(function(){if(!document.hidden)updCheck(false)},300000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck(false)});
 
 cmInit();document.documentElement.classList.remove('pre');
 setInterval(cmPushStats,60000);
