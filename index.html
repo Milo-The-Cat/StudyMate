@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StudyMate</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.03.1"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
+<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.03.2"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StudyMate">
@@ -1033,13 +1033,51 @@ function psetNorm(x){var d={f:25,b:5,l:15},r={};['f','b','l'].forEach(function(k
 try{window.__hadData=localStorage.getItem(KEY)!==null}catch(e){window.__hadData=false}
 function pad(n){return (n<10?'0':'')+n}
 function dkey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+/* ===== Data migrations =====
+   Runs on every load, cloud pull and backup restore (inside normalize). Each step must be safe to run again:
+   it only changes data that still has the old shape. To change the saved data layout in a future release,
+   add a function here and list it in MIGS, so every user is updated automatically with the app update. */
+var MIGD=false;
+function migBangla(r){
+  r.cs.forEach(function(c){
+    if(c.name!=='বাংলা'||c.cls!=='HSC'||c.papers.length!==2)return;
+    var a=c.papers[0],b=c.papers[1];
+    if(a.pid!=='p1'||b.pid!=='p2'||a.ch.length!==26||b.ch.length!==12)return;
+    var re=new RegExp('^'+c.id+'_p([12])\\.(\\d+)((?:\\.\\d+)?)$');
+    var mk=function(k){
+      if(typeof k!=='string')return k;
+      var m=re.exec(k);if(!m)return k;
+      var i=+m[2],pid,j;
+      if(m[1]==='1'){if(i<12){pid='p1';j=i}else if(i<14){pid='p2';j=i-12}else{pid='p3';j=i-14}}
+      else{if(i<6){pid='p4';j=i}else{pid='p5';j=i-6}}
+      return c.id+'_'+pid+'.'+j+m[3];
+    };
+    var rk=function(o){var n={};Object.keys(o||{}).forEach(function(k){n[mk(k)]=o[k]});return n};
+    c.papers=[
+      {pid:'p1',n:'১ম · গদ্য',ch:a.ch.slice(0,12)},
+      {pid:'p2',n:'১ম · উপন্যাস ও নাটক',ch:a.ch.slice(12,14)},
+      {pid:'p3',n:'১ম · কবিতা',ch:a.ch.slice(14)},
+      {pid:'p4',n:'২য় · ব্যাকরণ',ch:b.ch.slice(0,6)},
+      {pid:'p5',n:'২য় · নির্মিতি',ch:b.ch.slice(6)}
+    ];
+    ['done','weak','notes','custom','rev','now','wch','fin'].forEach(function(f){r[f]=rk(r[f])});
+    Object.keys(r.sess||{}).forEach(function(d){if(r.sess[d]&&typeof r.sess[d]==='object')r.sess[d]=rk(r.sess[d])});
+    if(r.timer)r.timer.ck=mk(r.timer.ck);
+    if(r.pick)r.pick=mk(r.pick);
+    r.examList.forEach(function(x){x.cks=(x.cks||[]).map(mk)});
+    MIGD=true;
+  });
+  return r;
+}
+var MIGS=[migBangla];
+function migrate(r){MIGS.forEach(function(f){try{r=f(r)||r}catch(e){}});return r}
 function normalize(o){
   var list;
   if(Array.isArray(o.examList)){list=o.examList.filter(function(x){return x&&x.id&&typeof x.n==='string'}).map(function(x){x.cks=Array.isArray(x.cks)?x.cks.filter(function(k){return typeof k==='string'}):[];return x})}
   else{list=[{id:'hsc',n:'HSC Exam',d:(o.exams&&typeof o.exams.hsc==='string')?o.exams.hsc:'',cks:[]}]}
   var tm=o.timer;
   if(!(tm&&typeof tm==='object'&&typeof tm.ck==='string'))tm=null;
-  return {
+  var r={
     done:o.done||{},notes:o.notes||{},custom:o.custom||{},examList:list,
     name:typeof o.name==='string'?o.name:'',
     log:(o.log&&typeof o.log==='object')?o.log:{},
@@ -1075,8 +1113,10 @@ function normalize(o){
     pset:psetNorm(o.pset),
     pomo:(o.pomo&&typeof o.pomo==='object'&&(o.pomo.m==='f'||o.pomo.m==='b')&&+o.pomo.rem>0)?{m:o.pomo.m,end:+o.pomo.end||0,rem:+o.pomo.rem,round:Math.max(1,Math.floor(+o.pomo.round||1))}:{m:'f',end:0,rem:psetNorm(o.pset).f*60,round:1}
   };
+  return migrate(r);
 }
 var S=normalize({});
+setTimeout(function(){if(MIGD){MIGD=false;try{save()}catch(e){}}},3000);
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object'){S=normalize(o)}}}catch(e){}
 function save(){try{S.mt=Date.now();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof syncSoon==='function')syncSoon()}
 
