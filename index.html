@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StudyMate</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.04.2"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);var y=K.getItem('studyTracker.sty');if(y&&/^([1-9]|10)$/.test(y)){d.setAttribute('data-sty',y);d.setAttribute('data-theme',(y==='3'||y==='10')?'dark':'light');var m=K.getItem('studyTracker.m7');if(y==='7'&&m&&/^[a-z]+$/.test(m)&&m!=='loud')d.setAttribute('data-m7',m)}d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
+<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.04.3"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);var y=K.getItem('studyTracker.sty');if(y&&/^([1-9]|10)$/.test(y)){d.setAttribute('data-sty',y);d.setAttribute('data-theme',(y==='3'||y==='10')?'dark':'light');var m=K.getItem('studyTracker.m7');if(y==='7'&&m&&/^[a-z]+$/.test(m)&&m!=='loud')d.setAttribute('data-m7',m)}d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StudyMate">
@@ -3378,14 +3378,14 @@ function usCheck(){
   var uid=CM.user.id;
   Promise.all([
     Promise.resolve(cmRun(cmSb.from('user_status').select('suspended,muted').eq('user_id',uid).maybeSingle())).catch(function(){return null}),
-    Promise.resolve(cmRun(cmSb.from('notices').select('id,body').order('id',{ascending:false}).limit(5))).catch(function(){return null})
+    Promise.resolve(cmRun(cmSb.from('notices').select('id,body,user_id').or('user_id.is.null,user_id.eq.'+uid).order('id',{ascending:false}).limit(5))).catch(function(){return null})
   ]).then(function(a){
     if(!CM.user||CM.user.id!==uid)return;
     var st=a[0]||{},was=!!CM.muted;
     CM.muted=!!st.muted;
     usSuspendedUi(!!st.suspended);
     if(was!==CM.muted&&cur==='community')try{cmPaint()}catch(e){}
-    if(a[1]){US.ntc=a[1];usBanner()}
+    if(a[1]){US.ntc=a[1].filter(function(n){return n.user_id==null||n.user_id===uid});usBanner()}
   });
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-US.at>30000)usCheck()});
