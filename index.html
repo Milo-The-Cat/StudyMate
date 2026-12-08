@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StudyMate</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.05.2"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);var y=K.getItem('studyTracker.sty');if(y&&/^([1-9]|1[0-2])$/.test(y)){d.setAttribute('data-sty',y);d.setAttribute('data-theme',(y==='3'||y==='10')?'dark':'light');var m=K.getItem('studyTracker.m7');if(y==='7'&&m&&/^[a-z]+$/.test(m)&&m!=='loud')d.setAttribute('data-m7',m)}d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
+<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.08.1"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);var y=K.getItem('studyTracker.sty');if(y&&/^([1-9]|1[0-2])$/.test(y)){d.setAttribute('data-sty',y);d.setAttribute('data-theme',(y==='3'||y==='10')?'dark':'light');var m=K.getItem('studyTracker.m7');if(y==='7'&&m&&/^[a-z]+$/.test(m)&&m!=='loud')d.setAttribute('data-m7',m)}d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StudyMate">
@@ -356,6 +356,7 @@ html:root[data-sty="12"][data-theme] #mnav .mt.on{color:#e5262b}
   .htabs button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
   .hdots{display:flex;justify-content:center;gap:6px;margin-top:7px}.hdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .2s}.hdots i.on{width:18px;border-radius:9px;background:var(--accent)}
   .hpgs{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.hpgs::-webkit-scrollbar{display:none}
+  .hpgs.hpf{animation:hpfade .22s ease-out}@keyframes hpfade{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
   .hpg{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:14px;padding:2px 1px}
 }
 @media (max-width:820px){
@@ -2196,7 +2197,8 @@ function hpGo(i,instant){
   var g=document.getElementById('hpgs');if(!g)return;
   HP=Math.max(0,Math.min(g.children.length-1,i));
   hpMark();hpH();
-  g.scrollTo({left:HP*g.clientWidth,behavior:instant?'auto':'smooth'});
+  g.style.scrollSnapType='none';g.scrollLeft=HP*g.clientWidth;g.style.scrollSnapType='';
+  if(!instant){g.classList.remove('hpf');void g.offsetWidth;g.classList.add('hpf')}
 }
 function hpInit(){
   var g=document.getElementById('hpgs');if(!g)return;
