@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1115">
+<title>StudyMate Admin</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f4f1ec;--fg:#1d1b19;--mut:#6f6a63;--card:#fff;--line:#e4ded5;--acc:#b97d0c;--accfg:#fff;--soft:#fbf1dc;--ok:#1f8a4c;--eye:#2a6fd6;--bad:#c4384b;--chip:#f1ece3}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--fg:#eef0f5;--mut:#98a0b3;--card:#171a22;--line:#2a2f3c;--acc:#e8b04a;--accfg:#141414;--soft:#2b2417;--ok:#4cc27d;--eye:#6ea8ff;--bad:#ff8297;--chip:#222632;color-scheme:dark}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.side{background:var(--card);border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:3px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 14px;font-weight:800;font-size:1.05rem}
+.lg{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#f6c85a,#e49a26);display:grid;place-items:center;color:#1b2a4a;font-weight:900}
+.brand small{display:block;font-weight:500;color:var(--mut);font-size:.68rem}
+.nv{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;border:0;background:none;color:var(--mut);font-weight:600;cursor:pointer;text-align:left}
+.nv:hover{background:var(--chip)}.nv.on{background:var(--soft);color:var(--acc)}
+.nv em{margin-left:auto;font-style:normal;font-size:.7rem;background:var(--bad);color:#fff;border-radius:99px;padding:1px 7px}
+.sp{flex:1}.me{padding:10px;border-top:1px solid var(--line);font-size:.78rem;color:var(--mut)}
+.me a{color:var(--acc);cursor:pointer;font-weight:700}
+main{padding:22px 22px 60px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{margin:0;font-size:1.35rem}.sub{color:var(--mut);font-size:.82rem;margin:2px 0 0}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 13px;font-weight:700;font-size:.82rem;cursor:pointer}
+.btn:hover{border-color:var(--acc)}.btn.p{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.btn.d{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.btn.arm{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:1.4fr 1fr}.g22{grid-template-columns:1fr 1fr}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
+.c h3{margin:0 0 10px;font-size:.95rem}
+.k small{color:var(--mut);font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
+.k b{display:block;font-size:1.7rem;margin:4px 0 2px;letter-spacing:-.02em}.k span{font-size:.74rem;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;gap:3px;min-width:0}
+.bars i{display:block;width:100%;background:linear-gradient(180deg,#f0b33c,#c98a12);border-radius:4px 4px 2px 2px;min-height:2px}.bars span{font-size:.55rem;color:var(--mut)}
+.ring{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}
+.ring:before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--card)}.ring b{position:relative;font-size:1.2rem}
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.lgd div{display:flex;justify-content:space-between;gap:20px;margin:5px 0;font-size:.82rem}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+input[type=text],input[type=email],input[type=password],input[type=search],select,textarea,input[type=datetime-local]{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 11px;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:0}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.82rem;vertical-align:top}
+th{font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);background:var(--bg);white-space:nowrap}
+tr:last-child td{border:0}
+.tag{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:99px;background:var(--chip);margin:2px 3px 0 0;white-space:nowrap}.tag.a{background:color-mix(in srgb,var(--acc) 22%,var(--chip))}
+.st{font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--chip);white-space:nowrap}
+.st.a{color:var(--ok)}.st.w{color:var(--acc)}.st.o{color:var(--mut)}.st.s{color:var(--bad)}.st.e{color:var(--eye)}
+.pb{height:6px;width:80px;border-radius:9px;background:var(--chip);display:inline-block;vertical-align:middle;margin-right:6px;overflow:hidden}.pb i{display:block;height:100%;background:var(--acc)}
+.msg{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--card)}.msg .h{display:flex;justify-content:space-between;gap:8px;font-weight:700;flex-wrap:wrap}.msg p{margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.note{padding:9px 12px;border-radius:10px;font-size:.82rem;margin:0 0 12px;background:var(--soft)}.note.err{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}
+.f{display:grid;gap:10px}.f label{font-size:.72rem;color:var(--mut);font-weight:700;display:block;margin-bottom:3px}.f input,.f select,.f textarea{width:100%}
+.mg{border:2px solid var(--acc);border-radius:14px;padding:16px;background:var(--card);margin-bottom:14px}
+.mg h2{margin:0;font-size:1.1rem}.mg .stl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}.mg .stl div{background:var(--bg);border-radius:10px;padding:8px 10px}.mg .stl b{display:block;font-size:1.05rem}.mg .stl span{font-size:.68rem;color:var(--mut)}
+.mg h4{margin:14px 0 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.ar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}.ar>div:first-child{min-width:0;flex:1 1 200px}.ar small{display:block;color:var(--mut);font-size:.76rem}
+.ar.col{flex-direction:column;align-items:stretch}.ar .in{display:flex;gap:8px;flex-wrap:wrap}.ar .in input,.ar .in select{flex:1 1 140px}
+.sw{width:42px;height:24px;border-radius:99px;border:1px solid var(--line);background:var(--chip);position:relative;cursor:pointer;padding:0}.sw:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--mut);transition:.15s}.sw.on{background:var(--acc);border-color:var(--acc)}.sw.on:after{left:20px;background:#fff}
+.nbar{height:8px;border-radius:9px;background:var(--chip);overflow:hidden;display:flex;margin:8px 0 6px}.nbar i{display:block;height:100%}
+.ur{display:grid;grid-template-columns:110px 1fr 30px;gap:8px;align-items:center;margin:8px 0;font-size:.82rem}.ur .t{height:10px;border-radius:9px;background:var(--chip);overflow:hidden}.ur .t i{display:block;height:100%;background:var(--acc)}.ur b{text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-weight:700;font-size:.8rem;cursor:pointer}.tabs button.on{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+.login{max-width:400px;margin:12vh auto;padding:0 18px}.login .c{padding:24px}.login h1{margin:14px 0 4px}.login input{width:100%;margin:6px 0}.login .btn{width:100%;margin-top:8px;padding:11px}
+.ppl{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem}.ppl li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.ppl span{color:var(--mut)}
+.emp{color:var(--mut);padding:18px;text-align:center}
+code{background:var(--chip);padding:1px 6px;border-radius:6px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.brand,.sp{display:none}.me{white-space:nowrap;padding:0 10px;align-self:center;font-size:.72rem;margin:0}.nv{white-space:nowrap}main{padding:16px 14px 60px}.g4{grid-template-columns:1fr 1fr}.g2,.g3,.g22{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"><div class="emp" style="padding:60px">Loading…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+var SB_URL='https://oimeinixlxhcrsjhzhed.supabase.co';
+var SB_KEY='sb_publishable_9A8ZW681g4q_gcyA5-rKjw_QRIJLMWv';
+var sb=null;
+var NAV=[['ov','▦','Overview'],['us','☺','Users'],['lv','●','Live activity'],['ib','✉','Inbox'],['an','📣','Announcements'],['ua','⌁','Usage'],['gr','◎','Groups & chats'],['st','⚙','Settings']];
+var A={view:'ov',ready:false,authed:false,role:null,owner:false,loading:false,q:'',f:'all',mg:null,tx:{},arm:null,msg:'',err:false,uTab:'dev',ctf:'open',gsel:null,vw:null,nopen:{},lerr:'',rp:null,
+  na:{open:false,name:'',email:'',pw:'',res:null,err:'',busy:false},D:null};
+var root=document.getElementById('root');
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function run(p){return Promise.resolve(p).then(function(r){if(r&&r.error)throw r.error;return r?r.data:null})}
+function soft(p,fb){return run(p).catch(function(){return fb===undefined?null:fb})}
+function fmt(sec){sec=Math.max(0,Math.round(+sec||0));var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h?h+'h '+m+'m':m+'m'}
+function ago(iso){if(!iso)return '–';var m=Math.floor((Date.now()-new Date(iso))/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.floor(m/60);if(h<24)return h+(h===1?' hour':' hours')+' ago';var d=Math.floor(h/24);return d===1?'yesterday':d+' days ago'}
+function dt(iso){if(!iso)return '–';return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})}
+function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nm(id){return (A.D&&A.D.prof[id])||'Student'}
+function seen(u){var D=A.D,st=D.stats[u.id]||{},ac=D.act[u.id]||{},t=Math.max(st.updated_at?+new Date(st.updated_at):0,u.last_sign_in_at?+new Date(u.last_sign_in_at):0,ac.last_open?+new Date(ac.last_open):0);return t?new Date(t).toISOString():null}
+function dev(id){var l=A.D.dv[id];return l&&l[0]}
+function styName(k){var N={'':'Current','1':'Heritage','2':'Pebble','3':'Frost','4':'Marshmallow','5':'Block','6':'Paper','7':'Carnival','8':'Crystal','9':'Mosaic','10':'Horizon','11':'Mint Kawaii','12':'Manga'};return N[k==null?'':k]||('Style '+k)}
+function lang(l){return l==='bn'?'বাংলা':'English'}
+
+/* ---------- sign in / load ---------- */
+function init(){
+  if(!window.supabase){root.innerHTML='<div class="emp" style="padding:60px">Could not load. Check your internet and reload.</div>';return}
+  sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'studymate-admin-auth'}});
+  sb.auth.getSession().then(function(r){if(r.data&&r.data.session)enter();else{A.ready=true;render()}});
+  sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){A.authed=false;A.D=null;A.ready=true;render()}});
+  setInterval(function(){if(A.authed&&!A.loading&&document.visibilityState==='visible')load(true)},60000);
+}
+function enter(){
+  run(sb.rpc('my_role')).then(function(role){
+    if(!role){return sb.auth.signOut().then(function(){A.ready=true;A.authed=false;A.lerr='Access denied. This account is not an admin.';render()})}
+    A.role=role;A.owner=(role==='owner');A.authed=true;A.ready=true;A.lerr='';load()
+  }).catch(function(e){A.ready=true;A.lerr=(e&&e.message)||'Could not check access.';render()});
+}
+function login(){
+  var em=($('#li-e')||{}).value||'',pw=($('#li-p')||{}).value||'';
+  if(!em||!pw){A.lerr='Enter your email and password.';render();return}
+  A.lerr='Signing in…';render();
+  sb.auth.signInWithPassword({email:em.trim(),password:pw}).then(function(r){
+    if(r.error){A.lerr=r.error.message||'Could not sign in.';render();return}
+    enter();
+  }).catch(function(){A.lerr='Could not reach the server.';render()});
+}
+function load(quiet){
+  if(A.loading)return;A.loading=true;if(!quiet)render();
+  Promise.all([
+    run(sb.rpc('admin_users')),
+    run(sb.from('profiles').select('id,name')),
+    run(sb.from('stats').select('*')),
+    run(sb.from('groups').select('*')),
+    run(sb.from('members').select('group_id,user_id')),
+    run(sb.from('messages').select('*').order('id',{ascending:false}).limit(400)),
+    soft(sb.from('admins').select('user_id,role')),
+    A.owner?soft(sb.rpc('admin_get_signup_code')):Promise.resolve(null),
+    soft(sb.rpc('admin_user_meta')),
+    soft(sb.rpc('admin_contact_list')),
+    soft(sb.from('notices').select('id,user_id,body,expires_at,created_at').gt('expires_at',new Date().toISOString()).order('id',{ascending:false}).limit(150),[]),
+    soft(sb.rpc('admin_activity')),
+    soft(sb.rpc('admin_notice_reads')),
+    soft(sb.rpc('admin_devices'))
+  ]).then(function(a){
+    var D={users:a[0]||[],prof:{},stats:{},groups:a[3]||[],mem:a[4]||[],msgs:a[5]||[],adm:{},code:a[7],meta:{},ct:a[9]||[],ntc:a[10]||[],act:{},nr:{},dv:{}};
+    (a[1]||[]).forEach(function(p){D.prof[p.id]=p.name});
+    (a[2]||[]).forEach(function(r){D.stats[r.user_id]=r});
+    (a[6]||[]).forEach(function(r){D.adm[r.user_id]=r.role||'admin'});
+    (a[8]||[]).forEach(function(r){D.meta[r.user_id]=r});
+    (a[11]||[]).forEach(function(r){D.act[r.user_id]=r});
+    (a[12]||[]).forEach(function(r){(D.nr[r.notice_id]=D.nr[r.notice_id]||{})[r.user_id]=r});
+    (a[13]||[]).forEach(function(r){(D.dv[r.user_id]=D.dv[r.user_id]||[]).push(r)});
+    A.D=D;if(!A.gsel&&D.groups.length)A.gsel=D.groups[0].id;
+    A.loading=false;A.lerr='';render();
+  }).catch(function(e){A.loading=false;A.lerr=(e&&e.message)||'Could not load data.';render()});
+}
+function act(p,okmsg,after){
+  run(p).then(function(){A.msg=okmsg;A.err=false;if(after)after();A.loading=false;load(true)}).catch(function(e){A.msg=(e&&e.message)||'Failed.';A.err=true;render()});
+}
+function armed(k){if(A.arm!==k){A.arm=k;render();return false}A.arm=null;return true}
+
+/* ---------- render ---------- */
+function render(){
+  if(!A.ready){return}
+  var keep=document.activeElement,kid=keep&&keep.id,pos=keep&&keep.selectionStart,sy=window.scrollY;
+  if(!A.authed){root.innerHTML=loginHtml();return}
+  if(!A.D){root.innerHTML=shell('<div class="emp">'+(A.lerr?esc(A.lerr)+'<br><br><button class="btn p" data-act="refresh">Try again</button>':'Loading…')+'</div>');return}
+  var v=VIEWS[A.view]||VIEWS.ov;
+  root.innerHTML=shell((A.lerr?'<div class="note err">'+esc(A.lerr)+'</div>':'')+v());
+  if(kid){var n=document.getElementById(kid);if(n&&n.focus){n.focus();try{if(pos!=null)n.setSelectionRange(pos,pos)}catch(e){}}}
+  window.scrollTo(0,sy);
+}
+function loginHtml(){
+  return '<div class="login"><div class="c"><div class="brand" style="padding:0"><div class="lg">S</div><div>StudyMate<small>Admin</small></div></div><h1>Sign in</h1><p class="sub">Use your StudyMate account. Only approved admins can enter.</p>'+
+  (A.lerr?'<div class="note'+(/denied|Invalid|Could|Enter/i.test(A.lerr)?' err':'')+'" style="margin-top:12px">'+esc(A.lerr)+'</div>':'')+
+  '<form data-form="login"><input id="li-e" type="email" autocomplete="username" placeholder="Email" required><input id="li-p" type="password" autocomplete="current-password" placeholder="Password" required><button class="btn p" type="submit">Sign in</button></form></div></div>';
+}
+function shell(inner){
+  var unread=0;if(A.D)A.D.ct.forEach(function(m){if(!m.resolved&&!m.seen)unread++});
+  return '<div class="app"><nav class="side"><div class="brand"><div class="lg">S</div><div>StudyMate<small>Admin</small></div></div>'+
+  NAV.map(function(n){return '<button class="nv'+(n[0]===A.view?' on':'')+'" data-act="nav" data-v="'+n[0]+'"><span>'+n[1]+'</span>'+n[2]+(n[0]==='ib'&&unread?'<em>'+unread+'</em>':'')+'</button>'}).join('')+
+  '<div class="sp"></div><div class="me">'+(A.owner?'Owner':'Admin')+(A.loading?' · refreshing…':'')+'<br><a data-act="adminout">Sign out</a></div></nav><main>'+inner+'</main></div>';
+}
+function head(t,s,extra){return '<div class="top"><div><h1>'+t+'</h1><div class="sub">'+(s||'')+'</div></div><div>'+(extra||'')+' <button class="btn" data-act="refresh">↻ Refresh</button></div></div>'}
+function noteBar(){return A.msg?'<div class="note'+(A.err?' err':'')+'" role="status">'+esc(A.msg)+'</div>':''}
+function kp(l,v,s){return '<div class="c k"><small>'+l+'</small><b>'+v+'</b><span>'+(s||'')+'</span></div>'}
+function userStatus(u){var m=A.D.meta[u.id]||{};return m.suspended?['Suspended','s']:m.muted?['Muted','w']:['Active','a']}
+function lvState(u){var ac=A.D.act[u.id];var t=ac&&ac.last_open?+new Date(ac.last_open):0;var m=t?(Date.now()-t)/6e4:1e9;return m<5?['Active','a']:m<30?['Away','w']:['Offline','o']}
+
+var VIEWS={
+ov:function(){
+  var D=A.D,now=Date.now(),n=D.users.length,a7=0,a30=0,sum=0,cnt=0,wk=0,td=0,today=dkey(new Date()),act=0,away=0;
+  D.users.forEach(function(u){var s=seen(u),d=s?(now-new Date(s))/864e5:1e9;if(d<=7)a7++;if(d<=30)a30++;var st=D.stats[u.id];if(st){if(st.overall_pct!=null){sum+=+st.overall_pct;cnt++}wk+=+st.week_sec||0;if(st.today_date===today)td+=+st.today_sec||0}var l=lvState(u)[0];if(l==='Active')act++;else if(l==='Away')away++});
+  var days=[],mp={};D.users.forEach(function(u){var k=dkey(new Date(u.created_at));mp[k]=(mp[k]||0)+1});
+  for(var i=29;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=dkey(d);days.push({k:k,n:mp[k]||0,l:i%5===0?k.slice(8):''})}
+  var mx=Math.max(1,Math.max.apply(null,days.map(function(x){return x.n}))),pct=n?Math.round(a30/n*100):0;
+  var unread=0;D.ct.forEach(function(m){if(!m.resolved)unread++});
+  return head('Overview','Summary of all students')+noteBar()+
+  '<div class="grid g4">'+kp('Total users',n,'all accounts')+kp('Active (7 days)',a7,n?Math.round(a7/n*100)+'% of users':'')+kp('Active (30 days)',a30,(n-a30)+' inactive')+kp('Average progress',(cnt?(sum/cnt).toFixed(1):'0.0')+'%','across users with data')+'</div>'+
+  '<div class="grid g2" style="margin-top:12px"><div class="c"><h3>New users (last 30 days)</h3><div class="bars">'+days.map(function(x){return '<div title="'+x.k+': '+x.n+'"><i style="height:'+Math.max(2,x.n/mx*100)+'%"></i><span>'+x.l+'</span></div>'}).join('')+'</div></div>'+
+  '<div class="c"><h3>Account activity (30 days)</h3><div class="row"><div class="ring" style="background:conic-gradient(var(--acc) '+pct+'%,var(--chip) 0)"><b>'+pct+'%</b></div><div class="lgd"><div><span>Active</span><b>'+a30+'</b></div><div><span>Inactive</span><b>'+(n-a30)+'</b></div></div></div></div></div>'+
+  '<div class="grid g4" style="margin-top:12px">'+kp('Study time today',fmt(td),'all users')+kp('Study time (7 days)',fmt(wk),'all users')+kp('Online now',act,away+' away')+kp('Open messages',unread,'in Inbox')+'</div>';
+},
+us:function(){
+  var D=A.D,q=A.q.trim().toLowerCase(),rows='',shown=0,today=dkey(new Date());
+  var list=D.users.slice().sort(function(a,b){return (seen(b)||'').localeCompare(seen(a)||'')});
+  list.forEach(function(u){
+    var m=D.meta[u.id]||{},stt=userStatus(u);
+    if(A.f==='suspended'&&!m.suspended)return;if(A.f==='muted'&&!m.muted)return;if(A.f==='active'&&(m.suspended||m.muted))return;
+    if(q&&(nm(u.id)+' '+(u.email||'')).toLowerCase().indexOf(q)<0)return;
+    shown++;var st=D.stats[u.id]||{},dv=dev(u.id),role=D.adm[u.id];
+    rows+='<tr><td><b>'+esc(nm(u.id))+'</b>'+(role?' <span class="tag a">'+(role==='owner'?'owner':'admin')+'</span>':'')+'<div class="sub">'+esc(u.email||'')+'</div></td><td><span class="st '+stt[1]+'">'+stt[0]+'</span></td>'+
+    '<td><span class="pb"><i style="width:'+Math.min(100,+st.overall_pct||0)+'%"></i></span>'+(st.overall_pct!=null?(+st.overall_pct).toFixed(1)+'%':'–')+'</td><td>'+(st.today_date===today?fmt(+st.today_sec||0):'0m')+'</td><td>'+(+st.streak||0)+'</td><td>'+ago(seen(u))+'</td>'+
+    '<td>'+(dv?'<span class="tag">'+esc(dv.dev)+'</span><span class="tag">'+esc(dv.br)+'</span>'+(dv.inst?'<span class="tag a">Installed</span>':'')+'<span class="tag">'+esc(styName(dv.sty))+'</span>':'<span class="sub">not recorded</span>')+'</td>'+
+    '<td><button class="btn" data-act="mg" data-id="'+esc(u.id)+'">Manage</button></td></tr>';
+  });
+  var chips=[['all','All'],['active','Normal'],['suspended','Suspended'],['muted','Muted']].map(function(c){return '<button class="'+(A.f===c[0]?'on':'')+'" data-act="filt" data-f="'+c[0]+'">'+c[1]+'</button>'}).join('');
+  return head('Users',D.users.length+' accounts','<button class="btn" data-act="csv">⬇ Export CSV</button>')+noteBar()+mgHtml()+
+  '<div class="tools"><input id="q" type="search" data-k="q" placeholder="Search name or email…" value="'+esc(A.q)+'" style="flex:1 1 220px"><div class="tabs" style="margin:0">'+chips+'</div></div>'+
+  '<div class="tw"><table><thead><tr><th>Student</th><th>Status</th><th>Progress</th><th>Today</th><th>Streak</th><th>Last active</th><th>Device & look</th><th></th></tr></thead><tbody>'+(rows||'<tr><td colspan="8" class="emp">No users match.</td></tr>')+'</tbody></table></div>';
+},
+lv:function(){
+  var D=A.D,c={Active:0,Away:0,Offline:0},today=dkey(new Date()),rows='';
+  var list=D.users.map(function(u){var l=lvState(u);c[l[0]]++;return {u:u,l:l}}).sort(function(x,y){var a=D.act[x.u.id],b=D.act[y.u.id];return ((b&&b.last_open)||'').localeCompare((a&&a.last_open)||'')});
+  list.forEach(function(x){var u=x.u,ac=D.act[u.id]||{},st=D.stats[u.id]||{};
+    rows+='<tr><td><b>'+esc(nm(u.id))+'</b><div class="sub">'+esc(u.email||'')+'</div></td><td><span class="st '+x.l[1]+'">'+x.l[0]+'</span></td><td>'+(ac.last_open?ago(ac.last_open):'never opened')+'</td><td>'+(ac.opens_today||0)+' today · '+(ac.opens_week||0)+' this week · '+(ac.opens_total||0)+' total</td><td>'+(st.today_date===today?fmt(+st.today_sec||0):'0m')+'</td></tr>'});
+  return head('Live activity','Active: opened within 5 min · Away: 5–30 min · Offline: over 30 min')+
+  '<div class="grid g3">'+kp('Active now',c.Active)+kp('Away',c.Away)+kp('Offline',c.Offline)+'</div><div class="tw" style="margin-top:12px"><table><thead><tr><th>Student</th><th>Status</th><th>Last opened</th><th>Opens</th><th>Study today</th></tr></thead><tbody>'+(rows||'<tr><td colspan="5" class="emp">No users.</td></tr>')+'</tbody></table></div>';
+},
+ib:function(){
+  var D=A.D,open=0,done=0;D.ct.forEach(function(m){if(m.resolved)done++;else open++});
+  var list=D.ct.filter(function(m){return A.ctf==='done'?m.resolved:!m.resolved});
+  var chips=[['open','Open ('+open+')'],['done','Resolved ('+done+')']].map(function(t){return '<button class="'+(A.ctf===t[0]?'on':'')+'" data-act="ctf" data-f="'+t[0]+'">'+t[1]+'</button>'}).join('');
+  var h=head('Inbox','Messages from students')+noteBar()+'<div class="tabs">'+chips+'</div>';
+  if(!list.length)h+='<div class="emp">'+(A.ctf==='done'?'No resolved messages yet.':'No messages. All clear.')+'</div>';
+  list.forEach(function(m){var em='';D.users.forEach(function(u){if(u.id===m.user_id)em=u.email});
+    h+='<div class="msg"><div class="h"><span>'+esc(nm(m.user_id))+' <small class="sub">· '+esc(m.kind)+' · '+esc(em)+' · '+ago(m.created_at)+'</small></span>'+(m.seen?'':'<span class="st w">New</span>')+'</div><p>'+esc(m.body)+'</p>'+
+    (m.reply?'<div class="note"><small class="sub">You replied</small><br>'+esc(m.reply)+'</div>':'')+
+    (m.resolved?'<button class="btn" data-act="ctres" data-id="'+m.id+'" data-v="0">Reopen</button>':'<div class="f"><textarea id="r'+m.id+'" data-k="r'+m.id+'" rows="2" maxlength="500" placeholder="Write a reply">'+esc(A.tx['r'+m.id]||'')+'</textarea><div><button class="btn p" data-act="ctrep" data-id="'+m.id+'">'+(m.reply?'Send new reply':'Send reply')+'</button> <button class="btn" data-act="ctres" data-id="'+m.id+'" data-v="1">Mark resolved</button></div></div>')+'</div>'});
+  return h;
+},
+an:function(){
+  var D=A.D,bc=D.ntc.filter(function(n){return n.user_id==null}),pv=D.ntc.filter(function(n){return n.user_id!=null});
+  var h=head('Announcements','Banner messages, with who has seen them')+noteBar();
+  h+='<div class="grid g22"><div class="c f"><h3>New announcement to everyone</h3><div><label>Message (max 300 characters)</label><textarea id="an" data-k="an" rows="3" maxlength="300" placeholder="Write a short message">'+esc(A.tx.an||'')+'</textarea></div><div><label>Show for</label><select id="andays" data-k="andays"><option value="1"'+(A.tx.andays==='1'?' selected':'')+'>1 day</option><option value="3"'+(!A.tx.andays||A.tx.andays==='3'?' selected':'')+'>3 days</option><option value="7"'+(A.tx.andays==='7'?' selected':'')+'>7 days</option></select></div><div><button class="btn p" data-act="ansend">Send to all</button></div></div>';
+  h+='<div class="c"><h3>Showing now</h3>';
+  if(!bc.length)h+='<div class="emp">No announcements running.</div>';
+  bc.forEach(function(n){
+    var tot=0,sn=0,ak=0,miss=[];D.users.forEach(function(u){if(new Date(u.created_at)>new Date(n.created_at))return;tot++;var r=D.nr[n.id]&&D.nr[n.id][u.id];if(r){sn++;if(r.ack_at)ak++}else miss.push(u)});
+    var left=Math.max(0,Math.ceil((new Date(n.expires_at)-Date.now())/864e5));
+    h+='<div class="msg"><b>'+esc(n.body)+'</b><div class="sub">'+left+(left===1?' day':' days')+' left · sent '+ago(n.created_at)+'</div>'+
+    (tot?'<div class="nbar"><i style="width:'+Math.round(ak/tot*100)+'%;background:var(--ok)"></i><i style="width:'+Math.round((sn-ak)/tot*100)+'%;background:var(--eye)"></i></div><div class="sub"><b>'+ak+'</b> Got it · <b>'+sn+'</b> seen · <b>'+miss.length+'</b> not seen</div>':'')+
+    '<div style="margin-top:8px">'+(miss.length?'<button class="btn" data-act="nsee" data-id="'+n.id+'">'+(A.nopen[n.id]?'Hide list':'Who has not seen it')+'</button> ':'')+'<button class="btn d'+(A.arm==='ndel:'+n.id?' arm':'')+'" data-act="ndel" data-id="'+n.id+'">'+(A.arm==='ndel:'+n.id?'Tap again to confirm':'Remove')+'</button></div>';
+    if(A.nopen[n.id]&&miss.length)h+='<ul class="ppl">'+miss.map(function(u){var ac=D.act[u.id];return '<li>'+esc(nm(u.id))+'<span>'+(ac&&ac.last_open?'last opened '+ago(ac.last_open):'never opened')+'</span></li>'}).join('')+'</ul>';
+    h+='</div>'});
+  h+='</div></div>';
+  h+='<h3 style="margin:18px 0 8px">Messages to single students</h3>';
+  if(!pv.length)h+='<div class="emp">None right now.</div>';
+  pv.forEach(function(n){var r=D.nr[n.id]&&D.nr[n.id][n.user_id];var s=!r?['Not opened yet','o']:r.ack_at?['✓ Got it '+ago(r.ack_at),'a']:['Seen '+ago(r.seen_at)+', no Got it','e'];
+    h+='<div class="msg"><div class="h"><span>To '+esc(nm(n.user_id))+'</span><span class="st '+s[1]+'">'+esc(s[0])+'</span></div><p>'+esc(n.body)+'</p><div class="sub">sent '+ago(n.created_at)+' · expires '+dt(n.expires_at)+'</div></div>'});
+  return h;
+},
+ua:function(){
+  var D=A.D,t=A.uTab,cnt={},n=0,inst=0;
+  D.users.forEach(function(u){var r=dev(u.id);if(!r)return;n++;var k=t==='dev'?r.dev:t==='theme'?styName(r.sty):t==='mode'?(r.mode==='light'?'Light':'Dark'):lang(r.lang);cnt[k]=(cnt[k]||0)+1;if((D.dv[u.id]||[]).some(function(x){return x.inst}))inst++});
+  var keys=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}),mx=keys.length?cnt[keys[0]]:1;
+  var tabs=[['dev','Device'],['theme','Theme'],['mode','Mode'],['lang','Language']].map(function(x){return '<button class="'+(t===x[0]?'on':'')+'" data-act="utab" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('');
+  var old=0;D.users.forEach(function(u){var r=dev(u.id);if(r&&r.ver&&r.ver!==maxVer())old++});
+  return head('Usage',n+' of '+D.users.length+' users have opened the updated app'+(t==='dev'?' · '+inst+' installed it as an app':''))+
+  '<div class="tabs">'+tabs+'</div><div class="c" style="max-width:560px">'+(keys.length?keys.map(function(k){return '<div class="ur"><span>'+esc(k)+'</span><div class="t"><i style="width:'+Math.round(cnt[k]/mx*100)+'%"></i></div><b>'+cnt[k]+'</b></div>'}).join(''):'<div class="emp">No data yet. It fills in as users open the new version.</div>')+'</div>'+
+  (old?'<p class="sub" style="margin-top:12px">'+old+' user(s) are on an older app version.</p>':'');
+},
+gr:function(){
+  var D=A.D,h=head('Groups & chats','Study groups, members and messages')+noteBar();
+  if(!D.groups.length)return h+'<div class="emp">No groups yet.</div>';
+  var g=null;D.groups.forEach(function(x){if(x.id===A.gsel)g=x});if(!g){g=D.groups[0];A.gsel=g.id}
+  h+='<div class="tabs">'+D.groups.map(function(x){return '<button class="'+(x.id===g.id?'on':'')+'" data-act="gsel" data-id="'+esc(x.id)+'">'+esc(x.name)+'</button>'}).join('')+'</div>';
+  var mem=D.mem.filter(function(m){return m.group_id===g.id}),msgs=D.msgs.filter(function(m){return m.group_id===g.id}).slice(0,60);
+  h+='<div class="grid g22"><div class="c"><h3>Members ('+mem.length+')</h3><div class="sub">Invite code: <code>'+esc(g.code||'')+'</code></div>'+mem.map(function(m){var k='memrm:'+m.user_id;return '<div class="ar"><div>'+esc(nm(m.user_id))+'</div><button class="btn d'+(A.arm===k?' arm':'')+'" data-act="memrm" data-id="'+esc(m.user_id)+'">'+(A.arm===k?'Tap again to confirm':'Remove')+'</button></div>'}).join('')+
+  (A.owner?'<div style="margin-top:12px"><button class="btn d'+(A.arm==='grdel:'+g.id?' arm':'')+'" data-act="grdel" data-id="'+esc(g.id)+'">'+(A.arm==='grdel:'+g.id?'Tap again to confirm':'Delete group')+'</button></div>':'')+'</div>';
+  h+='<div class="c"><h3>Recent messages</h3>'+(msgs.length?msgs.map(function(m){var k='msgrm:'+m.id;return '<div class="ar"><div><b>'+esc(nm(m.user_id))+'</b> <small style="display:inline">'+ago(m.created_at)+'</small><div style="word-break:break-word">'+esc(m.body||m.text||'')+'</div></div><button class="btn d'+(A.arm===k?' arm':'')+'" data-act="msgrm" data-id="'+m.id+'">'+(A.arm===k?'Confirm':'Delete')+'</button></div>'}).join(''):'<div class="emp">No messages.</div>')+'</div></div>';
+  return h;
+},
+st:function(){
+  var D=A.D,h=head('Settings','Access and accounts')+noteBar();
+  h+='<div class="grid g22"><div class="c"><h3>Your access</h3><p>Signed in as <b>'+(A.owner?'Owner':'Admin')+'</b>.</p>'+(A.owner?'<p class="sub">Only the owner can add or remove admins, add accounts, change the invite code, reset passwords or progress, and delete users or groups.</p>':'<p class="sub">Some actions (password, admin access, reset, remove, invite code, add account) are for the owner only.</p>')+'</div>';
+  h+='<div class="c"><h3>Admins</h3>'+Object.keys(D.adm).map(function(id){return '<div class="ar"><div>'+esc(nm(id))+'<small>'+esc((D.users.filter(function(u){return u.id===id})[0]||{}).email||'')+'</small></div><span class="st '+(D.adm[id]==='owner'?'a':'e')+'">'+(D.adm[id]==='owner'?'Owner':'Admin')+'</span></div>'}).join('')+'<p class="sub">To add an admin: Users → Manage → Make admin.</p></div></div>';
+  if(A.owner){
+    h+='<div class="grid g22" style="margin-top:12px"><div class="c f"><h3>Invite code</h3><p class="sub">New people need this code to create an account. Changing it does not affect existing users.</p><div><input id="code" type="text" data-k="code" value="'+esc(A.tx.code!=null?A.tx.code:(D.code||''))+'" autocomplete="off" spellcheck="false"></div><div><button class="btn p" data-act="codeset">Save code</button></div></div>'+addHtml()+'</div>';
+  }
+  return h;
+}};
+var verCache=null;function maxVer(){if(verCache)return verCache;var m='';Object.keys(A.D.dv).forEach(function(k){A.D.dv[k].forEach(function(r){if(r.ver&&r.ver>m)m=r.ver})});return m}
+function addHtml(){
+  var n=A.na,h='<div class="c f"><h3>Add account</h3><p class="sub">Create an account for a friend. No code or email verification needed.</p>';
+  if(n.res){return h+'<div class="note"><b>Account created. Send these to your friend:</b><br>Website: <code>milo-the-cat.github.io/StudyMate</code><br>Email: <code>'+esc(n.res.email)+'</code><br>Password: <code>'+esc(n.res.pw)+'</code></div><div><button class="btn p" data-act="nacopy">Copy details</button> <button class="btn" data-act="nadone">Done</button></div>'+(n.msg?'<p class="sub">'+esc(n.msg)+'</p>':'')+'</div>'}
+  h+='<div><label>Name</label><input id="na-n" type="text" data-k="na.name" maxlength="30" value="'+esc(n.name)+'" autocomplete="off"></div><div><label>Email</label><input id="na-e" type="email" data-k="na.email" value="'+esc(n.email)+'" autocomplete="off"></div><div><label>Temporary password</label><div class="in" style="display:flex;gap:8px"><input id="na-p" type="text" data-k="na.pw" value="'+esc(n.pw)+'" autocomplete="off" spellcheck="false"><button class="btn" data-act="nagen">Generate</button></div></div>';
+  if(n.err)h+='<div class="note err">'+esc(n.err)+'</div>';
+  return h+'<div><button class="btn p" data-act="namk"'+(n.busy?' disabled':'')+'>'+(n.busy?'Creating…':'Create account')+'</button></div></div>';
+}
+function mgHtml(){
+  var id=A.mg;if(!id)return '';var D=A.D,u=null;D.users.forEach(function(x){if(x.id===id)u=x});if(!u){A.mg=null;return ''}
+  var m=D.meta[id]||{},st=D.stats[id]||{},me=false,role=D.adm[id],ownerT=role==='owner',today=dkey(new Date()),ac=D.act[id],dv=dev(id);
+  function arm(label,a,x){var k=a+':'+(x||id),on=A.arm===k;return '<button class="btn d'+(on?' arm':'')+'" data-act="'+a+'" data-id="'+esc(id)+'"'+(x?' data-g="'+esc(x)+'"':'')+'>'+(on?'Tap again to confirm':label)+'</button>'}
+  function row(t,d,c){return '<div class="ar"><div><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</div><div>'+(c||'')+'</div></div>'}
+  var h='<section class="mg" id="mg"><div class="top" style="margin:0"><div><h2>'+esc(nm(id))+(role?' <span class="tag a">'+(ownerT?'owner':'admin')+'</span>':'')+'</h2><div class="sub">'+esc(u.email||'')+'</div></div><button class="btn" data-act="mgx">Close</button></div>';
+  h+='<div class="stl"><div><b>'+new Date(u.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</b><span>Joined</span></div><div><b>'+ago(seen(u))+'</b><span>Last active</span></div><div><b>'+(st.today_date===today?fmt(+st.today_sec||0):'0m')+'</b><span>Study today</span></div><div><b>'+(st.overall_pct!=null?(+st.overall_pct).toFixed(1)+'%':'–')+'</b><span>Progress</span></div><div><b>'+(+st.streak||0)+'</b><span>Streak</span></div></div>';
+  if(ac)h+='<p class="sub">Last opened: '+esc(dt(ac.last_open))+' · Opens: today '+ac.opens_today+', this week '+ac.opens_week+', total '+ac.opens_total+'</p>';
+  if(dv){h+='<div class="note"><b>'+esc(dv.dev)+' · '+esc(dv.br)+(dv.inst?' · installed app':' · in browser')+'</b><br>Style: '+esc(styName(dv.sty))+' · '+(dv.mode==='light'?'Light':'Dark')+' · '+lang(dv.lang)+'<br>App version: '+esc(dv.ver||'?')+(D.dv[id].length>1?'<br>Also used: '+D.dv[id].slice(1).map(function(x){return esc(x.dev+' · '+x.br)+' ('+ago(x.last_seen)+')'}).join(', '):'')+'</div>'}
+  else h+='<p class="sub">Device: not recorded yet. It starts when they open the new version.</p>';
+  h+=noteBar();
+  h+=row('View progress','Study time and topics done.','<button class="btn" data-act="adview" data-id="'+esc(id)+'">Open</button>');
+  h+=vwHtml(id);
+  if(ownerT&&!A.owner){return h+'<div class="note">This is the owner account. It is protected: admins can look at it but cannot change or remove anything.</div></section>'}
+  h+='<h4>Account</h4>';
+  h+=row('Name','Fix a wrong or inappropriate display name.','<div class="in" style="display:flex;gap:6px"><input id="nm" type="text" data-k="nm" maxlength="30" value="'+esc(A.tx.nm!=null?A.tx.nm:nm(id))+'"><button class="btn" data-act="namesave" data-id="'+esc(id)+'">Save</button></div>');
+  if(A.owner)h+=row('Reset password','Set a new password and tell the user.',A.rp===id?'<div class="in" style="display:flex;gap:6px"><input id="np" type="text" data-k="np" placeholder="New password (6+ characters)" autocomplete="off"><button class="btn p" data-act="pwset" data-id="'+esc(id)+'">Save</button></div>':'<button class="btn" data-act="pwopen" data-id="'+esc(id)+'">Reset</button>');
+  h+=row('Sign out everywhere','Logs the user out on all devices.',arm('Sign out','signout'));
+  if(A.owner&&!ownerT)h+=row('Admin access','Lets this user manage others.',arm(role?'Remove admin':'Make admin','role'));
+  h+='<h4>Access and community</h4>';
+  if(!role)h+=row('Suspend account',m.suspended?'Suspended: signed out and cannot sign in.':'Blocks sign-in and app use. Data is kept.',m.suspended?'<button class="btn" data-act="unsusp" data-id="'+esc(id)+'">Restore</button>':arm('Suspend','susp'));
+  h+=row('Mute in Community','Can read but cannot send messages.','<button class="sw'+(m.muted?' on':'')+'" role="switch" aria-checked="'+!!m.muted+'" aria-label="Mute" data-act="mute" data-id="'+esc(id)+'"></button>');
+  var mine=D.mem.filter(function(x){return x.user_id===id}),have={};
+  h+='<div class="ar col"><div><b>Groups</b>'+(mine.length?'':'<small>Not in any group.</small>')+'</div>';
+  mine.forEach(function(x){have[x.group_id]=1;var g=D.groups.filter(function(y){return y.id===x.group_id})[0];h+='<div class="ar" style="border:0;padding:4px 0"><span>'+esc(g?g.name:'Group')+'</span>'+arm('Remove','grm',x.group_id)+'</div>'});
+  var opts=D.groups.filter(function(g){return !have[g.id]});
+  if(opts.length)h+='<div class="in"><select id="addg">'+opts.map(function(g){return '<option value="'+esc(g.id)+'">'+esc(g.name)+'</option>'}).join('')+'</select><button class="btn" data-act="gradd" data-id="'+esc(id)+'">Add to group</button></div>';
+  h+='</div>';
+  h+='<h4>Message and notes</h4><div class="ar col"><div><b>Message to this user</b><small>Shows as a banner when they open the app, for 7 days or until they tap Got it.</small></div><textarea id="msgt" data-k="msgt" rows="2" maxlength="300">'+esc(A.tx.msgt||'')+'</textarea><div><button class="btn p" data-act="msend" data-id="'+esc(id)+'">Send message</button></div></div>';
+  h+='<div class="ar col"><div><b>Private admin note</b><small>Only admins can see this.</small></div><textarea id="note" data-k="note" rows="2" maxlength="500">'+esc(A.tx.note!=null?A.tx.note:(m.note||''))+'</textarea><div><button class="btn" data-act="notesave" data-id="'+esc(id)+'">Save note</button></div></div>';
+  h+='<h4>Data</h4>'+row('Download backup','This user\'s data as a file.','<button class="btn" data-act="backup" data-id="'+esc(id)+'">Download</button>');
+  if(A.owner)h+=row('Reset progress','Clears all chapters and study time. Cannot be undone.',arm('Reset progress','reset'));
+  if(A.owner)h+=row('Remove user','Deletes the account and all data for good.',arm('Remove','rmuser'));
+  return h+'</section>';
+}
+function vwHtml(id){
+  var v=A.vw;if(!v||v.id!==id)return '';
+  if(v.loading)return '<div class="note">Loading…</div>';
+  if(v.err)return '<div class="note err">'+esc(v.err)+'</div>';
+  var d=v.data;if(!d)return '<div class="note">This user has no synced data yet.</div>';
+  var log=d.log||{},sec=0,days=0,wk=0,t=new Date();Object.keys(log).forEach(function(k){var n=+log[k]||0;sec+=n;if(n>0)days++});
+  for(var i=0;i<7;i++){var x=new Date(t);x.setDate(t.getDate()-i);wk+=+log[dkey(x)]||0}
+  return '<div class="stl" style="margin-top:0"><div><b>'+Object.keys(d.done||{}).filter(function(k){return d.done[k]}).length+'</b><span>Topics done</span></div><div><b>'+fmt(sec)+'</b><span>Total study</span></div><div><b>'+fmt(wk)+'</b><span>Last 7 days</span></div><div><b>'+days+'</b><span>Days studied</span></div></div>';
+}
+
+/* ---------- events ---------- */
+function csv(){
+  var D=A.D,cols=['name','email','joined','last_active','progress_pct','streak','today_sec','status','device','browser','installed','style'],L=[cols.join(',')];
+  D.users.forEach(function(u){var st=D.stats[u.id]||{},dv=dev(u.id)||{},s=userStatus(u)[0];
+    var r=[nm(u.id),u.email||'',u.created_at||'',seen(u)||'',st.overall_pct!=null?(+st.overall_pct).toFixed(1):'',st.streak||0,st.today_date===dkey(new Date())?st.today_sec||0:0,s,dv.dev||'',dv.br||'',dv.inst?'yes':'',dv.sty!=null?styName(dv.sty):''];
+    L.push(r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(','))});
+  var b=new Blob([L.join('\n')],{type:'text/csv;charset=utf-8'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='studymate-users-'+dkey(new Date())+'.csv';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},500);
+}
+function genPw(){var c='abcdefghjkmnpqrstuvwxyz23456789',s='';for(var i=0;i<8;i++)s+=c[Math.floor(Math.random()*c.length)];return s}
+function addMake(){
+  var n=A.na,email=(n.email||'').trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){n.err='Enter a valid email.';render();return}
+  if((n.pw||'').length<6){n.err='Password must be at least 6 characters.';render();return}
+  n.err='';n.busy=true;render();
+  sb.functions.invoke('admin-create-user',{body:{email:email,password:n.pw,name:(n.name||'').trim()}}).then(function(r){
+    n.busy=false;var d=r&&r.data,er=r&&r.error;
+    if(er||!d||!d.ok){var m='Could not create the account.';
+      if(er&&er.context&&er.context.json){er.context.json().then(function(j){n.err=(j&&j.error)||m;render()}).catch(function(){n.err=m;render()});return}
+      n.err=(d&&d.error)||m;render();return}
+    n.res={email:email,pw:n.pw};n.name='';n.email='';n.msg='';A.loading=false;load(true);
+  }).catch(function(){n.busy=false;n.err='Could not reach the server. Try again.';render()});
+}
+document.addEventListener('submit',function(e){if(e.target.dataset&&e.target.dataset.form==='login'){e.preventDefault();login()}});
+document.addEventListener('input',function(e){var el=e.target,k=el.dataset&&el.dataset.k;if(!k)return;
+  if(k==='q'){A.q=el.value;render();return}
+  if(k.indexOf('na.')===0){A.na[k.slice(3)]=el.value;return}
+  A.tx[k]=el.value});
+document.addEventListener('change',function(e){var el=e.target;if(el.dataset&&el.dataset.k==='andays')A.tx.andays=el.value});
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,id=el.dataset.id,D=A.D;
+  switch(a){
+  case 'nav':A.view=el.dataset.v;A.msg='';A.arm=null;render();window.scrollTo(0,0);break;
+  case 'refresh':A.loading=false;A.lerr='';load();break;
+  case 'adminout':sb.auth.signOut();break;
+  case 'filt':A.f=el.dataset.f;render();break;
+  case 'csv':csv();break;
+  case 'mg':A.mg=(A.mg===id)?null:id;A.tx={};A.msg='';A.arm=null;A.vw=null;A.rp=null;render();var m=document.getElementById('mg');if(m)m.scrollIntoView({block:'nearest'});break;
+  case 'mgx':A.mg=null;A.tx={};A.msg='';A.arm=null;A.vw=null;render();break;
+  case 'adview':A.vw={id:id,loading:true};render();run(sb.rpc('admin_user_data',{uid:id})).then(function(r){A.vw={id:id,data:r};render()}).catch(function(x){A.vw={id:id,err:(x&&x.message)||'Failed.'};render()});break;
+  case 'namesave':var nv=(A.tx.nm!=null?A.tx.nm:nm(id)).trim();if(!nv){A.msg='Name cannot be empty.';A.err=true;render();break}act(sb.rpc('admin_set_name',{uid:id,nm:nv}),'Name updated.',function(){A.tx.nm=null});break;
+  case 'pwopen':A.rp=id;render();break;
+  case 'pwset':var pw=A.tx.np||'';if(pw.length<6){A.msg='Password must be at least 6 characters.';A.err=true;render();break}act(sb.rpc('admin_set_password',{uid:id,pw:pw}),'Password updated for '+nm(id)+'. Tell them the new password.',function(){A.rp=null;A.tx.np=''});break;
+  case 'unsusp':act(sb.rpc('admin_set_status',{uid:id,flag:'suspended',val:false}),'Account restored.');break;
+  case 'mute':var mv=!((D.meta[id]||{}).muted);act(sb.rpc('admin_set_status',{uid:id,flag:'muted',val:mv}),mv?'Muted in Community.':'Unmuted.');break;
+  case 'gradd':var gv=($('#addg')||{}).value;if(gv)act(sb.rpc('admin_add_member',{uid:id,gid:gv}),'Added to the group.');break;
+  case 'msend':var t=(A.tx.msgt||'').trim();if(!t){A.msg='Write a message first.';A.err=true;render();break}act(sb.rpc('admin_send_notice',{uid:id,msg:t,days:7}),'Message sent. They will see it next time they open the app.',function(){A.tx.msgt=''});break;
+  case 'notesave':var nt=A.tx.note!=null?A.tx.note:((D.meta[id]||{}).note||'');act(sb.rpc('admin_set_note',{uid:id,n:nt}),'Note saved.',function(){A.tx.note=null});break;
+  case 'backup':run(sb.rpc('admin_user_data',{uid:id})).then(function(r){if(!r){A.msg='This user has no synced data yet.';A.err=true;render();return}var b=new Blob([JSON.stringify(r,null,2)],{type:'application/json'}),l=document.createElement('a'),slug=nm(id).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'user';l.href=URL.createObjectURL(b);l.download='studymate-'+slug+'-'+dkey(new Date())+'.json';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},500);A.msg='Backup downloaded.';A.err=false;render()}).catch(function(x){A.msg=(x&&x.message)||'Failed.';A.err=true;render()});break;
+  case 'ctf':A.ctf=el.dataset.f;render();break;
+  case 'ctrep':var cid=+id,rv=(A.tx['r'+cid]||'').trim();if(!rv){A.msg='Write a reply first.';A.err=true;render();break}act(sb.rpc('admin_contact_reply',{cid:cid,msg:rv}),'Reply sent.',function(){delete A.tx['r'+cid]});break;
+  case 'ctres':act(sb.rpc('admin_contact_resolve',{cid:+id,val:el.dataset.v==='1'}),el.dataset.v==='1'?'Marked resolved.':'Reopened.');break;
+  case 'ansend':var av=(A.tx.an||'').trim();if(!av){A.msg='Write a message first.';A.err=true;render();break}act(sb.rpc('admin_send_notice',{uid:null,msg:av,days:+(A.tx.andays||3)}),'Announcement sent to everyone.',function(){A.tx.an=''});break;
+  case 'nsee':A.nopen[id]=!A.nopen[id];render();break;
+  case 'utab':A.uTab=el.dataset.t;render();break;
+  case 'gsel':A.gsel=id;A.arm=null;render();break;
+  case 'codeset':var cv=(A.tx.code!=null?A.tx.code:(D.code||'')).trim();if(cv.length<4){A.msg='Code must be at least 4 characters.';A.err=true;render();break}act(sb.rpc('admin_set_signup_code',{code:cv}),'Invite code saved.',function(){A.tx.code=null});break;
+  case 'nagen':A.na.pw=genPw();render();break;
+  case 'namk':addMake();break;
+  case 'nadone':A.na.res=null;A.na.pw='';render();break;
+  case 'nacopy':var tx='StudyMate: https://milo-the-cat.github.io/StudyMate\nEmail: '+A.na.res.email+'\nPassword: '+A.na.res.pw+'\n(Please change your password after you sign in.)';try{navigator.clipboard.writeText(tx).then(function(){A.na.msg='Copied.';render()},function(){A.na.msg='Could not copy. Select the details and copy them by hand.';render()})}catch(x){A.na.msg='Could not copy.';render()}break;
+  default:
+    /* arm-to-confirm actions */
+    var key=a+':'+(a==='grm'?el.dataset.g:id);
+    if(['signout','susp','role','reset','rmuser','grm','ndel','memrm','msgrm','grdel'].indexOf(a)<0)break;
+    if(!armed(key))break;
+    if(a==='signout')act(sb.rpc('admin_sign_out_user',{uid:id}),'Signed out on all devices.');
+    else if(a==='susp')act(sb.rpc('admin_set_status',{uid:id,flag:'suspended',val:true}),'Account suspended. The user is signed out.');
+    else if(a==='role')act(sb.rpc('admin_set_admin',{uid:id,make:!D.adm[id]}),D.adm[id]?'Admin access removed.':'Admin access given.');
+    else if(a==='reset')act(sb.rpc('admin_reset_progress',{uid:id}),'Progress reset.');
+    else if(a==='rmuser')act(sb.rpc('admin_delete_user',{uid:id}),'User removed.',function(){A.mg=null});
+    else if(a==='grm')act(sb.from('members').delete().eq('group_id',el.dataset.g).eq('user_id',id),'Removed from the group.');
+    else if(a==='ndel')act(sb.from('notices').delete().eq('id',id),'Announcement removed.');
+    else if(a==='memrm')act(sb.from('members').delete().eq('group_id',A.gsel).eq('user_id',id),'Member removed.');
+    else if(a==='msgrm')act(sb.from('messages').delete().eq('id',id),'Message deleted.');
+    else if(a==='grdel')act(sb.rpc('admin_delete_group',{gid:id}),'Group deleted.',function(){A.gsel=null});
+  }
+});
+init();
+</script>
+</body>
+</html>
