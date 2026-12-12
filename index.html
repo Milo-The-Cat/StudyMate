@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StudyMate</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.12.2"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);var y=K.getItem('studyTracker.sty');if(y&&/^([1-9]|1[0-2])$/.test(y)){d.setAttribute('data-sty',y);d.setAttribute('data-theme',(y==='3'||y==='10')?'dark':'light');var m=K.getItem('studyTracker.m7');if(y==='7'&&m&&/^[a-z]+$/.test(m)&&m!=='loud')d.setAttribute('data-m7',m)}d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
+<!-- RELEASE NOTE: change the app-version value below on every release, it is what makes the in-app Update banner appear --><meta name="app-version" content="2026.12.13.1"><meta name="theme-color" content="#141415"><style>html.pre body>*:not(.gate){visibility:hidden}</style><script>(function(){try{var d=document.documentElement,K=window.localStorage,t=K.getItem('studyTracker.theme'),p=K.getItem('studyTracker.pal');d.setAttribute('data-theme',t==='light'?'light':'dark');if(p===null&&K.getItem('studyTracker.v1')===null)p='graphite';if(p&&p!=='none')d.setAttribute('data-pal',p);var y=K.getItem('studyTracker.sty');if(y&&/^([1-9]|1[0-2])$/.test(y)){d.setAttribute('data-sty',y);d.setAttribute('data-theme',(y==='3'||y==='10')?'dark':'light');var m=K.getItem('studyTracker.m7');if(y==='7'&&m&&/^[a-z]+$/.test(m)&&m!=='loud')d.setAttribute('data-m7',m)}d.classList.add('pre');setTimeout(function(){d.classList.remove('pre')},4000)}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="StudyMate">
@@ -996,6 +996,11 @@ html.gated body{overflow:hidden}
 .nnums{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}.nnums b{color:var(--fg);font-size:.95rem}
 .nppl{list-style:none;margin:6px 0 0;padding:0;font-size:.78rem}.nppl li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}.nppl span{color:var(--muted)}
 #ntc-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:8900;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--surface);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.35)}
+#bn-o{position:fixed;inset:0;z-index:9100;background:rgba(0,0,0,.62);display:flex;align-items:center;justify-content:center;padding:max(18px,env(safe-area-inset-top,0px)) 18px max(18px,env(safe-area-inset-bottom,0px));animation:bnfade .2s ease}@keyframes bnfade{from{opacity:0}to{opacity:1}}
+#bn-o .bn-c{position:relative;width:min(380px,100%);max-height:100%;overflow:auto;background:#1f1f22;color:#f1ede7;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#bn-o .bn-c img{display:block;width:100%;max-height:52vh;object-fit:cover}#bn-o .bn-b{padding:13px 16px 16px}#bn-o .bn-b b{display:block;font-size:1rem}#bn-o .bn-b p{margin:5px 0 0;color:#b8b2a8;font-size:.85rem;line-height:1.45;white-space:pre-line}
+#bn-o .bn-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.15rem;line-height:1;cursor:pointer;z-index:1}
+#bn-o .bn-t{height:3px;background:rgba(255,255,255,.15)}#bn-o .bn-t i{display:block;height:100%;background:#e8b04a;transform-origin:left}
 #upd-b~#ntc-b{top:calc(env(safe-area-inset-top,0px) + 92px)}
 #ntc-b .ut{flex:1 1 12rem;min-width:0;font-size:.88rem;line-height:1.4}#ntc-b .ut b{display:block}#ntc-b .ut span{color:var(--muted);font-size:.84rem;overflow-wrap:anywhere}#ntc-b .btn{height:36px;padding:0 16px}
 #sus-ov .in{width:100%;margin:0 0 6px;resize:vertical}.sus-n{min-height:1.2em;font-size:.82rem;color:var(--muted);margin:0 0 10px!important}.sus-n.err{color:var(--bad,#e5603f)}.sus-b{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -3516,7 +3521,7 @@ function cmSetUser(u){
 }
 
 /* ---- Admin controls on the user side: suspension, mute, notices ---- */
-var US={ntc:[],at:0};
+var US={ntc:[],at:0,bn:null,bnShown:{}};
 function usSeen(){try{return JSON.parse(localStorage.getItem('studyTracker.ntc')||'[]')}catch(e){return []}}
 function usSeenAdd(id){var a=usSeen();if(a.indexOf(id)<0)a.push(id);try{localStorage.setItem('studyTracker.ntc',JSON.stringify(a.slice(-60)))}catch(e){}}
 function usSuspendedUi(on){
@@ -3550,6 +3555,42 @@ function usDev(){
   var de=document.documentElement;
   return {d:d,b:b,i:inst,v:APP_V,s:de.getAttribute('data-sty')||'',m:de.getAttribute('data-theme')==='light'?'light':'dark',l:S.lang==='bn'?'bn':'en'};
 }
+function bnLs(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
+function bnSs(k){try{return JSON.parse(sessionStorage.getItem(k)||'[]')||[]}catch(e){return []}}
+function bnDue(b){
+  if(US.bnShown[b.id])return false;
+  var f=b.freq||'session',id=b.id,day=new Date().toISOString().slice(0,10);
+  if(f==='open')return true;
+  if(f==='session')return bnSs('studyTracker.bnS').indexOf(id)<0;
+  if(f==='day')return (bnLs('studyTracker.bnD',{})[id])!==day;
+  if(f==='once')return bnLs('studyTracker.bnO',[]).indexOf(id)<0;
+  return true;
+}
+function bnNote(b){
+  US.bnShown[b.id]=1;var f=b.freq||'session',day=new Date().toISOString().slice(0,10);
+  try{
+    if(f==='session'){var a=bnSs('studyTracker.bnS');a.push(b.id);sessionStorage.setItem('studyTracker.bnS',JSON.stringify(a.slice(-30)))}
+    else if(f==='day'){var m=bnLs('studyTracker.bnD',{});m[b.id]=day;localStorage.setItem('studyTracker.bnD',JSON.stringify(m))}
+    else if(f==='once'){var o=bnLs('studyTracker.bnO',[]);o.push(b.id);localStorage.setItem('studyTracker.bnO',JSON.stringify(o.slice(-60)))}
+  }catch(e){}
+  try{if(cmSb&&CM.user)Promise.resolve(cmSb.rpc('banner_seen',{bid:b.id})).catch(function(){})}catch(e){}
+}
+function bnClose(){var o=document.getElementById('bn-o');if(o)o.remove();clearTimeout(US.bnT);document.removeEventListener('keydown',bnKey)}
+function bnKey(e){if(e.key==='Escape')bnClose()}
+function bnShow(){
+  if(document.getElementById('bn-o')||!CM.user)return;
+  var list=US.bn||[],b=null,i;
+  for(i=0;i<list.length;i++){if(bnDue(list[i])){b=list[i];break}}
+  if(!b)return;
+  bnNote(b);
+  var o=document.createElement('div');o.id='bn-o';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+  var sec=+b.auto_sec||0;
+  o.innerHTML='<div class="bn-c"><button class="bn-x" type="button" aria-label="Close">×</button>'+(b.img?'<img alt="" src="'+SB_URL+'/storage/v1/object/public/banners/'+encodeURI(b.img)+'">':'')+
+   ((b.title||b.body)?'<div class="bn-b">'+(b.title?'<b>'+esc(b.title)+'</b>':'')+(b.body?'<p>'+esc(b.body)+'</p>':'')+'</div>':'')+(sec?'<div class="bn-t"><i></i></div>':'')+'</div>';
+  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.bn-x'))bnClose()});
+  document.body.appendChild(o);document.addEventListener('keydown',bnKey);
+  if(sec){var bar=o.querySelector('.bn-t i');void bar.offsetWidth;bar.style.transition='transform '+sec+'s linear';bar.style.transform='scaleX(0)';US.bnT=setTimeout(bnClose,sec*1000)}
+}
 function usCheck(){
   if(!cmSb||!CM.user)return;
   US.at=Date.now();
@@ -3559,7 +3600,8 @@ function usCheck(){
   Promise.all([
     Promise.resolve(cmRun(cmSb.from('user_status').select('suspended,muted').eq('user_id',uid).maybeSingle())).catch(function(){return null}),
     Promise.resolve(cmRun(cmSb.from('notices').select('id,body,user_id').or('user_id.is.null,user_id.eq.'+uid).order('id',{ascending:false}).limit(5))).catch(function(){return null}),
-    Promise.resolve(cmRun(cmSb.rpc('my_notice_acks'))).catch(function(){return null})
+    Promise.resolve(cmRun(cmSb.rpc('my_notice_acks'))).catch(function(){return null}),
+    Promise.resolve(cmRun(cmSb.from('banners').select('id,title,body,img,freq,auto_sec').eq('status','live').order('id',{ascending:false}).limit(8))).catch(function(){return null})
   ]).then(function(a){
     if(a[2])a[2].forEach(function(r){usSeenAdd(r.notice_id)});
     if(!CM.user||CM.user.id!==uid)return;
@@ -3568,6 +3610,7 @@ function usCheck(){
     usSuspendedUi(!!st.suspended);
     if(was!==CM.muted&&cur==='community')try{cmPaint()}catch(e){}
     if(a[1]){US.ntc=a[1].filter(function(n){return n.user_id==null||n.user_id===uid});usBanner()}
+    if(a[3]){US.bn=a[3];if(!st.suspended)bnShow()}
   });
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-US.at>30000)usCheck()});

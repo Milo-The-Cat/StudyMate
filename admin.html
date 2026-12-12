@@ -54,7 +54,7 @@ tr:last-child td{border:0}
 .pb{height:6px;width:80px;border-radius:9px;background:var(--chip);display:inline-block;vertical-align:middle;margin-right:6px;overflow:hidden}.pb i{display:block;height:100%;background:var(--acc)}
 .msg{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--card)}.msg .h{display:flex;justify-content:space-between;gap:8px;font-weight:700;flex-wrap:wrap}.msg p{margin:6px 0;white-space:pre-wrap;word-break:break-word}
 .note{padding:9px 12px;border-radius:10px;font-size:.82rem;margin:0 0 12px;background:var(--soft)}.note.err{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}
-.f{display:grid;gap:10px}.f label{font-size:.72rem;color:var(--mut);font-weight:700;display:block;margin-bottom:3px}.f input,.f select,.f textarea{width:100%}
+.f{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.f>div{min-width:0}.f input[type=file]{width:100%;max-width:100%}.f label{font-size:.72rem;color:var(--mut);font-weight:700;display:block;margin-bottom:3px}.f input,.f select,.f textarea{width:100%}
 .mg{border:2px solid var(--acc);border-radius:14px;padding:16px;background:var(--card);margin-bottom:14px}
 .mg h2{margin:0;font-size:1.1rem}.mg .stl{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0}.mg .stl div{background:var(--bg);border-radius:10px;padding:8px 10px}.mg .stl b{display:block;font-size:1.05rem}.mg .stl span{font-size:.68rem;color:var(--mut)}
 .mg h4{margin:14px 0 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
@@ -68,7 +68,8 @@ tr:last-child td{border:0}
 .ppl{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem}.ppl li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.ppl span{color:var(--mut)}
 .emp{color:var(--mut);padding:18px;text-align:center}
 code{background:var(--chip);padding:1px 6px;border-radius:6px}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.brand,.sp{display:none}.me{white-space:nowrap;padding:0 10px;align-self:center;font-size:.72rem;margin:0}.nv{white-space:nowrap}main{padding:16px 14px 60px}.g4{grid-template-columns:1fr 1fr}.g2,.g3,.g22{grid-template-columns:1fr}}
+.bnp{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:12px}.up{border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mut);font-size:.82rem}.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.bnr{display:grid;grid-template-columns:64px 1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px;margin-top:8px}.bnth{width:64px;height:44px;border-radius:8px;background:var(--chip);overflow:hidden;display:grid;place-items:center}.bnth img{width:100%;height:100%;object-fit:cover}.bna{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.brand,.sp{display:none}.me{white-space:nowrap;padding:0 10px;align-self:center;font-size:.72rem;margin:0}.nv{white-space:nowrap}main{padding:16px 14px 60px}.r2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g2,.g3,.g22{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -78,7 +79,7 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px}
 var SB_URL='https://oimeinixlxhcrsjhzhed.supabase.co';
 var SB_KEY='sb_publishable_9A8ZW681g4q_gcyA5-rKjw_QRIJLMWv';
 var sb=null;
-var NAV=[['ov','▦','Overview'],['us','☺','Users'],['lv','●','Live activity'],['ib','✉','Inbox'],['an','📣','Announcements'],['ua','⌁','Usage'],['gr','◎','Groups & chats'],['st','⚙','Settings']];
+var NAV=[['ov','▦','Overview'],['us','☺','Users'],['lv','●','Live activity'],['ib','✉','Inbox'],['an','📣','Announcements'],['bn','🖼','Banners'],['ua','⌁','Usage'],['gr','◎','Groups & chats'],['st','⚙','Settings']];
 var A={view:'ov',ready:false,authed:false,role:null,owner:false,loading:false,q:'',f:'all',mg:null,tx:{},arm:null,msg:'',err:false,uTab:'dev',ctf:'open',gsel:null,vw:null,nopen:{},lerr:'',rp:null,
   na:{open:false,name:'',email:'',pw:'',res:null,err:'',busy:false},D:null};
 var root=document.getElementById('root');
@@ -90,6 +91,19 @@ function fmt(sec){sec=Math.max(0,Math.round(+sec||0));var h=Math.floor(sec/3600)
 function ago(iso){if(!iso)return '–';var m=Math.floor((Date.now()-new Date(iso))/6e4);if(m<1)return 'just now';if(m<60)return m+' min ago';var h=Math.floor(m/60);if(h<24)return h+(h===1?' hour':' hours')+' ago';var d=Math.floor(h/24);return d===1?'yesterday':d+' days ago'}
 function dt(iso){if(!iso)return '–';return new Date(iso).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})}
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function bnUrl(p){return SB_URL+'/storage/v1/object/public/banners/'+encodeURI(p)}
+function bnShrink(file){return new Promise(function(res,rej){var im=new Image(),u=URL.createObjectURL(file);im.onload=function(){URL.revokeObjectURL(u);var w=im.width,h=im.height,m=1280,k=Math.min(1,m/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);var tryQ=function(w,h,q){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);c.toBlob(function(b){if(!b){rej(new Error('Could not read this picture.'));return}if(b.size>950000&&q>0.5){tryQ(w,h,q-0.12)}else if(b.size>950000){tryQ(Math.round(w*0.8),Math.round(h*0.8),0.8)}else res({blob:b,url:c.toDataURL('image/jpeg',q)})},'image/jpeg',q)};tryQ(w,h,0.86)};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('This file is not a picture.'))};im.src=u})}
+function bnSave(live){
+  if(A.bnBusy)return;var t=A.tx,title=(t.bnt||'').trim(),body=(t.bnd||'').trim();
+  if(!title&&!A.bnBlob){A.msg='Add a picture or a title first.';A.err=true;render();return}
+  var s=t.bns?new Date(t.bns):null,e=t.bne?new Date(t.bne):null;
+  if(e&&s&&e<=s){A.msg='End must be after start.';A.err=true;render();return}
+  A.bnBusy=true;A.msg='';render();
+  var up=A.bnBlob?(function(){var p=Date.now().toString(36)+Math.random().toString(36).slice(2,7)+'.jpg';return sb.storage.from('banners').upload(p,A.bnBlob,{contentType:'image/jpeg'}).then(function(r){if(r.error)throw r.error;return p})})():Promise.resolve(null);
+  up.then(function(path){return run(sb.from('banners').insert({title:title,body:body,img:path,freq:t.bnfreq||'session',auto_sec:+(t.bnauto||10),starts_at:s?s.toISOString():null,ends_at:e?e.toISOString():null,status:live?'live':'draft'}))}).then(function(){
+    A.bnBusy=false;A.bnBlob=null;A.bnPrev=null;['bnt','bnd','bns','bne','bnfile'].forEach(function(k){delete A.tx[k]});A.msg=live?'Banner published.':'Draft saved.';A.err=false;A.loading=false;load(true)
+  }).catch(function(x){A.bnBusy=false;A.msg=(x&&x.message)||'Could not save the banner.';A.err=true;render()});
+}
 function nm(id){return (A.D&&A.D.prof[id])||'Student'}
 function seen(u){var D=A.D,st=D.stats[u.id]||{},ac=D.act[u.id]||{},t=Math.max(st.updated_at?+new Date(st.updated_at):0,u.last_sign_in_at?+new Date(u.last_sign_in_at):0,ac.last_open?+new Date(ac.last_open):0);return t?new Date(t).toISOString():null}
 function dev(id){var l=A.D.dv[id];return l&&l[0]}
@@ -135,9 +149,12 @@ function load(quiet){
     soft(sb.from('notices').select('id,user_id,body,expires_at,created_at').gt('expires_at',new Date().toISOString()).order('id',{ascending:false}).limit(150),[]),
     soft(sb.rpc('admin_activity')),
     soft(sb.rpc('admin_notice_reads')),
-    soft(sb.rpc('admin_devices'))
+    soft(sb.rpc('admin_devices')),
+    soft(sb.from('banners').select('*').order('id',{ascending:false}),[]),
+    soft(sb.rpc('admin_banner_stats'),[])
   ]).then(function(a){
-    var D={users:a[0]||[],prof:{},stats:{},groups:a[3]||[],mem:a[4]||[],msgs:a[5]||[],adm:{},code:a[7],meta:{},ct:a[9]||[],ntc:a[10]||[],act:{},nr:{},dv:{}};
+    var D={users:a[0]||[],prof:{},stats:{},groups:a[3]||[],mem:a[4]||[],msgs:a[5]||[],adm:{},code:a[7],meta:{},ct:a[9]||[],ntc:a[10]||[],act:{},nr:{},dv:{},bn:a[14]||[],bs:{}};
+    (a[15]||[]).forEach(function(r){D.bs[r.banner_id]=r});
     (a[1]||[]).forEach(function(p){D.prof[p.id]=p.name});
     (a[2]||[]).forEach(function(r){D.stats[r.user_id]=r});
     (a[6]||[]).forEach(function(r){D.adm[r.user_id]=r.role||'admin'});
@@ -255,6 +272,27 @@ an:function(){
     h+='<div class="msg"><div class="h"><span>To '+esc(nm(n.user_id))+'</span><span class="st '+s[1]+'">'+esc(s[0])+'</span></div><p>'+esc(n.body)+'</p><div class="sub">sent '+ago(n.created_at)+' · expires '+dt(n.expires_at)+'</div></div>'});
   return h;
 },
+bn:function(){
+  var D=A.D,t=A.tx,FQ={session:'Once per session',open:'Every time the app opens',day:'Once a day',once:'Once per user'};
+  var h=head('Banners','Picture pop-ups shown when students open the app')+noteBar();
+  var pv=A.bnPrev?'<img class="bnp" alt="" src="'+A.bnPrev+'">':'<div class="up">📷 Choose a picture · JPEG / PNG / WebP · shrunk to under 1 MB</div>';
+  h+='<div class="grid g22"><div class="c f"><h3>New banner</h3>'+
+  '<div><label>Picture</label>'+pv+'<input type="file" id="bnf" data-k="bnfile" accept="image/jpeg,image/png,image/webp" style="margin-top:8px"></div>'+
+  '<div><label>Title</label><input type="text" id="bnt" data-k="bnt" maxlength="80" value="'+esc(t.bnt||'')+'" placeholder="e.g. New update is here"></div>'+
+  '<div><label>Short text (optional)</label><textarea id="bnd" data-k="bnd" rows="2" maxlength="200" placeholder="One or two lines">'+esc(t.bnd||'')+'</textarea></div>'+
+  '<div class="r2"><div><label>How often</label><select data-k="bnfreq">'+Object.keys(FQ).map(function(k){return '<option value="'+k+'"'+((t.bnfreq||'session')===k?' selected':'')+'>'+FQ[k]+'</option>'}).join('')+'</select></div>'+
+  '<div><label>Closes by itself</label><select data-k="bnauto">'+[['5','5 seconds'],['10','10 seconds'],['15','15 seconds'],['0','Never']].map(function(o){return '<option value="'+o[0]+'"'+((t.bnauto||'10')===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></div></div>'+
+  '<div class="r2"><div><label>Start (optional)</label><input type="datetime-local" data-k="bns" value="'+esc(t.bns||'')+'"></div><div><label>End (optional)</label><input type="datetime-local" data-k="bne" value="'+esc(t.bne||'')+'"></div></div>'+
+  '<div><button class="btn p" data-act="bnpub"'+(A.bnBusy?' disabled':'')+'>'+(A.bnBusy?'Uploading…':'Publish')+'</button> <button class="btn" data-act="bndraft"'+(A.bnBusy?' disabled':'')+'>Save draft</button></div></div>';
+  h+='<div class="c"><h3>Campaigns</h3>';
+  if(!D.bn.length)h+='<div class="emp">No banners yet.</div>';
+  D.bn.forEach(function(b){
+    var now=Date.now(),st=b.status!=='live'?['Draft','o']:(b.starts_at&&new Date(b.starts_at)>now)?['Scheduled','w']:(b.ends_at&&new Date(b.ends_at)<=now)?['Ended','o']:['Live','a'];
+    var s2=D.bs[b.id]||{users:0,views:0};
+    h+='<div class="bnr"><div class="bnth">'+(b.img?'<img alt="" loading="lazy" src="'+bnUrl(b.img)+'">':'<span>🖼</span>')+'</div><div style="min-width:0"><b>'+esc(b.title||'(no title)')+'</b><div class="sub">'+FQ[b.freq]+(b.starts_at?' · from '+dt(b.starts_at):'')+(b.ends_at?' · until '+dt(b.ends_at):'')+'</div><div class="sub">'+s2.users+' students · '+s2.views+' views</div></div><span class="st '+st[1]+'">'+st[0]+'</span>'+
+    '<div class="bna"><button class="btn" data-act="bntog" data-id="'+b.id+'">'+(b.status==='live'?'Pause':'Go live')+'</button><button class="btn d'+(A.arm==='bndel:'+b.id?' arm':'')+'" data-act="bndel" data-id="'+b.id+'">'+(A.arm==='bndel:'+b.id?'Tap again to confirm':'Delete')+'</button></div></div>'});
+  return h+'</div></div>';
+},
 ua:function(){
   var D=A.D,t=A.uTab,cnt={},n=0,inst=0;
   D.users.forEach(function(u){var r=dev(u.id);if(!r)return;n++;var k=t==='dev'?r.dev:t==='theme'?styName(r.sty):t==='mode'?(r.mode==='light'?'Light':'Dark'):lang(r.lang);cnt[k]=(cnt[k]||0)+1;if((D.dv[u.id]||[]).some(function(x){return x.inst}))inst++});
@@ -365,7 +403,9 @@ document.addEventListener('input',function(e){var el=e.target,k=el.dataset&&el.d
   if(k==='q'){A.q=el.value;render();return}
   if(k.indexOf('na.')===0){A.na[k.slice(3)]=el.value;return}
   A.tx[k]=el.value});
-document.addEventListener('change',function(e){var el=e.target;if(el.dataset&&el.dataset.k==='andays')A.tx.andays=el.value});
+document.addEventListener('change',function(e){var el=e.target,k=el.dataset&&el.dataset.k;if(!k)return;
+  if(k==='bnfile'){var f=el.files&&el.files[0];if(!f)return;A.msg='';bnShrink(f).then(function(r){A.bnBlob=r.blob;A.bnPrev=r.url;render()}).catch(function(x){A.bnBlob=null;A.bnPrev=null;A.msg=(x&&x.message)||'Could not use this picture.';A.err=true;render()});return}
+  if(k==='andays'||el.tagName==='SELECT')A.tx[k]=el.value});
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,id=el.dataset.id,D=A.D;
   switch(a){
@@ -386,6 +426,9 @@ document.addEventListener('click',function(e){
   case 'msend':var t=(A.tx.msgt||'').trim();if(!t){A.msg='Write a message first.';A.err=true;render();break}act(sb.rpc('admin_send_notice',{uid:id,msg:t,days:7}),'Message sent. They will see it next time they open the app.',function(){A.tx.msgt=''});break;
   case 'notesave':var nt=A.tx.note!=null?A.tx.note:((D.meta[id]||{}).note||'');act(sb.rpc('admin_set_note',{uid:id,n:nt}),'Note saved.',function(){A.tx.note=null});break;
   case 'backup':run(sb.rpc('admin_user_data',{uid:id})).then(function(r){if(!r){A.msg='This user has no synced data yet.';A.err=true;render();return}var b=new Blob([JSON.stringify(r,null,2)],{type:'application/json'}),l=document.createElement('a'),slug=nm(id).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'user';l.href=URL.createObjectURL(b);l.download='studymate-'+slug+'-'+dkey(new Date())+'.json';document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},500);A.msg='Backup downloaded.';A.err=false;render()}).catch(function(x){A.msg=(x&&x.message)||'Failed.';A.err=true;render()});break;
+  case 'bnpub':bnSave(true);break;
+  case 'bndraft':bnSave(false);break;
+  case 'bntog':var bb=D.bn.filter(function(x){return String(x.id)===String(id)})[0];if(bb)act(sb.from('banners').update({status:bb.status==='live'?'draft':'live'}).eq('id',id),bb.status==='live'?'Banner paused.':'Banner is live.');break;
   case 'ctf':A.ctf=el.dataset.f;render();break;
   case 'ctrep':var cid=+id,rv=(A.tx['r'+cid]||'').trim();if(!rv){A.msg='Write a reply first.';A.err=true;render();break}act(sb.rpc('admin_contact_reply',{cid:cid,msg:rv}),'Reply sent.',function(){delete A.tx['r'+cid]});break;
   case 'ctres':act(sb.rpc('admin_contact_resolve',{cid:+id,val:el.dataset.v==='1'}),el.dataset.v==='1'?'Marked resolved.':'Reopened.');break;
@@ -401,7 +444,7 @@ document.addEventListener('click',function(e){
   default:
     /* arm-to-confirm actions */
     var key=a+':'+(a==='grm'?el.dataset.g:id);
-    if(['signout','susp','role','reset','rmuser','grm','ndel','memrm','msgrm','grdel'].indexOf(a)<0)break;
+    if(['signout','susp','role','reset','rmuser','grm','ndel','memrm','msgrm','grdel','bndel'].indexOf(a)<0)break;
     if(!armed(key))break;
     if(a==='signout')act(sb.rpc('admin_sign_out_user',{uid:id}),'Signed out on all devices.');
     else if(a==='susp')act(sb.rpc('admin_set_status',{uid:id,flag:'suspended',val:true}),'Account suspended. The user is signed out.');
@@ -412,6 +455,7 @@ document.addEventListener('click',function(e){
     else if(a==='ndel')act(sb.from('notices').delete().eq('id',id),'Announcement removed.');
     else if(a==='memrm')act(sb.from('members').delete().eq('group_id',A.gsel).eq('user_id',id),'Member removed.');
     else if(a==='msgrm')act(sb.from('messages').delete().eq('id',id),'Message deleted.');
+    else if(a==='bndel'){var bd=D.bn.filter(function(x){return String(x.id)===String(id)})[0];if(bd&&bd.img)try{sb.storage.from('banners').remove([bd.img])}catch(x){}act(sb.from('banners').delete().eq('id',id),'Banner deleted.')}
     else if(a==='grdel')act(sb.rpc('admin_delete_group',{gid:id}),'Group deleted.',function(){A.gsel=null});
   }
 });
