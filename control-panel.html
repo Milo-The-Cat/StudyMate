@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="2026.12.13.2">
+<meta name="app-version" content="2026.12.13.3">
 <meta name="theme-color" content="#0f1115">
 <title>StudyMate Control Panel</title>
 <link rel="icon" type="image/png" href="admin-icon-192.png">
@@ -74,6 +74,18 @@ tr:last-child td{border:0}
 .ppl{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem}.ppl li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.ppl span{color:var(--mut)}
 .emp{color:var(--mut);padding:18px;text-align:center}
 code{background:var(--chip);padding:1px 6px;border-radius:6px}
+.bt-t{display:inline}.ucard,.who,.back,.seg{display:none}
+@media(max-width:900px){.bt-t{display:none}.top{flex-wrap:nowrap;gap:8px}.top h1{font-size:1.2rem}.top .sub{font-size:.76rem}.top>div:last-child{display:flex;gap:6px;flex:none}.top .btn{width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:1rem}
+.msearch{width:100%;margin:6px 0 8px;border-radius:12px}.mchips{display:flex;gap:6px;overflow:auto;margin:0 0 12px;padding-bottom:2px}.mchips button{flex:none;white-space:nowrap}
+.ucard{display:flex;width:100%;gap:11px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;margin-bottom:8px;cursor:pointer;color:var(--fg)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:800;flex:none}
+.ucard .ui{flex:1;min-width:0;display:block}.ucard b{display:block;font-size:.9rem}.ucard small{display:block;color:var(--mut);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ucard .pb{display:block;width:100%;margin-top:7px}
+.back{display:block;color:var(--acc);font-weight:800;font-size:.9rem;background:none;border:0;padding:4px 0 10px;cursor:pointer}
+.mg .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}.mg .who .av{width:50px;height:50px;font-size:1.25rem}.mg .who h2{margin:0}
+.mg .stl{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mg{border:0;background:none;padding:0}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}.acc>button{width:100%;display:flex;align-items:center;gap:8px;padding:13px;text-align:left;font-weight:800;font-size:.88rem;background:none;border:0;cursor:pointer;color:var(--fg)}.acc>button em{margin-left:auto;color:var(--mut);font-style:normal;transition:transform .2s}.acc.on>button em{transform:rotate(90deg)}.acc .bd{display:none;padding:0 13px 10px}.acc.on .bd{display:block}.acc.dz{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.acc.dz>button{color:var(--bad)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:0 0 12px}.seg button{flex:1;padding:8px;border-radius:9px;border:0;background:none;font-weight:700;font-size:.82rem;color:var(--mut);cursor:pointer}.seg button.on{background:var(--acc);color:var(--accfg)}}
 #upd-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--card);border:1px solid var(--acc);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.35)}#upd-b .ut{flex:1 1 12rem;min-width:0;font-size:.88rem;line-height:1.4}#upd-b .ut b{display:block}#upd-b .ut span{color:var(--mut);font-size:.76rem}#upd-b .btn{height:36px;padding:0 16px}#upd-b .ul{border:0;background:transparent;color:var(--mut);cursor:pointer;padding:8px;font-size:.82rem}
 .mnav,.msheet{display:none}.bnp{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:12px}.up{border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mut);font-size:.82rem}.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.bnr{display:grid;grid-template-columns:64px 1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px;margin-top:8px}.bnth{width:64px;height:44px;border-radius:8px;background:var(--chip);overflow:hidden;display:grid;place-items:center}.bnth img{width:100%;height:100%;object-fit:cover}.bna{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}main{padding:16px 14px calc(92px + env(safe-area-inset-bottom,0px))}.mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px))}.mnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;color:var(--mut);background:none;border:0;padding:5px 0;position:relative;cursor:pointer;font-weight:600}.mnav button span{font-size:1.2rem;line-height:1}.mnav button.on{color:var(--acc);font-weight:800}.mnav em{position:absolute;top:0;left:54%;background:var(--bad);color:#fff;font-style:normal;font-size:.58rem;border-radius:99px;padding:1px 5px}.msheet.on{display:flex;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);align-items:flex-end}.msp{width:100%;background:var(--card);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px))}.msp h3{margin:0 0 10px;font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mgrid button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 4px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:.72rem;text-align:center;cursor:pointer;color:var(--fg);font-weight:600}.mgrid button span{font-size:1.25rem}.mgrid button.on{border-color:var(--acc);color:var(--acc)}.mme{margin-top:14px;text-align:center;color:var(--mut);font-size:.75rem}.mout{display:block;text-align:center;color:var(--acc);font-weight:800;margin-top:4px;padding:8px;cursor:pointer}.r2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g2,.g3,.g22{grid-template-columns:1fr}}
@@ -87,7 +99,7 @@ var SB_URL='https://oimeinixlxhcrsjhzhed.supabase.co';
 var SB_KEY='sb_publishable_9A8ZW681g4q_gcyA5-rKjw_QRIJLMWv';
 var sb=null;
 var NAV=[['ov','▦','Overview'],['us','☺','Users'],['lv','●','Live activity'],['ib','✉','Inbox'],['an','📣','Announcements'],['bn','🖼','Banners'],['ua','⌁','Usage'],['gr','◎','Groups & chats'],['st','⚙','Settings']];
-var A={view:'ov',ready:false,authed:false,role:null,owner:false,loading:false,q:'',f:'all',mg:null,tx:{},arm:null,msg:'',err:false,uTab:'dev',ctf:'open',gsel:null,vw:null,nopen:{},lerr:'',rp:null,
+var A={acc:{'Account':true},mob:false,view:'ov',ready:false,authed:false,role:null,owner:false,loading:false,q:'',f:'all',mg:null,tx:{},arm:null,msg:'',err:false,uTab:'dev',ctf:'open',gsel:null,vw:null,nopen:{},lerr:'',rp:null,
   na:{open:false,name:'',email:'',pw:'',res:null,err:'',busy:false},D:null};
 var root=document.getElementById('root');
 function $(s){return document.querySelector(s)}
@@ -118,6 +130,8 @@ function styName(k){var N={'':'Current','1':'Heritage','2':'Pebble','3':'Frost',
 function lang(l){return l==='bn'?'বাংলা':'English'}
 
 /* ---------- sign in / load ---------- */
+var MQ=window.matchMedia?window.matchMedia('(max-width:900px)'):null;A.mob=!!(MQ&&MQ.matches);
+if(MQ&&MQ.addEventListener)MQ.addEventListener('change',function(e){A.mob=e.matches;render()});
 function init(){
   if(!window.supabase){root.innerHTML='<div class="emp" style="padding:60px">Could not load. Check your internet and reload.</div>';return}
   sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'studymate-admin-auth'}});
@@ -194,10 +208,11 @@ function loginHtml(){
   (A.lerr?'<div class="note'+(/denied|Invalid|Could|Enter/i.test(A.lerr)?' err':'')+'" style="margin-top:12px">'+esc(A.lerr)+'</div>':'')+
   '<form data-form="login"><input id="li-e" type="email" autocomplete="username" placeholder="Email" required><input id="li-p" type="password" autocomplete="current-password" placeholder="Password" required><button class="btn p" type="submit">Sign in</button></form></div></div>';
 }
+function newsSeg(){if(!A.mob)return '';return '<div class="seg"><button class="'+(A.view==='an'?'on':'')+'" data-act="nav" data-v="an">Message</button><button class="'+(A.view==='bn'?'on':'')+'" data-act="nav" data-v="bn">Picture banner</button></div>'}
 function mobNav(unread){
-  var T=['ov','us','ib','an'],M=['lv','bn','ua','gr','st'],byk={};NAV.forEach(function(n){byk[n[0]]=n});
+  var T=['ov','us','ib','an'],M=['lv','ua','gr','st'],byk={};NAV.forEach(function(n){byk[n[0]]=n});
   var moreOn=M.indexOf(A.view)>=0||A.more;
-  var bar='<div class="mnav" role="navigation">'+T.map(function(k){var n=byk[k];return '<button class="'+(A.view===k&&!A.more?'on':'')+'" data-act="nav" data-v="'+k+'"><span>'+n[1]+'</span>'+(k==='an'?'News':n[2])+(k==='ib'&&unread?'<em>'+unread+'</em>':'')+'</button>'}).join('')+
+  var bar='<div class="mnav" role="navigation">'+T.map(function(k){var n=byk[k];return '<button class="'+((A.view===k||(k==='an'&&A.view==='bn'))&&!A.more?'on':'')+'" data-act="nav" data-v="'+k+'"><span>'+n[1]+'</span>'+(k==='an'?'News':n[2])+(k==='ib'&&unread?'<em>'+unread+'</em>':'')+'</button>'}).join('')+
    '<button class="'+(moreOn?'on':'')+'" data-act="more"><span>•••</span>More</button></div>';
   var sheet='<div class="msheet'+(A.more?' on':'')+'" data-act="moreclose"><div class="msp"><h3>More</h3><div class="mgrid">'+M.map(function(k){var n=byk[k];return '<button class="'+(A.view===k?'on':'')+'" data-act="nav" data-v="'+k+'"><span>'+n[1]+'</span>'+n[2]+'</button>'}).join('')+'</div><div class="mme">'+(A.owner?'Owner':'Admin')+' · v'+esc(APP_V)+'</div><a class="mout" data-act="adminout">Sign out</a></div></div>';
   return bar+sheet;
@@ -208,7 +223,7 @@ function shell(inner){
   NAV.map(function(n){return '<button class="nv'+(n[0]===A.view?' on':'')+'" data-act="nav" data-v="'+n[0]+'"><span>'+n[1]+'</span>'+n[2]+(n[0]==='ib'&&unread?'<em>'+unread+'</em>':'')+'</button>'}).join('')+
   '<div class="sp"></div><div class="me">'+(A.owner?'Owner':'Admin')+(A.loading?' · refreshing…':'')+'<br><a data-act="adminout">Sign out</a></div></nav><main>'+inner+'</main>'+mobNav(unread)+'</div>';
 }
-function head(t,s,extra){return '<div class="top"><div><h1>'+t+'</h1><div class="sub">'+(s||'')+'</div></div><div>'+(extra||'')+' <button class="btn" data-act="refresh">↻ Refresh</button></div></div>'}
+function head(t,s,extra){return '<div class="top"><div><h1>'+t+'</h1><div class="sub">'+(s||'')+'</div></div><div>'+(extra||'')+' <button class="btn" data-act="refresh" aria-label="Refresh">↻<span class="bt-t"> Refresh</span></button></div></div>'}
 function noteBar(){return A.msg?'<div class="note'+(A.err?' err':'')+'" role="status">'+esc(A.msg)+'</div>':''}
 function kp(l,v,s){return '<div class="c k"><small>'+l+'</small><b>'+v+'</b><span>'+(s||'')+'</span></div>'}
 function userStatus(u){var m=A.D.meta[u.id]||{};return m.suspended?['Suspended','s']:m.muted?['Muted','w']:['Active','a']}
@@ -242,7 +257,18 @@ us:function(){
     '<td><button class="btn" data-act="mg" data-id="'+esc(u.id)+'">Manage</button></td></tr>';
   });
   var chips=[['all','All'],['active','Normal'],['suspended','Suspended'],['muted','Muted']].map(function(c){return '<button class="'+(A.f===c[0]?'on':'')+'" data-act="filt" data-f="'+c[0]+'">'+c[1]+'</button>'}).join('');
-  return head('Users',D.users.length+' accounts','<button class="btn" data-act="csv">⬇ Export CSV</button>')+noteBar()+mgHtml()+
+  if(A.mob&&A.mg){var mh=mgHtml();if(mh)return noteBar()+'<button class="back" data-act="mgx">‹ Users</button>'+mh}
+  if(A.mob){
+    var cards='';
+    list.forEach(function(u){var m=D.meta[u.id]||{},stt=userStatus(u),st=D.stats[u.id]||{},role=D.adm[u.id];
+      if(A.f==='suspended'&&!m.suspended)return;if(A.f==='muted'&&!m.muted)return;if(A.f==='active'&&(m.suspended||m.muted))return;
+      if(q&&(nm(u.id)+' '+(u.email||'')).toLowerCase().indexOf(q)<0)return;
+      cards+='<button class="ucard" data-act="mg" data-id="'+esc(u.id)+'"><span class="av">'+esc((nm(u.id)||'?').charAt(0).toUpperCase())+'</span><span class="ui"><b>'+esc(nm(u.id))+(role?' <span class="tag a">'+(role==='owner'?'owner':'admin')+'</span>':'')+'</b><small>'+esc(u.email||'')+'</small><span class="pb"><i style="width:'+Math.min(100,+st.overall_pct||0)+'%"></i></span></span><span class="st '+stt[1]+'">'+stt[0]+'</span></button>'});
+    var mchips=[['all','All'],['active','Normal'],['suspended','Suspended'],['muted','Muted']].map(function(c){return '<button class="'+(A.f===c[0]?'on':'')+'" data-act="filt" data-f="'+c[0]+'">'+c[1]+'</button>'}).join('');
+    return head('Users',D.users.length+' accounts','<button class="btn" data-act="csv" aria-label="Export CSV">⬇</button>')+noteBar()+
+    '<input id="q" class="msearch" type="search" data-k="q" placeholder="Search name or email…" value="'+esc(A.q)+'"><div class="tabs mchips">'+mchips+'</div>'+(cards||'<div class="emp">No users match.</div>');
+  }
+  return head('Users',D.users.length+' accounts','<button class="btn" data-act="csv" aria-label="Export CSV">⬇<span class="bt-t"> Export CSV</span></button>')+noteBar()+mgHtml()+
   '<div class="tools"><input id="q" type="search" data-k="q" placeholder="Search name or email…" value="'+esc(A.q)+'" style="flex:1 1 220px"><div class="tabs" style="margin:0">'+chips+'</div></div>'+
   '<div class="tw"><table><thead><tr><th>Student</th><th>Status</th><th>Progress</th><th>Today</th><th>Streak</th><th>Last active</th><th>Device & look</th><th></th></tr></thead><tbody>'+(rows||'<tr><td colspan="8" class="emp">No users match.</td></tr>')+'</tbody></table></div>';
 },
@@ -268,7 +294,7 @@ ib:function(){
 },
 an:function(){
   var D=A.D,bc=D.ntc.filter(function(n){return n.user_id==null}),pv=D.ntc.filter(function(n){return n.user_id!=null});
-  var h=head('Announcements','Banner messages, with who has seen them')+noteBar();
+  var h=head(A.mob?'News':'Announcements',A.mob?'':'Banner messages, with who has seen them')+newsSeg()+noteBar();
   h+='<div class="grid g22"><div class="c f"><h3>New announcement to everyone</h3><div><label>Message (max 300 characters)</label><textarea id="an" data-k="an" rows="3" maxlength="300" placeholder="Write a short message">'+esc(A.tx.an||'')+'</textarea></div><div><label>Show for</label><select id="andays" data-k="andays"><option value="1"'+(A.tx.andays==='1'?' selected':'')+'>1 day</option><option value="3"'+(!A.tx.andays||A.tx.andays==='3'?' selected':'')+'>3 days</option><option value="7"'+(A.tx.andays==='7'?' selected':'')+'>7 days</option></select></div><div><button class="btn p" data-act="ansend">Send to all</button></div></div>';
   h+='<div class="c"><h3>Showing now</h3>';
   if(!bc.length)h+='<div class="emp">No announcements running.</div>';
@@ -289,7 +315,7 @@ an:function(){
 },
 bn:function(){
   var D=A.D,t=A.tx,FQ={session:'Once per session',open:'Every time the app opens',day:'Once a day',once:'Once per user'};
-  var h=head('Banners','Picture pop-ups shown when students open the app')+noteBar();
+  var h=head(A.mob?'News':'Banners',A.mob?'':'Picture pop-ups shown when students open the app')+newsSeg()+noteBar();
   var pv=A.bnPrev?'<img class="bnp" alt="" src="'+A.bnPrev+'">':'<div class="up">📷 Choose a picture · JPEG / PNG / WebP · shrunk to under 1 MB</div>';
   h+='<div class="grid g22"><div class="c f"><h3>New banner</h3>'+
   '<div><label>Picture</label>'+pv+'<input type="file" id="bnf" data-k="bnfile" accept="image/jpeg,image/png,image/webp" style="margin-top:8px"></div>'+
@@ -351,7 +377,7 @@ function mgHtml(){
   var m=D.meta[id]||{},st=D.stats[id]||{},me=false,role=D.adm[id],ownerT=role==='owner',today=dkey(new Date()),ac=D.act[id],dv=dev(id);
   function arm(label,a,x){var k=a+':'+(x||id),on=A.arm===k;return '<button class="btn d'+(on?' arm':'')+'" data-act="'+a+'" data-id="'+esc(id)+'"'+(x?' data-g="'+esc(x)+'"':'')+'>'+(on?'Tap again to confirm':label)+'</button>'}
   function row(t,d,c){return '<div class="ar"><div><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</div><div>'+(c||'')+'</div></div>'}
-  var h='<section class="mg" id="mg"><div class="top" style="margin:0"><div><h2>'+esc(nm(id))+(role?' <span class="tag a">'+(ownerT?'owner':'admin')+'</span>':'')+'</h2><div class="sub">'+esc(u.email||'')+'</div></div><button class="btn" data-act="mgx">Close</button></div>';
+  var h=A.mob?'<section class="mg" id="mg"><div class="who"><span class="av">'+esc((nm(id)||'?').charAt(0).toUpperCase())+'</span><div><h2>'+esc(nm(id))+(role?' <span class="tag a">'+(ownerT?'owner':'admin')+'</span>':'')+'</h2><div class="sub">'+esc(u.email||'')+'</div></div></div>':'<section class="mg" id="mg"><div class="top" style="margin:0"><div><h2>'+esc(nm(id))+(role?' <span class="tag a">'+(ownerT?'owner':'admin')+'</span>':'')+'</h2><div class="sub">'+esc(u.email||'')+'</div></div><button class="btn" data-act="mgx">Close</button></div>';
   h+='<div class="stl"><div><b>'+new Date(u.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</b><span>Joined</span></div><div><b>'+ago(seen(u))+'</b><span>Last active</span></div><div><b>'+(st.today_date===today?fmt(+st.today_sec||0):'0m')+'</b><span>Study today</span></div><div><b>'+(st.overall_pct!=null?(+st.overall_pct).toFixed(1)+'%':'–')+'</b><span>Progress</span></div><div><b>'+(+st.streak||0)+'</b><span>Streak</span></div></div>';
   if(ac)h+='<p class="sub">Last opened: '+esc(dt(ac.last_open))+' · Opens: today '+ac.opens_today+', this week '+ac.opens_week+', total '+ac.opens_total+'</p>';
   if(dv){h+='<div class="note"><b>'+esc(dv.dev)+' · '+esc(dv.br)+(dv.inst?' · installed app':' · in browser')+'</b><br>Style: '+esc(styName(dv.sty))+' · '+(dv.mode==='light'?'Light':'Dark')+' · '+lang(dv.lang)+'<br>App version: '+esc(dv.ver||'?')+(D.dv[id].length>1?'<br>Also used: '+D.dv[id].slice(1).map(function(x){return esc(x.dev+' · '+x.br)+' ('+ago(x.last_seen)+')'}).join(', '):'')+'</div>'}
@@ -377,9 +403,17 @@ function mgHtml(){
   h+='<h4>Message and notes</h4><div class="ar col"><div><b>Message to this user</b><small>Shows as a banner when they open the app, for 7 days or until they tap Got it.</small></div><textarea id="msgt" data-k="msgt" rows="2" maxlength="300">'+esc(A.tx.msgt||'')+'</textarea><div><button class="btn p" data-act="msend" data-id="'+esc(id)+'">Send message</button></div></div>';
   h+='<div class="ar col"><div><b>Private admin note</b><small>Only admins can see this.</small></div><textarea id="note" data-k="note" rows="2" maxlength="500">'+esc(A.tx.note!=null?A.tx.note:(m.note||''))+'</textarea><div><button class="btn" data-act="notesave" data-id="'+esc(id)+'">Save note</button></div></div>';
   h+='<h4>Data</h4>'+row('Download backup','This user\'s data as a file.','<button class="btn" data-act="backup" data-id="'+esc(id)+'">Download</button>');
+  if(A.owner&&A.mob)h+='<h4 class="dz">Danger zone</h4>';
   if(A.owner)h+=row('Reset progress','Clears all chapters and study time. Cannot be undone.',arm('Reset progress','reset'));
   if(A.owner)h+=row('Remove user','Deletes the account and all data for good.',arm('Remove','rmuser'));
+  if(A.mob)h=mgAcc(h);
   return h+'</section>';
+}
+function mgAcc(h){
+  var parts=h.split('<h4');var out=parts[0];
+  for(var i=1;i<parts.length;i++){var m=/^( class="dz")?>([^<]*)<\/h4>([\s\S]*)$/.exec(parts[i]);if(!m){out+='<h4'+parts[i];continue}
+    var t=m[2],on=!!A.acc[t];out+='<div class="acc'+(on?' on':'')+(m[1]?' dz':'')+'"><button type="button" data-act="acc" data-k="'+esc(t)+'">'+esc(t)+'<em>›</em></button><div class="bd">'+m[3]+'</div></div>'}
+  return out;
 }
 function vwHtml(id){
   var v=A.vw;if(!v||v.id!==id)return '';
@@ -426,13 +460,14 @@ document.addEventListener('click',function(e){
   switch(a){
   case 'nav':A.view=el.dataset.v;A.msg='';A.arm=null;A.more=false;render();window.scrollTo(0,0);break;
   case 'more':A.more=!A.more;render();break;
+  case 'acc':A.acc[el.dataset.k]=!A.acc[el.dataset.k];render();break;
   case 'moreclose':if(e.target===el){A.more=false;render()}break;
   case 'refresh':A.loading=false;A.lerr='';load();break;
   case 'adminout':A.more=false;sb.auth.signOut();break;
   case 'filt':A.f=el.dataset.f;render();break;
   case 'csv':csv();break;
-  case 'mg':A.mg=(A.mg===id)?null:id;A.tx={};A.msg='';A.arm=null;A.vw=null;A.rp=null;render();var m=document.getElementById('mg');if(m)m.scrollIntoView({block:'nearest'});break;
-  case 'mgx':A.mg=null;A.tx={};A.msg='';A.arm=null;A.vw=null;render();break;
+  case 'mg':A.mg=(A.mg===id)?null:id;A.tx={};A.msg='';A.arm=null;A.vw=null;A.rp=null;render();if(A.mob){window.scrollTo(0,0)}else{var m=document.getElementById('mg');if(m)m.scrollIntoView({block:'nearest'})}break;
+  case 'mgx':A.mg=null;A.tx={};A.msg='';A.arm=null;A.vw=null;render();if(A.mob)window.scrollTo(0,0);break;
   case 'adview':A.vw={id:id,loading:true};render();run(sb.rpc('admin_user_data',{uid:id})).then(function(r){A.vw={id:id,data:r};render()}).catch(function(x){A.vw={id:id,err:(x&&x.message)||'Failed.'};render()});break;
   case 'namesave':var nv=(A.tx.nm!=null?A.tx.nm:nm(id)).trim();if(!nv){A.msg='Name cannot be empty.';A.err=true;render();break}act(sb.rpc('admin_set_name',{uid:id,nm:nv}),'Name updated.',function(){A.tx.nm=null});break;
   case 'pwopen':A.rp=id;render();break;
