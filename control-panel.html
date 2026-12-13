@@ -73,8 +73,8 @@ tr:last-child td{border:0}
 .ppl{list-style:none;margin:6px 0 0;padding:0;font-size:.8rem}.ppl li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.ppl span{color:var(--mut)}
 .emp{color:var(--mut);padding:18px;text-align:center}
 code{background:var(--chip);padding:1px 6px;border-radius:6px}
-.bnp{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:12px}.up{border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mut);font-size:.82rem}.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.bnr{display:grid;grid-template-columns:64px 1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px;margin-top:8px}.bnth{width:64px;height:44px;border-radius:8px;background:var(--chip);overflow:hidden;display:grid;place-items:center}.bnth img{width:100%;height:100%;object-fit:cover}.bna{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;overflow:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.brand,.sp{display:none}.me{white-space:nowrap;padding:0 10px;align-self:center;font-size:.72rem;margin:0}.nv{white-space:nowrap}main{padding:16px 14px 60px}.r2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g2,.g3,.g22{grid-template-columns:1fr}}
+.mnav,.msheet{display:none}.bnp{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:12px}.up{border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mut);font-size:.82rem}.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.bnr{display:grid;grid-template-columns:64px 1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px;margin-top:8px}.bnth{width:64px;height:44px;border-radius:8px;background:var(--chip);overflow:hidden;display:grid;place-items:center}.bnth img{width:100%;height:100%;object-fit:cover}.bna{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}main{padding:16px 14px calc(92px + env(safe-area-inset-bottom,0px))}.mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(8px + env(safe-area-inset-bottom,0px))}.mnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;color:var(--mut);background:none;border:0;padding:5px 0;position:relative;cursor:pointer;font-weight:600}.mnav button span{font-size:1.2rem;line-height:1}.mnav button.on{color:var(--acc);font-weight:800}.mnav em{position:absolute;top:0;left:54%;background:var(--bad);color:#fff;font-style:normal;font-size:.58rem;border-radius:99px;padding:1px 5px}.msheet.on{display:flex;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);align-items:flex-end}.msp{width:100%;background:var(--card);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:16px 14px calc(18px + env(safe-area-inset-bottom,0px))}.msp h3{margin:0 0 10px;font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mgrid button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 4px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:.72rem;text-align:center;cursor:pointer;color:var(--fg);font-weight:600}.mgrid button span{font-size:1.25rem}.mgrid button.on{border-color:var(--acc);color:var(--acc)}.mme{margin-top:14px;text-align:center;color:var(--mut);font-size:.75rem}.mout{display:block;text-align:center;color:var(--acc);font-weight:800;margin-top:4px;padding:8px;cursor:pointer}.r2{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.g2,.g3,.g22{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -192,11 +192,19 @@ function loginHtml(){
   (A.lerr?'<div class="note'+(/denied|Invalid|Could|Enter/i.test(A.lerr)?' err':'')+'" style="margin-top:12px">'+esc(A.lerr)+'</div>':'')+
   '<form data-form="login"><input id="li-e" type="email" autocomplete="username" placeholder="Email" required><input id="li-p" type="password" autocomplete="current-password" placeholder="Password" required><button class="btn p" type="submit">Sign in</button></form></div></div>';
 }
+function mobNav(unread){
+  var T=['ov','us','ib','an'],M=['lv','bn','ua','gr','st'],byk={};NAV.forEach(function(n){byk[n[0]]=n});
+  var moreOn=M.indexOf(A.view)>=0||A.more;
+  var bar='<div class="mnav" role="navigation">'+T.map(function(k){var n=byk[k];return '<button class="'+(A.view===k&&!A.more?'on':'')+'" data-act="nav" data-v="'+k+'"><span>'+n[1]+'</span>'+(k==='an'?'News':n[2])+(k==='ib'&&unread?'<em>'+unread+'</em>':'')+'</button>'}).join('')+
+   '<button class="'+(moreOn?'on':'')+'" data-act="more"><span>•••</span>More</button></div>';
+  var sheet='<div class="msheet'+(A.more?' on':'')+'" data-act="moreclose"><div class="msp"><h3>More</h3><div class="mgrid">'+M.map(function(k){var n=byk[k];return '<button class="'+(A.view===k?'on':'')+'" data-act="nav" data-v="'+k+'"><span>'+n[1]+'</span>'+n[2]+'</button>'}).join('')+'</div><div class="mme">'+(A.owner?'Owner':'Admin')+'</div><a class="mout" data-act="adminout">Sign out</a></div></div>';
+  return bar+sheet;
+}
 function shell(inner){
   var unread=0;if(A.D)A.D.ct.forEach(function(m){if(!m.resolved&&!m.seen)unread++});
   return '<div class="app"><nav class="side"><div class="brand"><div class="lg">S</div><div>StudyMate<small>Admin</small></div></div>'+
   NAV.map(function(n){return '<button class="nv'+(n[0]===A.view?' on':'')+'" data-act="nav" data-v="'+n[0]+'"><span>'+n[1]+'</span>'+n[2]+(n[0]==='ib'&&unread?'<em>'+unread+'</em>':'')+'</button>'}).join('')+
-  '<div class="sp"></div><div class="me">'+(A.owner?'Owner':'Admin')+(A.loading?' · refreshing…':'')+'<br><a data-act="adminout">Sign out</a></div></nav><main>'+inner+'</main></div>';
+  '<div class="sp"></div><div class="me">'+(A.owner?'Owner':'Admin')+(A.loading?' · refreshing…':'')+'<br><a data-act="adminout">Sign out</a></div></nav><main>'+inner+'</main>'+mobNav(unread)+'</div>';
 }
 function head(t,s,extra){return '<div class="top"><div><h1>'+t+'</h1><div class="sub">'+(s||'')+'</div></div><div>'+(extra||'')+' <button class="btn" data-act="refresh">↻ Refresh</button></div></div>'}
 function noteBar(){return A.msg?'<div class="note'+(A.err?' err':'')+'" role="status">'+esc(A.msg)+'</div>':''}
@@ -414,9 +422,11 @@ document.addEventListener('change',function(e){var el=e.target,k=el.dataset&&el.
 document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,id=el.dataset.id,D=A.D;
   switch(a){
-  case 'nav':A.view=el.dataset.v;A.msg='';A.arm=null;render();window.scrollTo(0,0);break;
+  case 'nav':A.view=el.dataset.v;A.msg='';A.arm=null;A.more=false;render();window.scrollTo(0,0);break;
+  case 'more':A.more=!A.more;render();break;
+  case 'moreclose':if(e.target===el){A.more=false;render()}break;
   case 'refresh':A.loading=false;A.lerr='';load();break;
-  case 'adminout':sb.auth.signOut();break;
+  case 'adminout':A.more=false;sb.auth.signOut();break;
   case 'filt':A.f=el.dataset.f;render();break;
   case 'csv':csv();break;
   case 'mg':A.mg=(A.mg===id)?null:id;A.tx={};A.msg='';A.arm=null;A.vw=null;A.rp=null;render();var m=document.getElementById('mg');if(m)m.scrollIntoView({block:'nearest'});break;
