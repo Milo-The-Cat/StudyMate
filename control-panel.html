@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="2026.12.14.1">
+<meta name="app-version" content="2026.12.14.2">
 <meta name="theme-color" content="#0f1115">
 <title>StudyMate Control Panel</title>
 <link rel="icon" type="image/png" href="admin-icon-192.png">
@@ -384,7 +384,7 @@ function mgHtml(){
   if(dv){h+='<div class="note"><b>'+esc(dv.dev)+' · '+esc(dv.br)+(dv.inst?' · installed app':' · in browser')+'</b><br>Style: '+esc(styName(dv.sty))+' · '+(dv.mode==='light'?'Light':'Dark')+' · '+lang(dv.lang)+'<br>App version: '+esc(dv.ver||'?')+(D.dv[id].length>1?'<br>Also used: '+D.dv[id].slice(1).map(function(x){return esc(x.dev+' · '+x.br)+' ('+ago(x.last_seen)+')'}).join(', '):'')+'</div>'}
   else h+='<p class="sub">Device: not recorded yet. It starts when they open the new version.</p>';
   h+=noteBar();
-  h+=row('View progress','Study time and topics done.','<button class="btn" data-act="adview" data-id="'+esc(id)+'">Open</button>');
+  h+=row('View progress','Study time and topics done.','<button class="btn" data-act="adview" data-id="'+esc(id)+'">'+(A.vw&&A.vw.id===id?'Close':'Open')+'</button>');
   h+=vwHtml(id);
   if(ownerT&&!A.owner){return h+'<div class="note">This is the owner account. It is protected: admins can look at it but cannot change or remove anything.</div></section>'}
   h+='<h4>Account</h4>';
@@ -598,7 +598,7 @@ document.addEventListener('click',function(e){
   case 'csv':csv();break;
   case 'mg':A.mg=(A.mg===id)?null:id;A.tx={};A.msg='';A.arm=null;A.vw=null;A.rp=null;render();if(A.mob){window.scrollTo(0,0)}else{var m=document.getElementById('mg');if(m)m.scrollIntoView({block:'nearest'})}break;
   case 'mgx':A.mg=null;A.tx={};A.msg='';A.arm=null;A.vw=null;render();if(A.mob)window.scrollTo(0,0);break;
-  case 'adview':A.vw={id:id,loading:true};render();run(sb.rpc('admin_user_data',{uid:id})).then(function(r){A.vw={id:id,data:r};render()}).catch(function(x){A.vw={id:id,err:(x&&x.message)||'Failed.'};render()});break;
+  case 'adview':if(A.vw&&A.vw.id===id){A.vw=null;render();break}A.vw={id:id,loading:true};render();run(sb.rpc('admin_user_data',{uid:id})).then(function(r){A.vw={id:id,data:r};render()}).catch(function(x){A.vw={id:id,err:(x&&x.message)||'Failed.'};render()});break;
   case 'namesave':var nv=(A.tx.nm!=null?A.tx.nm:nm(id)).trim();if(!nv){A.msg='Name cannot be empty.';A.err=true;render();break}act(sb.rpc('admin_set_name',{uid:id,nm:nv}),'Name updated.',function(){A.tx.nm=null});break;
   case 'pwopen':A.rp=id;render();break;
   case 'pwset':var pw=A.tx.np||'';if(pw.length<6){A.msg='Password must be at least 6 characters.';A.err=true;render();break}act(sb.rpc('admin_set_password',{uid:id,pw:pw}),'Password updated for '+nm(id)+'. Tell them the new password.',function(){A.rp=null;A.tx.np=''});break;
