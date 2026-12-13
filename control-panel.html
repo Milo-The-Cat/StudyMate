@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="2026.12.14.3">
+<meta name="app-version" content="2026.12.14.4">
 <meta name="theme-color" content="#0f1115">
 <title>StudyMate Control Panel</title>
 <link rel="icon" type="image/png" href="admin-icon-192.png">
@@ -86,6 +86,11 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px}
 .mg{border:0;background:none;padding:0}
 .acc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}.acc>button{width:100%;display:flex;align-items:center;gap:8px;padding:13px;text-align:left;font-weight:800;font-size:.88rem;background:none;border:0;cursor:pointer;color:var(--fg)}.acc>button em{margin-left:auto;color:var(--mut);font-style:normal;transition:transform .2s}.acc.on>button em{transform:rotate(90deg)}.acc .bd{display:none;padding:0 13px 10px}.acc.on .bd{display:block}.acc.dz{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.acc.dz>button{color:var(--bad)}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:0 0 12px}.seg button{flex:1;padding:8px;border-radius:9px;border:0;background:none;font-weight:700;font-size:.82rem;color:var(--mut);cursor:pointer}.seg button.on{background:var(--acc);color:var(--accfg)}}
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-90px);opacity:0;z-index:70;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:8px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:.8rem;pointer-events:none;transition:transform .22s ease,opacity .2s ease}#ptr.drag{transition:none}
+.ptr-b{display:flex;gap:3px;align-items:flex-end;height:20px}.ptr-b b{display:block;width:4px;height:5px;border-radius:2px;background:#e8b24a}
+#ptr.spin .ptr-b b{animation:ptrb 1s ease-in-out infinite}#ptr.spin .ptr-b b:nth-child(2){animation-delay:.1s}#ptr.spin .ptr-b b:nth-child(3){animation-delay:.2s}#ptr.spin .ptr-b b:nth-child(4){animation-delay:.3s}#ptr.spin .ptr-b b:nth-child(5){animation-delay:.4s}
+@keyframes ptrb{0%,100%{height:5px;opacity:.5}50%{height:20px;opacity:1}}@media (prefers-reduced-motion:reduce){#ptr.spin .ptr-b b{animation:none;height:14px}}
+.updok{color:var(--ok);font-weight:700}
 #upd-b{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--card);border:1px solid var(--acc);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.35)}#upd-b .ut{flex:1 1 12rem;min-width:0;font-size:.88rem;line-height:1.4}#upd-b .ut b{display:block}#upd-b .ut span{color:var(--mut);font-size:.76rem}#upd-b .btn{height:36px;padding:0 16px}#upd-b .ul{border:0;background:transparent;color:var(--mut);cursor:pointer;padding:8px;font-size:.82rem}
 .advw{margin:4px 0 8px}.advr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 42px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.86rem}.advr b{text-align:right}.advr .pb{display:block;width:100%}
 .mnav,.msheet{display:none}.bnp{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:12px}.up{border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mut);font-size:.82rem}.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.bnr{display:grid;grid-template-columns:64px 1fr auto;gap:6px 10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px;margin-top:8px}.bnth{width:64px;height:44px;border-radius:8px;background:var(--chip);overflow:hidden;display:grid;place-items:center}.bnth img{width:100%;height:100%;object-fit:cover}.bna{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
@@ -363,6 +368,7 @@ st:function(){
   if(A.owner){
     h+='<div class="grid g22" style="margin-top:12px"><div class="c f"><h3>Invite code</h3><p class="sub">New people need this code to create an account. Changing it does not affect existing users.</p><div><input id="code" type="text" data-k="code" value="'+esc(A.tx.code!=null?A.tx.code:(D.code||''))+'" autocomplete="off" spellcheck="false"></div><div><button class="btn p" data-act="codeset">Save code</button></div></div>'+addHtml()+'</div>';
   }
+  h+='<div class="c" style="margin-top:12px"><h3>About</h3><div class="ar"><div><b>StudyMate Control Panel</b><small>Made by Azmain (DC-27)</small></div><span class="sub">Version '+esc(APP_V)+'</span></div><div class="ar"><div><span class="'+(UPD.msg==='latest'&&!UPD.nv?'updok':'')+'">'+esc(updMsg())+'</span></div><button class="btn'+(UPD.nv?' p':'')+'" data-act="'+(UPD.nv?'updgo':'updchk')+'"'+(UPD.busy?' disabled':'')+'>'+(UPD.nv?'Update':'Check for updates')+'</button></div></div>';
   return h;
 }};
 var verCache=null;function maxVer(){if(verCache)return verCache;var m='';Object.keys(A.D.dv).forEach(function(k){A.D.dv[k].forEach(function(r){if(r.ver&&r.ver>m)m=r.ver})});return m}
@@ -590,6 +596,8 @@ document.addEventListener('click',function(e){
   switch(a){
   case 'nav':A.view=el.dataset.v;A.msg='';A.arm=null;A.more=false;render();window.scrollTo(0,0);break;
   case 'more':A.more=!A.more;render();break;
+  case 'updchk':updCheck(true);break;
+  case 'updgo':updApply();break;
   case 'acc':A.acc[el.dataset.k]=!A.acc[el.dataset.k];render();break;
   case 'moreclose':if(e.target===el){A.more=false;render()}break;
   case 'refresh':A.loading=false;A.lerr='';load();break;
@@ -643,7 +651,8 @@ document.addEventListener('click',function(e){
 });
 /* ---------- app updates (same idea as the main app) ---------- */
 var APP_V=(document.querySelector('meta[name="app-version"]')||{}).content||'';
-var UPD={nv:'',busy:false,later:false,at:0};
+var UPD={nv:'',busy:false,later:false,at:0,msg:''};
+function updMsg(){return UPD.busy?'Checking…':UPD.nv?'A new version is available':UPD.msg==='latest'?'You are on the latest version':UPD.msg==='err'?'Could not check. Try again later.':'Tap the button to check'}
 function updBanner(){
   var b=document.getElementById('upd-b');
   if(!UPD.nv||UPD.later){if(b)b.remove();return}
@@ -651,13 +660,15 @@ function updBanner(){
     b.addEventListener('click',function(e){var x=e.target.closest('[data-u]');if(!x)return;if(x.getAttribute('data-u')==='go')updApply();else{UPD.later=true;updBanner()}})}
   b.innerHTML='<div class="ut"><b>A new version is ready</b><span>Tap Update. You stay signed in.</span></div><button class="btn p" type="button" data-u="go"'+(UPD.busy?' disabled':'')+'>'+(UPD.busy?'Updating…':'Update')+'</button><button class="ul" type="button" data-u="later">Later</button>';
 }
-function updCheck(){
-  if(UPD.busy||Date.now()-UPD.at<60000)return;UPD.at=Date.now();
+function updCheck(manual){
+  if(UPD.busy)return;
+  if(manual!==true&&Date.now()-UPD.at<60000)return;UPD.at=Date.now();
+  if(manual===true){UPD.busy=true;UPD.msg='';if(A.view==='st')render()}
   fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
     var m=/<meta name="app-version" content="([^"]+)"/.exec(t);
-    if(m&&APP_V&&m[1]!==APP_V){UPD.nv=m[1];UPD.later=false}else UPD.nv='';
-    updBanner();
-  }).catch(function(){});
+    UPD.busy=false;
+    if(m&&APP_V&&m[1]!==APP_V){UPD.nv=m[1];UPD.later=false;UPD.msg=''}else{UPD.nv='';UPD.msg='latest'}
+  }).catch(function(){UPD.busy=false;if(manual===true)UPD.msg='err'}).then(function(){updBanner();if(A.view==='st')render()});
 }
 function updApply(){
   if(UPD.busy)return;UPD.busy=true;updBanner();
@@ -668,6 +679,61 @@ function updApply(){
   setTimeout(done,5000);
 }
 setTimeout(updCheck,3000);
+/* ---------- pull down to refresh (same as the main app) ---------- */
+(function(){
+  var el=document.createElement('div');el.id='ptr';el.setAttribute('aria-live','polite');
+  el.innerHTML='<div class="ptr-b" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><span id="ptr-t">Pull to refresh</span>';
+  document.body.appendChild(el);
+  var tx=el.querySelector('#ptr-t'),bars=el.querySelectorAll('.ptr-b b'),y0=null,dy=0,busy=false,T=70;
+  function top(){return window.pageYOffset||document.documentElement.scrollTop||0}
+  function ok(t){
+    if(busy||document.querySelector('.msheet.on'))return false;
+    if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return false;
+    return top()<=0;
+  }
+  function paint(d){
+    var p=Math.min(1,d/T);
+    el.style.opacity=String(Math.min(1,d/30));
+    el.style.transform='translate(-50%,'+(Math.min(d,110)-60)+'px)';
+    bars.forEach(function(b,i){b.style.height=(5+p*(4+(i%3)*5))+'px'});
+    tx.textContent=d>=T?'Release to refresh':'Pull to refresh';
+  }
+  function hide(){el.classList.remove('drag');el.style.opacity='';el.style.transform='';bars.forEach(function(b){b.style.height=''})}
+  document.addEventListener('touchstart',function(e){if(e.touches.length===1&&ok(e.target)){y0=e.touches[0].clientY;dy=0}else y0=null},{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(y0===null)return;
+    var d=(e.touches[0].clientY-y0)*.5;
+    if(d<=0||top()>0){if(dy>0)hide();y0=null;dy=0;return}
+    dy=d;el.classList.add('drag');paint(d);
+  },{passive:true});
+  function end(){if(y0===null)return;y0=null;if(dy>=T)go();else hide();dy=0}
+  document.addEventListener('touchend',end,{passive:true});
+  document.addEventListener('touchcancel',end,{passive:true});
+  function go(){
+    busy=true;el.classList.remove('drag');el.classList.add('spin');tx.textContent='Refreshing…';
+    el.style.opacity='1';el.style.transform='translate(-50%,14px)';
+    var done=false,fin=function(){if(done)return;done=true;try{location.reload()}catch(e){}};
+    setTimeout(fin,8000);
+    var jobs=[];
+    try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)jobs.push(navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}).catch(function(){}))}catch(e){}
+    try{jobs.push(fetch(location.pathname,{cache:'reload'}).catch(function(){}))}catch(e){}
+    Promise.all(jobs).catch(function(){}).then(function(){setTimeout(fin,500)});
+  }
+  var wa=0,wt=null,wlast=0,wok=false;
+  document.addEventListener('wheel',function(e){
+    if(busy)return;
+    var now=Date.now(),fresh=now-wlast>350;wlast=now;
+    if(fresh){wa=0;wok=ok(e.target)&&e.deltaY<0}
+    if(!wok)return;
+    if(e.deltaY>0||top()>0){wok=false;wa=0;hide();return}
+    wa+=-e.deltaY;var d=wa*.3;
+    el.classList.add('drag');paint(d);
+    clearTimeout(wt);
+    if(d>=T){wok=false;wa=0;go();return}
+    wt=setTimeout(function(){wa=0;hide()},260);
+  },{passive:true});
+})();
+
 setInterval(function(){if(!document.hidden)updCheck()},300000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck()});
 init();
