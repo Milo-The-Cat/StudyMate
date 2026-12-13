@@ -465,6 +465,7 @@ document.addEventListener('click',function(e){
   }
 });
 init();
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('cp-sw.js',{scope:'./control-panel.html'}).catch(function(){})}catch(e){}
 </script>
 </body>
 </html>
