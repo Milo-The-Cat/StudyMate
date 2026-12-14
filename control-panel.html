@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="2026.12.14.4">
+<meta name="app-version" content="2026.12.15.1">
 <meta name="theme-color" content="#0f1115">
 <title>StudyMate Control Panel</title>
 <link rel="icon" type="image/png" href="admin-icon-192.png">
@@ -101,6 +101,21 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px}
 <div id="root"><div class="emp" style="padding:60px">Loading…</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
+/* If anything ever breaks, show the reason instead of a blank screen. */
+window.__cpErr=[];
+window.addEventListener('error',function(e){try{window.__cpErr.push((e.message||'error')+(e.lineno?' (line '+e.lineno+')':''));cpFail()}catch(x){}});
+window.addEventListener('unhandledrejection',function(e){try{window.__cpErr.push(String(e.reason&&e.reason.message||e.reason||'promise error'));cpFail()}catch(x){}});
+function cpFail(){
+  var r=document.getElementById('root');if(!r)return;
+  if(r.querySelector('.login,.shell,#app,.sb,.main'))return;
+  var t=(r.textContent||'').trim();if(t&&t!=='Loading…'&&!/Could not load/.test(t))return;
+  r.innerHTML='<div class="emp" style="padding:40px 20px;max-width:420px;margin:0 auto;text-align:left"><b>Something went wrong while opening.</b><div style="margin:10px 0;opacity:.8;font-size:13px;word-break:break-word">'+String(window.__cpErr.slice(-2).join(" | ")).replace(/</g,"&lt;")+'</div><button class="btn p" type="button" onclick="cpReset()">Clear saved copy and reload</button></div>';
+}
+function cpReset(){
+  var go=function(){location.reload()};
+  try{var j=[];if(window.caches&&caches.keys)j.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));Promise.all(j).then(go,go);setTimeout(go,2500)}catch(e){go()}
+}
+setTimeout(function(){var r=document.getElementById('root');if(r&&(r.textContent||'').trim()==='Loading…')cpFail()},9000);
 var SB_URL='https://oimeinixlxhcrsjhzhed.supabase.co';
 var SB_KEY='sb_publishable_9A8ZW681g4q_gcyA5-rKjw_QRIJLMWv';
 var sb=null;
@@ -678,9 +693,10 @@ function updApply(){
   Promise.all(jobs.map(function(j){return Promise.resolve(j).catch(function(){})})).then(done,done);
   setTimeout(done,5000);
 }
-setTimeout(updCheck,3000);
+init();
+setTimeout(function(){try{updCheck()}catch(e){}},3000);
 /* ---------- pull down to refresh (same as the main app) ---------- */
-(function(){
+try{(function(){
   var el=document.createElement('div');el.id='ptr';el.setAttribute('aria-live','polite');
   el.innerHTML='<div class="ptr-b" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div><span id="ptr-t">Pull to refresh</span>';
   document.body.appendChild(el);
@@ -732,11 +748,10 @@ setTimeout(updCheck,3000);
     if(d>=T){wok=false;wa=0;go();return}
     wt=setTimeout(function(){wa=0;hide()},260);
   },{passive:true});
-})();
+})()}catch(e){}
 
-setInterval(function(){if(!document.hidden)updCheck()},300000);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)updCheck()});
-init();
+setInterval(function(){if(!document.hidden)try{updCheck()}catch(e){}},300000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)try{updCheck()}catch(e){}});
 try{if('serviceWorker' in navigator)navigator.serviceWorker.register('cp-sw.js',{scope:'./control-panel.html'}).catch(function(){})}catch(e){}
 </script>
 </body>
