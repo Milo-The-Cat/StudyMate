@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="app-version" content="2026.12.15.1">
+<meta name="app-version" content="2026.12.15.2">
 <meta name="theme-color" content="#0f1115">
 <title>StudyMate Control Panel</title>
 <link rel="icon" type="image/png" href="admin-icon-192.png">
@@ -99,7 +99,22 @@ code{background:var(--chip);padding:1px 6px;border-radius:6px}
 </head>
 <body>
 <div id="root"><div class="emp" style="padding:60px">Loading…</div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* Load the database library without blocking the page; if the first host is slow or blocked, try a second one. */
+(function(){
+  var u=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js','https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js'],i=0;
+  function fire(){window.__sbReady=true;if(window.__sbCb)window.__sbCb()}
+  function load(){
+    if(i>=u.length){fire();return}
+    var s=document.createElement('script'),done=false;s.src=u[i++];
+    var t=setTimeout(function(){if(done)return;done=true;s.onload=s.onerror=null;load()},7000);
+    s.onload=function(){if(done)return;done=true;clearTimeout(t);fire()};
+    s.onerror=function(){if(done)return;done=true;clearTimeout(t);load()};
+    document.head.appendChild(s);
+  }
+  load();
+})();
+</script>
 <script>
 /* If anything ever breaks, show the reason instead of a blank screen. */
 window.__cpErr=[];
@@ -115,7 +130,7 @@ function cpReset(){
   var go=function(){location.reload()};
   try{var j=[];if(window.caches&&caches.keys)j.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)j.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));Promise.all(j).then(go,go);setTimeout(go,2500)}catch(e){go()}
 }
-setTimeout(function(){var r=document.getElementById('root');if(r&&(r.textContent||'').trim()==='Loading…')cpFail()},9000);
+setTimeout(function(){var r=document.getElementById('root');if(r&&(r.textContent||'').trim()==='Loading…')cpFail()},22000);
 var SB_URL='https://oimeinixlxhcrsjhzhed.supabase.co';
 var SB_KEY='sb_publishable_9A8ZW681g4q_gcyA5-rKjw_QRIJLMWv';
 var sb=null;
@@ -693,7 +708,7 @@ function updApply(){
   Promise.all(jobs.map(function(j){return Promise.resolve(j).catch(function(){})})).then(done,done);
   setTimeout(done,5000);
 }
-init();
+if(window.__sbReady)init();else window.__sbCb=init;
 setTimeout(function(){try{updCheck()}catch(e){}},3000);
 /* ---------- pull down to refresh (same as the main app) ---------- */
 try{(function(){
