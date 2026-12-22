@@ -28,7 +28,7 @@ HSC study-progress PWA, with a separate admin website. No build step: every page
 | `manifest.webmanifest`, `control-panel.webmanifest` | App manifests. The Control Panel has its own blue icons (`admin-icon-*.png`), the main app has the gold ones (`icon-*.png`). |
 
 ## Rules that always apply
-1. **Bump `<meta name="app-version" content="YYYY.MM.DD.N">` in the file you change on every release.** The in-app Update banner compares this value. Current: main app `2026.12.13.1`, Control Panel `2026.12.15.2`.
+1. **Bump `<meta name="app-version" content="YYYY.MM.DD.N">` in the file you change on every release.** The in-app Update banner compares this value. Current: main app `2026.12.23.1`, Control Panel `2026.12.15.2`.
 2. **The syllabus exists in two files** (`BASE`, `EN` and `toSubj` in `index.html` and again in `control-panel.html`). If a chapter or topic changes in one, change the other, or the per-subject percentages in the Control Panel will be wrong.
 3. **Admin features go in the Control Panel only.** Decision made with Azmain: the two apps stay separate and the main app gets no new admin pages. The small admin inside the main app stays as a backup; he may ask to remove it later (keep a backup copy of the code before removing it).
 4. Security is enforced in the database, not in the page code. Never rely on hiding a button.
